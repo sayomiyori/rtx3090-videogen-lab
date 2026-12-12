@@ -1,54 +1,185 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="574" viewBox="0 0 1060 574" role="img" aria-label="Wan 2.2 TI2V 5B and Wan 2.2 T2V A14B FP8 end-to-end times across ComfyUI, LightX2V 4-step LoRA, SageAttention, and stable-diffusion.cpp">
-  <title>Wan 2.2 Video Acceleration on 1x RTX 3090</title>
-  <desc>Wan 2.2 TI2V 5B and Wan 2.2 T2V A14B FP8 end-to-end times across ComfyUI, LightX2V 4-step LoRA, SageAttention, and stable-diffusion.cpp</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="572" viewBox="0 0 1080 572" role="img" aria-label="Wan 2.2 TI2V 5B and Wan 2.2 T2V A14B FP8 timings across ComfyUI, LightX2V 4-step LoRA, and sd.cpp">
+  <title>Wan 2.2 Acceleration: LightX2V 4-Step LoRA (7.78×) &amp; EasyCache Low-VRAM</title>
+  <desc>Wan 2.2 TI2V 5B and Wan 2.2 T2V A14B FP8 timings across ComfyUI, LightX2V 4-step LoRA, and sd.cpp</desc>
   <style>
-    .s { font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+    .s { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'IBM Plex Sans', Helvetica, Arial, sans-serif; }
     .m { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
   </style>
-  <rect width="1060" height="574" rx="8" fill="#0C0D12"/>
-  <rect x="0.5" y="0.5" width="1059" height="573" rx="7.5" fill="none" stroke="#2B3040" stroke-width="1"/>
-  <rect x="40" y="0" width="160" height="2" fill="#F97316"/>
-  <text x="40" y="42" class="s" font-size="20" font-weight="600" fill="#F4F1EC">Wan 2.2 acceleration: TI2V 5B &amp; T2V A14B MoE (832×480, 49f)</text>
-  <text x="40" y="64" class="m" font-size="11.2" fill="#8D887E">wall clock seconds (lower is better) · amber = fastest per weight class · teal = lowest VRAM</text>
-  <line x1="338.0" y1="102" x2="338.0" y2="520" stroke="#1F2330" stroke-width="1"/>
-  <text x="338.0" y="542" text-anchor="middle" class="m" font-size="10.5" fill="#646058">0s</text>
-  <line x1="468.5" y1="102" x2="468.5" y2="520" stroke="#1F2330" stroke-width="1"/>
-  <text x="468.5" y="542" text-anchor="middle" class="m" font-size="10.5" fill="#646058">100s</text>
-  <line x1="599.0" y1="102" x2="599.0" y2="520" stroke="#1F2330" stroke-width="1"/>
-  <text x="599.0" y="542" text-anchor="middle" class="m" font-size="10.5" fill="#646058">200s</text>
-  <line x1="729.5" y1="102" x2="729.5" y2="520" stroke="#1F2330" stroke-width="1"/>
-  <text x="729.5" y="542" text-anchor="middle" class="m" font-size="10.5" fill="#646058">300s</text>
-  <line x1="860.0" y1="102" x2="860.0" y2="520" stroke="#1F2330" stroke-width="1"/>
-  <text x="860.0" y="542" text-anchor="middle" class="m" font-size="10.5" fill="#646058">400s</text>
-  <rect x="24" y="112" width="1012" height="50" rx="6" fill="#13151C" stroke="#7C3D12" stroke-width="1"/>
-  <text x="322" y="134" text-anchor="end" class="s" font-size="12.5" font-weight="600" fill="#F4F1EC">Wan 2.2 5B · ComfyUI SDPA</text>
-  <text x="322" y="150" text-anchor="end" class="m" font-size="9.6" fill="#8D887E">20 steps · cfg=5.0 · resident FP16</text>
-  <rect x="338" y="126" width="43.5" height="22" rx="4" fill="#F97316"/>
-  <text x="391.5" y="141" class="m" font-size="11" font-weight="600" fill="#F4F1EC">33.33 s  (22.97 GiB · 1.00x)</text>
-  <text x="322" y="192" text-anchor="end" class="s" font-size="12.5" font-weight="500" fill="#F4F1EC">Wan 2.2 5B · ComfyUI + SageAttn</text>
-  <text x="322" y="208" text-anchor="end" class="m" font-size="9.6" fill="#646058">20 steps · cfg=5.0 · saves 1.12 GiB</text>
-  <rect x="338" y="184" width="43.8" height="22" rx="4" fill="#878279"/>
-  <text x="391.8" y="199" class="m" font-size="11" font-weight="500" fill="#C7C2BA">33.58 s  (21.85 GiB)</text>
-  <rect x="24" y="228" width="1012" height="50" rx="6" fill="#13151C" stroke="#7C3D12" stroke-width="1"/>
-  <text x="322" y="250" text-anchor="end" class="s" font-size="12.5" font-weight="600" fill="#F4F1EC">Wan 2.2 A14B · LightX2V 4-step (warm)</text>
-  <text x="322" y="266" text-anchor="end" class="m" font-size="9.6" fill="#8D887E">2 High + 2 Low LoRA · cfg=1.0</text>
-  <rect x="338" y="242" width="58.3" height="22" rx="4" fill="#F97316"/>
-  <text x="406.3" y="257" class="m" font-size="11" font-weight="600" fill="#F4F1EC">44.66 s  (23.03 GiB · 7.78x)</text>
-  <text x="322" y="308" text-anchor="end" class="s" font-size="12.5" font-weight="500" fill="#F4F1EC">Wan 2.2 A14B · LightX2V 4-step (cold)</text>
-  <text x="322" y="324" text-anchor="end" class="m" font-size="9.6" fill="#646058">Includes first-time LoRA load + patch</text>
-  <rect x="338" y="300" width="64.2" height="22" rx="4" fill="#878279"/>
-  <text x="412.2" y="315" class="m" font-size="11" font-weight="500" fill="#C7C2BA">49.18 s  (23.15 GiB · 7.06x)</text>
-  <rect x="24" y="344" width="1012" height="50" rx="6" fill="#13151C" stroke="#115E59" stroke-width="1"/>
-  <text x="322" y="366" text-anchor="end" class="s" font-size="12.5" font-weight="600" fill="#F4F1EC">Wan 2.2 5B · sd.cpp EasyCache</text>
-  <text x="322" y="382" text-anchor="end" class="m" font-size="9.6" fill="#8D887E">FlashAttn + --cache-mode easycache</text>
-  <rect x="338" y="358" width="78.8" height="22" rx="4" fill="#14B8A6"/>
-  <text x="426.8" y="373" class="m" font-size="11" font-weight="600" fill="#F4F1EC">60.37 s  (14.12 GiB · 1.53x vs FA)</text>
-  <text x="322" y="424" text-anchor="end" class="s" font-size="12.5" font-weight="500" fill="#F4F1EC">Wan 2.2 5B · sd.cpp FlashAttn</text>
-  <text x="322" y="440" text-anchor="end" class="m" font-size="9.6" fill="#646058">20 steps · AVI container (lowest VRAM)</text>
-  <rect x="338" y="416" width="120.6" height="22" rx="4" fill="#878279"/>
-  <text x="468.6" y="431" class="m" font-size="11" font-weight="500" fill="#C7C2BA">92.42 s  (14.12 GiB)</text>
-  <text x="322" y="482" text-anchor="end" class="s" font-size="12.5" font-weight="500" fill="#F4F1EC">Wan 2.2 A14B · ComfyUI 20-step base</text>
-  <text x="322" y="498" text-anchor="end" class="m" font-size="9.6" fill="#646058">10 High + 10 Low FP8 · cfg=3.5</text>
-  <rect x="338" y="474" width="453.4" height="22" rx="4" fill="#878279"/>
-  <text x="801.4" y="489" class="m" font-size="11" font-weight="500" fill="#C7C2BA">347.47 s  (21.61 GiB · 1.00x base)</text>
+  <defs>
+    <linearGradient id="c2-bg-canvas" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0D1018"/>
+      <stop offset="100%" stop-color="#080A0F"/>
+    </linearGradient>
+    <linearGradient id="c2-card-surface" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#141824"/>
+      <stop offset="100%" stop-color="#0B0D13"/>
+    </linearGradient>
+    <linearGradient id="c2-amber-card" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1B130E"/>
+      <stop offset="100%" stop-color="#0E0D10"/>
+    </linearGradient>
+    <linearGradient id="c2-teal-card" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0D191B"/>
+      <stop offset="100%" stop-color="#0B0E13"/>
+    </linearGradient>
+    <linearGradient id="c2-bar-amber" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#C2410C"/>
+      <stop offset="65%" stop-color="#F97316"/>
+      <stop offset="100%" stop-color="#FDBA74"/>
+    </linearGradient>
+    <linearGradient id="c2-bar-teal" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0F766E"/>
+      <stop offset="65%" stop-color="#14B8A6"/>
+      <stop offset="100%" stop-color="#5EEAD4"/>
+    </linearGradient>
+    <linearGradient id="c2-bar-slate" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#3A4050"/>
+      <stop offset="100%" stop-color="#767C8D"/>
+    </linearGradient>
+    <radialGradient id="c2-glow-amber" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#F97316" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#F97316" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="c2-glow-teal" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#14B8A6" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#14B8A6" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="c2-hatch-neutral" width="7" height="7" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#252C3E" stroke-width="1.5"/>
+    </pattern>
+    <pattern id="c2-hatch-amber" width="6" height="6" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#F97316" stroke-opacity="0.34" stroke-width="1.5"/>
+    </pattern>
+    <pattern id="c2-hatch-teal" width="6" height="6" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#14B8A6" stroke-opacity="0.32" stroke-width="1.5"/>
+    </pattern>
+    <pattern id="c2-dot-matrix" width="14" height="14" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.9" fill="#2A3245" fill-opacity="0.65"/>
+    </pattern>
+  </defs>
+  <rect width="1080" height="572" rx="12" fill="url(#c2-bg-canvas)"/>
+  <rect x="0.5" y="0.5" width="1079" height="571" rx="11.5" fill="none" stroke="#262D40" stroke-width="1"/>
+  <line x1="16" y1="1" x2="1064" y2="1" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="1"/>
+  <rect x="34" y="0" width="176" height="2" fill="url(#c2-bar-amber)"/>
+  <path d="M12.0 19.0 V12.0 H19.0 M1061.0 12.0 H1068.0 V19.0 M12.0 553.0 V560.0 H19.0 M1061.0 560.0 H1068.0 V553.0" fill="none" stroke="#2C3448" stroke-width="1.25" stroke-linecap="square"/>
+  <rect x="34" y="21" width="18" height="10" rx="2" fill="url(#c2-hatch-amber)" stroke="#7C3D12" stroke-width="0.8"/>
+  <text x="60" y="29.5" class="m" font-size="10.0" font-weight="600" letter-spacing="0.7" fill="#8E8980">BENCHMARK 02 // WAN 2.2 TI2V 5B &amp; T2V A14B MOE (832×480, 49 FRAMES)</text>
+  <rect x="700.0" y="18.0" width="114.0" height="20.0" rx="10.0" fill="#1D130D" stroke="#7C3D12" stroke-width="1"/>
+  <text x="757.0" y="31.0" text-anchor="middle" class="m" font-size="8.7" font-weight="500" fill="#FB923C">Fastest / Class</text>
+  <rect x="822.0" y="18.0" width="126.0" height="20.0" rx="10.0" fill="#0D1A1C" stroke="#115E59" stroke-width="1"/>
+  <text x="885.0" y="31.0" text-anchor="middle" class="m" font-size="8.7" font-weight="500" fill="#2DD4BF">Lowest VRAM</text>
+  <rect x="956.0" y="18.0" width="96.0" height="20.0" rx="10.0" fill="#141824" stroke="#262D40" stroke-width="1"/>
+  <text x="1004.0" y="31.0" text-anchor="middle" class="m" font-size="8.7" font-weight="500" fill="#CBC6BE">Baseline</text>
+  <text x="34" y="59" class="s" font-size="19.5" font-weight="700" letter-spacing="-0.3" fill="#F5F2EC">Wan 2.2 Acceleration: LightX2V 4-Step LoRA (7.78×) &amp; EasyCache Low-VRAM</text>
+  <text x="34" y="80" class="m" font-size="10.8" fill="#8E8980">28B dual-expert MoE + 5B dense across ComfyUI + SageAttention 1.0.6, LightX2V LoRA, and stable-diffusion.cpp</text>
+  <line x1="24" y1="94" x2="1056" y2="94" stroke="#1E2434" stroke-width="1"/>
+  <text x="34" y="114" class="m" font-size="8.8" font-weight="600" letter-spacing="0.5" fill="#635F57">#</text>
+  <text x="64" y="114" class="m" font-size="8.8" font-weight="600" letter-spacing="0.5" fill="#635F57">ENGINE &amp; CONFIGURATION</text>
+  <text x="354" y="114" class="m" font-size="8.8" font-weight="600" letter-spacing="0.5" fill="#635F57">WALL-CLOCK TELEMETRY (LOWER IS BETTER)</text>
+  <text x="892" y="114" text-anchor="end" class="m" font-size="8.8" font-weight="600" letter-spacing="0.5" fill="#635F57">LATENCY</text>
+  <text x="980" y="114" text-anchor="middle" class="m" font-size="8.8" font-weight="600" letter-spacing="0.5" fill="#635F57">VRAM · SPEEDUP</text>
+  <line x1="354.0" y1="124" x2="354.0" y2="520" stroke="#1E2434" stroke-width="1" stroke-dasharray="2 3"/>
+  <text x="354.0" y="542" text-anchor="middle" class="m" font-size="10" fill="#635F57">0s</text>
+  <line x1="411.0" y1="124" x2="411.0" y2="520" stroke="#1E2434" stroke-width="1" stroke-dasharray="2 3"/>
+  <text x="411.0" y="542" text-anchor="middle" class="m" font-size="10" fill="#635F57">50s</text>
+  <line x1="468.0" y1="124" x2="468.0" y2="520" stroke="#1E2434" stroke-width="1" stroke-dasharray="2 3"/>
+  <text x="468.0" y="542" text-anchor="middle" class="m" font-size="10" fill="#635F57">100s</text>
+  <line x1="525.0" y1="124" x2="525.0" y2="520" stroke="#1E2434" stroke-width="1" stroke-dasharray="2 3"/>
+  <text x="525.0" y="542" text-anchor="middle" class="m" font-size="10" fill="#635F57">150s</text>
+  <line x1="582.0" y1="124" x2="582.0" y2="520" stroke="#1E2434" stroke-width="1" stroke-dasharray="2 3"/>
+  <text x="582.0" y="542" text-anchor="middle" class="m" font-size="10" fill="#635F57">200s</text>
+  <line x1="639.0" y1="124" x2="639.0" y2="520" stroke="#1E2434" stroke-width="1" stroke-dasharray="2 3"/>
+  <text x="639.0" y="542" text-anchor="middle" class="m" font-size="10" fill="#635F57">250s</text>
+  <line x1="696.0" y1="124" x2="696.0" y2="520" stroke="#1E2434" stroke-width="1" stroke-dasharray="2 3"/>
+  <text x="696.0" y="542" text-anchor="middle" class="m" font-size="10" fill="#635F57">300s</text>
+  <line x1="753.0" y1="124" x2="753.0" y2="520" stroke="#1E2434" stroke-width="1" stroke-dasharray="2 3"/>
+  <text x="753.0" y="542" text-anchor="middle" class="m" font-size="10" fill="#635F57">350s</text>
+  <line x1="810.0" y1="124" x2="810.0" y2="520" stroke="#1E2434" stroke-width="1" stroke-dasharray="2 3"/>
+  <text x="810.0" y="542" text-anchor="middle" class="m" font-size="10" fill="#635F57">400s</text>
+  <line x1="354" y1="520" x2="810" y2="520" stroke="#262D40" stroke-width="1"/>
+  <rect x="24" y="131" width="1032" height="50" rx="7" fill="#17110E" fill-opacity="0.72"/>
+  <rect x="32.0" y="145.0" width="24.0" height="20.0" rx="10.0" fill="#24160D" stroke="#7C3D12" stroke-width="1"/>
+  <text x="44.0" y="158.2" text-anchor="middle" class="m" font-size="9.0" font-weight="600" fill="#FB923C">01</text>
+  <text x="66" y="151" class="s" font-size="12.8" font-weight="600" fill="#F5F2EC">Wan 2.2 5B · ComfyUI SDPA</text>
+  <text x="66" y="168" class="m" font-size="9.6" fill="#8E8980">20 steps · cfg=5.0 · resident FP16</text>
+  <rect x="354" y="153" width="456" height="6" rx="3" fill="#181C28"/>
+  <rect x="354" y="153" width="456" height="6" rx="3" fill="url(#c2-hatch-neutral)" fill-opacity="0.7"/>
+  <rect x="354" y="151" width="38.0" height="10" rx="5" fill="url(#c2-bar-amber)"/>
+  <circle cx="392.0" cy="156" r="6.5" fill="#F97316" fill-opacity="0.22"/>
+  <circle cx="392.0" cy="156" r="3.8" fill="#0B0D13" stroke="#FDBA74" stroke-width="2"/>
+  <text x="892" y="160" text-anchor="end" class="m" font-size="12.6" font-weight="700" fill="#F5F2EC">33.33 s</text>
+  <rect x="906.0" y="144.0" width="148.0" height="23.0" rx="11.5" fill="#21150D" stroke="#7C3D12" stroke-width="1"/>
+  <text x="980.0" y="158.7" text-anchor="middle" class="m" font-size="9.2" font-weight="600" fill="#FB923C">22.97 GiB · 1.00x</text>
+  <line x1="28" y1="184" x2="1052" y2="184" stroke="#1E2434" stroke-width="0.9"/>
+  <rect x="32.0" y="201.0" width="24.0" height="20.0" rx="10.0" fill="#141824" stroke="#262D40" stroke-width="1"/>
+  <text x="44.0" y="214.2" text-anchor="middle" class="m" font-size="9.0" font-weight="600" fill="#8E8980">02</text>
+  <text x="66" y="207" class="s" font-size="12.8" font-weight="500" fill="#F5F2EC">Wan 2.2 5B · ComfyUI + SageAttn</text>
+  <text x="66" y="224" class="m" font-size="9.6" fill="#635F57">20 steps · cfg=5.0 · saves 1.12 GiB</text>
+  <rect x="354" y="209" width="456" height="6" rx="3" fill="#181C28"/>
+  <rect x="354" y="207" width="38.3" height="10" rx="5" fill="url(#c2-bar-slate)"/>
+  <circle cx="392.3" cy="212" r="3.8" fill="#0B0D13" stroke="#7A8091" stroke-width="2"/>
+  <text x="892" y="216" text-anchor="end" class="m" font-size="12.6" font-weight="500" fill="#CBC6BE">33.58 s</text>
+  <rect x="906.0" y="200.0" width="148.0" height="23.0" rx="11.5" fill="#141824" stroke="#262D40" stroke-width="1"/>
+  <text x="980.0" y="214.7" text-anchor="middle" class="m" font-size="9.2" font-weight="600" fill="#CBC6BE">21.85 GiB</text>
+  <line x1="28" y1="240" x2="1052" y2="240" stroke="#1E2434" stroke-width="0.9"/>
+  <rect x="24" y="243" width="1032" height="50" rx="7" fill="#17110E" fill-opacity="0.72"/>
+  <rect x="32.0" y="257.0" width="24.0" height="20.0" rx="10.0" fill="#24160D" stroke="#7C3D12" stroke-width="1"/>
+  <text x="44.0" y="270.1" text-anchor="middle" class="m" font-size="9.0" font-weight="600" fill="#FB923C">03</text>
+  <text x="66" y="263" class="s" font-size="12.8" font-weight="600" fill="#F5F2EC">Wan 2.2 A14B · LightX2V 4-step (warm)</text>
+  <text x="66" y="280" class="m" font-size="9.6" fill="#8E8980">2 High + 2 Low LoRA · cfg=1.0</text>
+  <rect x="354" y="265" width="456" height="6" rx="3" fill="#181C28"/>
+  <rect x="354" y="265" width="456" height="6" rx="3" fill="url(#c2-hatch-neutral)" fill-opacity="0.7"/>
+  <rect x="354" y="263" width="50.9" height="10" rx="5" fill="url(#c2-bar-amber)"/>
+  <circle cx="404.9" cy="268" r="6.5" fill="#F97316" fill-opacity="0.22"/>
+  <circle cx="404.9" cy="268" r="3.8" fill="#0B0D13" stroke="#FDBA74" stroke-width="2"/>
+  <text x="892" y="272" text-anchor="end" class="m" font-size="12.6" font-weight="700" fill="#F5F2EC">44.66 s</text>
+  <rect x="906.0" y="256.0" width="148.0" height="23.0" rx="11.5" fill="#21150D" stroke="#7C3D12" stroke-width="1"/>
+  <text x="980.0" y="270.7" text-anchor="middle" class="m" font-size="9.2" font-weight="600" fill="#FB923C">23.03 GiB · 7.78x</text>
+  <line x1="28" y1="296" x2="1052" y2="296" stroke="#1E2434" stroke-width="0.9"/>
+  <rect x="32.0" y="313.0" width="24.0" height="20.0" rx="10.0" fill="#141824" stroke="#262D40" stroke-width="1"/>
+  <text x="44.0" y="326.1" text-anchor="middle" class="m" font-size="9.0" font-weight="600" fill="#8E8980">04</text>
+  <text x="66" y="319" class="s" font-size="12.8" font-weight="500" fill="#F5F2EC">Wan 2.2 A14B · LightX2V 4-step (cold)</text>
+  <text x="66" y="336" class="m" font-size="9.6" fill="#635F57">Includes first-time LoRA load + patch</text>
+  <rect x="354" y="321" width="456" height="6" rx="3" fill="#181C28"/>
+  <rect x="354" y="319" width="56.1" height="10" rx="5" fill="url(#c2-bar-slate)"/>
+  <circle cx="410.1" cy="324" r="3.8" fill="#0B0D13" stroke="#7A8091" stroke-width="2"/>
+  <text x="892" y="328" text-anchor="end" class="m" font-size="12.6" font-weight="500" fill="#CBC6BE">49.18 s</text>
+  <rect x="906.0" y="312.0" width="148.0" height="23.0" rx="11.5" fill="#141824" stroke="#262D40" stroke-width="1"/>
+  <text x="980.0" y="326.7" text-anchor="middle" class="m" font-size="9.2" font-weight="600" fill="#CBC6BE">23.15 GiB · 7.06x</text>
+  <line x1="28" y1="352" x2="1052" y2="352" stroke="#1E2434" stroke-width="0.9"/>
+  <rect x="24" y="355" width="1032" height="50" rx="7" fill="#0C1719" fill-opacity="0.72"/>
+  <rect x="32.0" y="369.0" width="24.0" height="20.0" rx="10.0" fill="#0D1B1D" stroke="#115E59" stroke-width="1"/>
+  <text x="44.0" y="382.1" text-anchor="middle" class="m" font-size="9.0" font-weight="600" fill="#2DD4BF">05</text>
+  <text x="66" y="375" class="s" font-size="12.8" font-weight="600" fill="#F5F2EC">Wan 2.2 5B · sd.cpp EasyCache</text>
+  <text x="66" y="392" class="m" font-size="9.6" fill="#8E8980">FlashAttn + --cache-mode easycache</text>
+  <rect x="354" y="377" width="456" height="6" rx="3" fill="#181C28"/>
+  <rect x="354" y="377" width="456" height="6" rx="3" fill="url(#c2-hatch-neutral)" fill-opacity="0.7"/>
+  <rect x="354" y="375" width="68.8" height="10" rx="5" fill="url(#c2-bar-teal)"/>
+  <circle cx="422.8" cy="380" r="6.5" fill="#14B8A6" fill-opacity="0.22"/>
+  <circle cx="422.8" cy="380" r="3.8" fill="#0B0D13" stroke="#5EEAD4" stroke-width="2"/>
+  <text x="892" y="384" text-anchor="end" class="m" font-size="12.6" font-weight="700" fill="#F5F2EC">60.37 s</text>
+  <rect x="906.0" y="368.0" width="148.0" height="23.0" rx="11.5" fill="#0D1C1E" stroke="#115E59" stroke-width="1"/>
+  <text x="980.0" y="382.7" text-anchor="middle" class="m" font-size="9.2" font-weight="600" fill="#2DD4BF">14.12 GiB · 1.53x vs FA</text>
+  <line x1="28" y1="408" x2="1052" y2="408" stroke="#1E2434" stroke-width="0.9"/>
+  <rect x="32.0" y="425.0" width="24.0" height="20.0" rx="10.0" fill="#141824" stroke="#262D40" stroke-width="1"/>
+  <text x="44.0" y="438.1" text-anchor="middle" class="m" font-size="9.0" font-weight="600" fill="#8E8980">06</text>
+  <text x="66" y="431" class="s" font-size="12.8" font-weight="500" fill="#F5F2EC">Wan 2.2 5B · sd.cpp FlashAttn</text>
+  <text x="66" y="448" class="m" font-size="9.6" fill="#635F57">20 steps · AVI container (lowest VRAM)</text>
+  <rect x="354" y="433" width="456" height="6" rx="3" fill="#181C28"/>
+  <rect x="354" y="431" width="105.4" height="10" rx="5" fill="url(#c2-bar-slate)"/>
+  <circle cx="459.4" cy="436" r="3.8" fill="#0B0D13" stroke="#7A8091" stroke-width="2"/>
+  <text x="892" y="440" text-anchor="end" class="m" font-size="12.6" font-weight="500" fill="#CBC6BE">92.42 s</text>
+  <rect x="906.0" y="424.0" width="148.0" height="23.0" rx="11.5" fill="#141824" stroke="#262D40" stroke-width="1"/>
+  <text x="980.0" y="438.7" text-anchor="middle" class="m" font-size="9.2" font-weight="600" fill="#CBC6BE">14.12 GiB</text>
+  <line x1="28" y1="464" x2="1052" y2="464" stroke="#1E2434" stroke-width="0.9"/>
+  <rect x="32.0" y="481.0" width="24.0" height="20.0" rx="10.0" fill="#141824" stroke="#262D40" stroke-width="1"/>
+  <text x="44.0" y="494.1" text-anchor="middle" class="m" font-size="9.0" font-weight="600" fill="#8E8980">07</text>
+  <text x="66" y="487" class="s" font-size="12.8" font-weight="500" fill="#F5F2EC">Wan 2.2 A14B · ComfyUI 20-step base</text>
+  <text x="66" y="504" class="m" font-size="9.6" fill="#635F57">10 High + 10 Low FP8 · cfg=3.5</text>
+  <rect x="354" y="489" width="456" height="6" rx="3" fill="#181C28"/>
+  <rect x="354" y="487" width="396.1" height="10" rx="5" fill="url(#c2-bar-slate)"/>
+  <circle cx="750.1" cy="492" r="3.8" fill="#0B0D13" stroke="#7A8091" stroke-width="2"/>
+  <text x="892" y="496" text-anchor="end" class="m" font-size="12.6" font-weight="500" fill="#CBC6BE">347.47 s</text>
+  <rect x="906.0" y="480.0" width="148.0" height="23.0" rx="11.5" fill="#141824" stroke="#262D40" stroke-width="1"/>
+  <text x="980.0" y="494.7" text-anchor="middle" class="m" font-size="9.2" font-weight="600" fill="#CBC6BE">21.61 GiB · 1.00x base</text>
 </svg>

@@ -16,15 +16,15 @@
 </p>
 
 <p>
-  <a href="assets/dashboard/badge-minimax-speedup.svg"><img src="assets/dashboard/badge-minimax-speedup.svg" alt="Ускорение 5.83x MiniMax-H3 на tela v0.5.20 serve против ComfyUI (40.11 с vs 233.89 с)" width="32%" /></a>
-  <a href="assets/dashboard/badge-vram-streaming.svg"><img src="assets/dashboard/badge-vram-streaming.svg" alt="Стриминг в 5.43 ГиБ VRAM на tela без потери скорости (51.24 с v0.5.18 / 52.21 с v0.5.20)" width="32%" /></a>
-  <a href="assets/dashboard/badge-wan22-speed.svg"><img src="assets/dashboard/badge-wan22-speed.svg" alt="Ускорение 7.78x Wan 2.2 A14B с LightX2V 4-step LoRA (44.66 с vs 347.47 с)" width="32%" /></a>
+  <a href="assets/dashboard/badge-minimax-speedup.svg"><img src="assets/dashboard/badge-minimax-speedup.svg" alt="Ускорение 5.83x MiniMax-H3 на tela v0.5.20 serve против ComfyUI (40.11 с vs 233.89 с)" width="32.5%" /></a>&nbsp;
+  <a href="assets/dashboard/badge-vram-streaming.svg"><img src="assets/dashboard/badge-vram-streaming.svg" alt="Стриминг в 5.43 ГиБ VRAM на tela без потери скорости (51.24 с v0.5.18 / 52.21 с v0.5.20)" width="32.5%" /></a>&nbsp;
+  <a href="assets/dashboard/badge-wan22-speed.svg"><img src="assets/dashboard/badge-wan22-speed.svg" alt="Ускорение 7.78x Wan 2.2 A14B с LightX2V 4-step LoRA (44.66 с vs 347.47 с)" width="32.5%" /></a>
 </p>
 
 <p>
-  <a href="assets/dashboard/badge-imagegen-warm.svg"><img src="assets/dashboard/badge-imagegen-warm.svg" alt="2.51 с на прогретом сервере 1024x1024 FLUX.2-Klein-4B (ComfyUI+SageAttention)" width="32%" /></a>
-  <a href="assets/dashboard/badge-warm-encode.svg"><img src="assets/dashboard/badge-warm-encode.svg" alt="0.00 с дисковый BlobStore промпта в tela v0.5.20 и 0.62 с pinned TE" width="32%" /></a>
-  <a href="assets/dashboard/badge-engines-tested.svg"><img src="assets/dashboard/badge-engines-tested.svg" alt="42 замеренных прогона на GPU 1 по 7 движкам, модулям runtime/ и метрикам качества" width="32%" /></a>
+  <a href="assets/dashboard/badge-imagegen-warm.svg"><img src="assets/dashboard/badge-imagegen-warm.svg" alt="2.51 с на прогретом сервере 1024x1024 FLUX.2-Klein-4B (ComfyUI+SageAttention)" width="32.5%" /></a>&nbsp;
+  <a href="assets/dashboard/badge-warm-encode.svg"><img src="assets/dashboard/badge-warm-encode.svg" alt="0.00 с дисковый BlobStore промпта в tela v0.5.20 и 0.62 с pinned TE" width="32.5%" /></a>&nbsp;
+  <a href="assets/dashboard/badge-engines-tested.svg"><img src="assets/dashboard/badge-engines-tested.svg" alt="42 замеренных прогона на GPU 1 по 7 движкам, модулям runtime/ и метрикам качества" width="32.5%" /></a>
 </p>
 
 <p>

@@ -1,15 +1,80 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="340" height="140" viewBox="0 0 340 140" role="img" aria-label="2.51 seconds warm 1024x1024 PNG generation">
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="166" viewBox="0 0 360 166" role="img" aria-label="2.51 seconds warm 1024x1024 PNG generation">
   <title>Fastest 1024px warm PNG</title>
   <desc>FLUX.2-Klein-4B · ComfyUI+SageAttention · ed-server 2.64s compute · Comfy 3.02s</desc>
   <style>
-    .s { font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+    .s { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'IBM Plex Sans', Helvetica, Arial, sans-serif; }
     .m { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
   </style>
-  <rect width="340" height="140" rx="8" fill="#0C0D12"/>
-  <rect x="0.5" y="0.5" width="339" height="139" rx="7.5" fill="none" stroke="#7C3D12" stroke-width="1"/>
-  <rect x="18" y="20" width="3" height="100" rx="1.5" fill="#F97316"/>
-  <text x="36" y="62" class="m" font-size="36" font-weight="600" letter-spacing="-1" fill="#F4F1EC">2.51<tspan class="m" font-size="13.5" font-weight="400" letter-spacing="0" dx="7" fill="#8D887E">sec</tspan></text>
-  <text x="36" y="88" class="s" font-size="13" font-weight="600" fill="#F4F1EC">Fastest 1024px warm PNG</text>
-  <text x="36" y="109" class="m" font-size="10" fill="#C7C2BA">FLUX.2-Klein-4B · ComfyUI+SageAttention</text>
-  <text x="36" y="124" class="m" font-size="9.4" fill="#646058">ed-server 2.64s compute · Comfy 3.02s</text>
+  <defs>
+    <linearGradient id="b3-bg-canvas" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0D1018"/>
+      <stop offset="100%" stop-color="#080A0F"/>
+    </linearGradient>
+    <linearGradient id="b3-card-surface" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#141824"/>
+      <stop offset="100%" stop-color="#0B0D13"/>
+    </linearGradient>
+    <linearGradient id="b3-amber-card" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1B130E"/>
+      <stop offset="100%" stop-color="#0E0D10"/>
+    </linearGradient>
+    <linearGradient id="b3-teal-card" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0D191B"/>
+      <stop offset="100%" stop-color="#0B0E13"/>
+    </linearGradient>
+    <linearGradient id="b3-bar-amber" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#C2410C"/>
+      <stop offset="65%" stop-color="#F97316"/>
+      <stop offset="100%" stop-color="#FDBA74"/>
+    </linearGradient>
+    <linearGradient id="b3-bar-teal" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0F766E"/>
+      <stop offset="65%" stop-color="#14B8A6"/>
+      <stop offset="100%" stop-color="#5EEAD4"/>
+    </linearGradient>
+    <linearGradient id="b3-bar-slate" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#3A4050"/>
+      <stop offset="100%" stop-color="#767C8D"/>
+    </linearGradient>
+    <radialGradient id="b3-glow-amber" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#F97316" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#F97316" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="b3-glow-teal" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#14B8A6" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#14B8A6" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="b3-hatch-neutral" width="7" height="7" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#252C3E" stroke-width="1.5"/>
+    </pattern>
+    <pattern id="b3-hatch-amber" width="6" height="6" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#F97316" stroke-opacity="0.34" stroke-width="1.5"/>
+    </pattern>
+    <pattern id="b3-hatch-teal" width="6" height="6" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#14B8A6" stroke-opacity="0.32" stroke-width="1.5"/>
+    </pattern>
+    <pattern id="b3-dot-matrix" width="14" height="14" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.9" fill="#2A3245" fill-opacity="0.65"/>
+    </pattern>
+  </defs>
+  <rect width="360" height="166" rx="11" fill="url(#b3-card-surface)"/>
+  <rect x="0.5" y="0.5" width="359" height="165" rx="10.5" fill="none" stroke="#854014" stroke-width="1"/>
+  <rect x="20" y="0.5" width="96" height="2" rx="1" fill="url(#b3-bar-amber)"/>
+  <path d="M8.0 13.5 V8.0 H13.5 M346.5 8.0 H352.0 V13.5 M8.0 152.5 V158.0 H13.5 M346.5 158.0 H352.0 V152.5" fill="none" stroke="#2C3448" stroke-width="1.25" stroke-linecap="square"/>
+  <rect x="20.0" y="14.0" width="96.0" height="18.0" rx="9.0" fill="#21150D" stroke="#7C3D12" stroke-width="1"/>
+  <text x="68.0" y="25.9" text-anchor="middle" class="m" font-size="8.4" font-weight="600" fill="#FB923C">1024PX IMAGE</text>
+  <text x="340" y="26.5" text-anchor="end" class="m" font-size="9.0" font-weight="500" fill="#635F57">04 // SAGE + GGUF</text>
+  <text x="20" y="74" class="m" font-size="34" font-weight="700" letter-spacing="-1.0" fill="#F5F2EC">2.51<tspan font-size="12.5" font-weight="400" letter-spacing="0" dx="5" fill="#8E8980">sec</tspan></text>
+  <text x="20" y="100" class="s" font-size="13.2" font-weight="600" fill="#F5F2EC">Fastest 1024px warm PNG</text>
+  <line x1="250" y1="96" x2="338" y2="96" stroke="#1E2434" stroke-width="1"/>
+  <rect x="254.0" y="49.0" width="11" height="46" rx="3" fill="url(#b3bar-amber)"/>
+  <circle cx="259.5" cy="43.0" r="2.5" fill="#FDBA74"/>
+  <rect x="271.0" y="54.0" width="11" height="41" rx="3" fill="url(#b3bar-teal)"/>
+  <rect x="288.0" y="63.0" width="11" height="32" rx="3" fill="#7A8091"/>
+  <rect x="305.0" y="67.0" width="11" height="28" rx="3" fill="url(#b3bar-teal)"/>
+  <rect x="322.0" y="80.0" width="11" height="15" rx="3" fill="#3B404F"/>
+  <text x="294" y="107" text-anchor="middle" class="m" font-size="8.0" font-weight="600" fill="#FB923C">2.51s FASTEST</text>
+  <line x1="20" y1="115" x2="340" y2="115" stroke="#1E2434" stroke-width="1"/>
+  <text x="20" y="133" class="m" font-size="9.9" fill="#CBC6BE">FLUX.2-Klein-4B · ComfyUI+SageAttention</text>
+  <text x="20" y="150" class="m" font-size="9.3" fill="#635F57">ed-server 2.64s compute · Comfy 3.02s</text>
 </svg>

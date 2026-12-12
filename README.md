@@ -16,15 +16,15 @@
 </p>
 
 <p>
-  <a href="assets/dashboard/badge-minimax-speedup.svg"><img src="assets/dashboard/badge-minimax-speedup.svg" alt="5.83x faster MiniMax-H3 on tela v0.5.20 serve vs ComfyUI (40.11s vs 233.89s)" width="32%" /></a>
-  <a href="assets/dashboard/badge-vram-streaming.svg"><img src="assets/dashboard/badge-vram-streaming.svg" alt="5.43 GiB peak VRAM streaming on tela with zero speed penalty (51.24s v0.5.18 / 52.21s v0.5.20)" width="32%" /></a>
-  <a href="assets/dashboard/badge-wan22-speed.svg"><img src="assets/dashboard/badge-wan22-speed.svg" alt="7.78x Wan 2.2 A14B speedup using LightX2V 4-step LoRA (44.66s vs 347.47s)" width="32%" /></a>
+  <a href="assets/dashboard/badge-minimax-speedup.svg"><img src="assets/dashboard/badge-minimax-speedup.svg" alt="5.83x faster MiniMax-H3 on tela v0.5.20 serve vs ComfyUI (40.11s vs 233.89s)" width="32.5%" /></a>&nbsp;
+  <a href="assets/dashboard/badge-vram-streaming.svg"><img src="assets/dashboard/badge-vram-streaming.svg" alt="5.43 GiB peak VRAM streaming on tela with zero speed penalty (51.24s v0.5.18 / 52.21s v0.5.20)" width="32.5%" /></a>&nbsp;
+  <a href="assets/dashboard/badge-wan22-speed.svg"><img src="assets/dashboard/badge-wan22-speed.svg" alt="7.78x Wan 2.2 A14B speedup using LightX2V 4-step LoRA (44.66s vs 347.47s)" width="32.5%" /></a>
 </p>
 
 <p>
-  <a href="assets/dashboard/badge-imagegen-warm.svg"><img src="assets/dashboard/badge-imagegen-warm.svg" alt="2.51s warm 1024x1024 FLUX.2-Klein-4B PNG on ComfyUI+SageAttention (2.64s ed-server compute)" width="32%" /></a>
-  <a href="assets/dashboard/badge-warm-encode.svg"><img src="assets/dashboard/badge-warm-encode.svg" alt="0.00s warm prompt encode via tela v0.5.20 disk BlobStore and 0.62s pinned RAM TE" width="32%" /></a>
-  <a href="assets/dashboard/badge-engines-tested.svg"><img src="assets/dashboard/badge-engines-tested.svg" alt="42 measured GPU 1 runs across 7 engines, 4 runtime modules, and quality evaluation" width="32%" /></a>
+  <a href="assets/dashboard/badge-imagegen-warm.svg"><img src="assets/dashboard/badge-imagegen-warm.svg" alt="2.51s warm 1024x1024 FLUX.2-Klein-4B PNG on ComfyUI+SageAttention (2.64s ed-server compute)" width="32.5%" /></a>&nbsp;
+  <a href="assets/dashboard/badge-warm-encode.svg"><img src="assets/dashboard/badge-warm-encode.svg" alt="0.00s warm prompt encode via tela v0.5.20 disk BlobStore and 0.62s pinned RAM TE" width="32.5%" /></a>&nbsp;
+  <a href="assets/dashboard/badge-engines-tested.svg"><img src="assets/dashboard/badge-engines-tested.svg" alt="42 measured GPU 1 runs across 7 engines, 4 runtime modules, and quality evaluation" width="32.5%" /></a>
 </p>
 
 <p>

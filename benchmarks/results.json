@@ -839,63 +839,71 @@
         "vram_gib": 5.43,
         "wall_s": 51.24,
         "tone": "teal",
-        "dx": -14,
-        "dy": -34
+        "dx": 18,
+        "dy": -26
       },
       {
         "label": "sd.cpp EasyCache (Wan 5B)",
         "vram_gib": 14.12,
         "wall_s": 60.37,
         "tone": "teal",
-        "dx": -14,
-        "dy": 14
+        "dx": -18,
+        "dy": 22
       },
       {
         "label": "sd.cpp FlashAttn (Wan 5B)",
         "vram_gib": 14.12,
         "wall_s": 92.42,
         "tone": "neutral",
-        "dx": -14,
-        "dy": -22
+        "dx": -18,
+        "dy": -34
       },
       {
         "label": "Comfy+Sage (Wan 5B)",
         "vram_gib": 21.85,
         "wall_s": 33.58,
         "tone": "neutral",
-        "dx": -24,
-        "dy": 2
+        "dx": -26,
+        "dy": 0
       },
       {
-        "label": "tela v0.5.20 Spark+Tea (CLI)",
-        "vram_gib": 22.59,
-        "wall_s": 47.13,
+        "label": "tela v0.5.20 serve+Tea (H3)",
+        "vram_gib": 22.76,
+        "wall_s": 40.11,
         "tone": "accent",
-        "dx": -34,
-        "dy": -58
+        "dx": -62,
+        "dy": -28
       },
       {
         "label": "Comfy+LightX2V 4-step (A14B)",
         "vram_gib": 23.03,
         "wall_s": 44.66,
         "tone": "accent",
-        "dx": -34,
-        "dy": -26
+        "dx": -72,
+        "dy": -60
+      },
+      {
+        "label": "tela v0.5.20 Spark+Tea (CLI)",
+        "vram_gib": 22.59,
+        "wall_s": 47.13,
+        "tone": "accent",
+        "dx": -56,
+        "dy": -93
       },
       {
         "label": "tela v0.5.20 Dense (H3 73f)",
         "vram_gib": 22.59,
         "wall_s": 72.62,
         "tone": "neutral",
-        "dx": -34,
-        "dy": -82
+        "dx": -42,
+        "dy": -107
       },
       {
         "label": "ComfyUI Baseline (H3 73f)",
         "vram_gib": 23.48,
         "wall_s": 233.89,
         "tone": "neutral",
-        "dx": -14,
+        "dx": -18,
         "dy": -8
       },
       {
@@ -903,7 +911,7 @@
         "vram_gib": 21.61,
         "wall_s": 347.47,
         "tone": "neutral",
-        "dx": -14,
+        "dx": -18,
         "dy": -8
       }
     ]
