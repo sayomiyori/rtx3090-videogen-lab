@@ -1,0 +1,8 @@
+videogen_lab:
+  base_path: /srv/models/videogen-3090-lab/models
+  loras: loras
+
+wan22_a14b:
+  base_path: /srv/models/weights/Wan2.2-T2V-A14B-FP8
+  diffusion_models: diffusion_models
+  vae: vae

@@ -1,0 +1,7 @@
+converting inputs -> '/srv/models/videogen-3090-lab/models/gguf/flux-2-klein-4b-q8_0.gguf' (type=8)
+/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/core/runtime/model_loader.cpp:1178 [info] load /srv/models/hard-pro-content/comfyui/app/models/diffusion_models/flux-2-klein-4b.safetensors using safetensors format
+/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/utils/model_io/convert.cpp:534 [info] model tensors mem size: 4013.14MB
+loading tensors 95/149 0.01MB 0.01sloading tensors 107/149 37.51MB 0.21sloading tensors 127/149 217.51MB 0.41sloading tensors 127/149 217.51MB 0.61sloading tensors 142/149 595.51MB 0.81s/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/core/runtime/model_loader.cpp:2041 [info] loading tensor data completed in 2.83s
+/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/utils/model_io/convert.cpp:99 [info] load tensors done
+/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/utils/model_io/gguf_io.cpp:194 [info] trying to save tensors to /srv/models/videogen-3090-lab/models/gguf/flux-2-klein-4b-q8_0.gguf
+conversion succeeded: /srv/models/videogen-3090-lab/models/gguf/flux-2-klein-4b-q8_0.gguf

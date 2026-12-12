@@ -1,0 +1,30 @@
+# id=sdcpp-zimage-1024-fa engine=sd.cpp-571e42f model=z_image_turbo_bf16 gpu=1
+# cmd=/srv/models/videogen-3090-lab/engines/stable-diffusion.cpp/build/bin/sd-cli --diffusion-model /srv/models/hard-pro-content/comfyui/app/models/diffusion_models/z_image_turbo_bf16.safetensors --llm /srv/models/hard-pro-content/comfyui/app/models/text_encoders/qwen_3_4b.safetensors --vae /srv/models/hard-pro-content/comfyui/app/models/vae/ae.safetensors -p 'A cinematic slow-motion tracking shot of a red sports car drifting through rain-soaked neon Tokyo streets at night, wet asphalt reflections, volumetric fog, 35mm film grain' -W 1024 -H 1024 --steps 8 --cfg-scale 1.0 -s 42 --attn-type flash -o /srv/models/videogen-3090-lab/outputs/sdcpp_zimg_fa.png
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 24124 MiB):
+  Device 0: NVIDIA GeForce RTX 3090, compute capability 8.6, VMM: yes, VRAM: 24124 MiB
+[I] Detected model family: Z-Image (z_image_turbo_bf16.safetensors) --- generation.cpp:139
+[I] conv2d direct auto: CUDA0 -> off (no implicit GEMM path) --- conv_direct.cpp:90
+[I] conv3d direct auto: CUDA0 -> on (implicit GEMM) --- conv_direct.cpp:87
+[I] Diffusion model weights: 11743.02 MiB --- model_runtime.cpp:506
+[I] Conditioner model weights: 7672.62 MiB --- model_runtime.cpp:506
+[I] using VAE for encoding / decoding --- component_builders.cpp:187
+[I] VAE weights: 160.00 MiB --- model_runtime.cpp:506
+[I] loading 386/398 tensors from /srv/models/hard-pro-content/comfyui/app/models/text_encoders/qwen_3_4b.safetensors --- model_loader.cpp:1226
+  |#######                                           |  47/386 -   9.18MB/s[K  |#######################                           | 170/386 -  11.00GB/s[K  |##########################################        | 322/386 -  11.84GB/s[K  |##################################################| 386/386 -   9.25GB/s[K
+[I] loading tensors completed, taking 0.79s (read: 0.04s, memcpy: 0.00s, convert: 0.00s, copy_to_backend: 0.42s) --- model_loader.cpp:1490
+[I] encode_prompt completed in 1.00 s --- executor.cpp:22
+[I] running in FLOW mode --- denoising_parameterization.cpp:67
+[I] get_sigmas with discrete scheduler --- denoiser.hpp:1131
+[I] sampling started: method=euler, steps=8 --- sampling.cpp:59
+[I] loading 452/453 tensors from /srv/models/hard-pro-content/comfyui/app/models/diffusion_models/z_image_turbo_bf16.safetensors --- model_loader.cpp:1226
+  |########                                          |  71/452 - 651.89MB/s[K  |##############                                    | 121/452 -   6.47GB/s[K  |#########################                         | 217/452 -  10.35GB/s[K  |###################################               | 313/452 -  11.28GB/s[K  |#############################################     | 406/452 -  11.48GB/s[K  |##################################################| 452/452 -   8.79GB/s[K
+[I] loading tensors completed, taking 1.30s (read: 0.08s, memcpy: 0.00s, convert: 0.00s, copy_to_backend: 0.74s) --- model_loader.cpp:1490
+  |======>                                           | 1/8 -   2.99s/it - ETA 00:20[K  |============>                                     | 2/8 -   1.48s/it - ETA 00:13[K  |==================>                               | 3/8 -   1.39s/it - ETA 00:09[K  |=========================>                        | 4/8 -   1.42s/it - ETA 00:07[K  |===============================>                  | 5/8 -   1.46s/it - ETA 00:05[K  |=====================================>            | 6/8 -   1.44s/it - ETA 00:03[K  |===========================================>      | 7/8 -   1.41s/it - ETA 00:01[K  |==================================================| 8/8 -   1.39s/it[K
+[I] sample completed in 13.03 s --- executor.cpp:22
+[I] loading 138/244 tensors from /srv/models/hard-pro-content/comfyui/app/models/vae/ae.safetensors --- model_loader.cpp:1226
+  |###################                               |  50/138 - 329.84MB/s[K  |##################################################| 138/138 - 917.48MB/s[K
+[I] loading tensors completed, taking 0.21s (read: 0.00s, memcpy: 0.00s, convert: 0.00s, copy_to_backend: 0.03s) --- model_loader.cpp:1490
+[I] vae_decode completed in 892.43 ms --- executor.cpp:22
+[I] DGL execution completed in 15.41 s --- executor.cpp:22
+[I] save result image 0 to '/srv/models/videogen-3090-lab/outputs/sdcpp_zimg_fa.png' (success) --- main.cpp:481
+[I] 1/1 images saved --- main.cpp:557

@@ -1,0 +1,33 @@
+# id=sdcpp-wan22-5b-480p-49f-fa engine=sd.cpp-571e42f model=wan2.2_ti2v_5B_fp16 gpu=1
+# cmd=/srv/models/videogen-3090-lab/engines/stable-diffusion.cpp/build/bin/sd-cli -M vid_gen --diffusion-model /srv/models/hard-pro-content/comfyui/app/models/diffusion_models/wan2.2_ti2v_5B_fp16.safetensors --t5xxl /srv/models/hard-pro-content/comfyui/app/models/text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors --vae /srv/models/hard-pro-content/comfyui/app/models/vae/wan2.2_vae.safetensors -p 'A cinematic slow-motion tracking shot of a red sports car drifting through rain-soaked neon Tokyo streets at night, wet asphalt reflections, volumetric fog, 35mm film grain' -n 'blurry, distorted, low quality' -W 832 -H 480 --video-frames 49 --fps 24 --steps 20 --cfg-scale 5.0 -s 42 --attn-type flash --vae-tiling --vae-tile-size 256x256 -o /srv/models/videogen-3090-lab/outputs/sdcpp_wan5b_fa.mp4
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 24124 MiB):
+  Device 0: NVIDIA GeForce RTX 3090, compute capability 8.6, VMM: yes, VRAM: 24124 MiB
+[I] Detected model family: Wan 2.2 TI2V (wan2.2_ti2v_5B_fp16.safetensors) --- generation.cpp:139
+[I] Wan2.2-TI2V-5B --- wan.hpp:963
+[I] conv2d direct auto: CUDA0 -> off (no implicit GEMM path) --- conv_direct.cpp:90
+[I] conv3d direct auto: CUDA0 -> on (implicit GEMM) --- conv_direct.cpp:87
+[I] Diffusion model weights: 9540.93 MiB --- model_runtime.cpp:506
+[I] Conditioner model weights: 6419.86 MiB --- model_runtime.cpp:506
+[I] using VAE for encoding / decoding --- component_builders.cpp:187
+[I] VAE weights: 1344.24 MiB --- model_runtime.cpp:506
+[I] loading 410/411 tensors from /srv/models/hard-pro-content/comfyui/app/models/text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors --- model_loader.cpp:1226
+  |#########                                         |  72/410 -  15.65MB/s[K  |#################################                 | 269/410 -  11.43GB/s[K  |##################################################| 410/410 -   3.01GB/s[K
+[I] loading tensors completed, taking 2.08s (read: 0.03s, memcpy: 0.00s, convert: 0.00s, copy_to_backend: 0.28s) --- model_loader.cpp:1490
+[I] encode_prompt completed in 2.45 s --- executor.cpp:22
+[I] encode_prompt completed in 173.65 ms --- executor.cpp:22
+[I] running in FLOW mode --- denoising_parameterization.cpp:67
+[I] get_sigmas with discrete scheduler --- denoiser.hpp:1131
+[I] sampling started: method=euler, steps=20 --- sampling.cpp:59
+[I] loading 825/825 tensors from /srv/models/hard-pro-content/comfyui/app/models/diffusion_models/wan2.2_ti2v_5B_fp16.safetensors --- model_loader.cpp:1226
+  |######                                            |  83/825 -  91.41MB/s[K  |################                                  | 254/825 -  10.87GB/s[K  |##############################                    | 482/825 -  12.01GB/s[K  |##########################################        | 692/825 -  11.88GB/s[K  |##################################################| 825/825 -   7.75GB/s[K
+[I] loading tensors completed, taking 1.20s (read: 0.06s, memcpy: 0.00s, convert: 0.00s, copy_to_backend: 0.61s) --- model_loader.cpp:1490
+  |==>                                               |  1/20 -   4.70s/it - ETA 01:29[K  |=====>                                            |  2/20 -   3.29s/it - ETA 01:11[K  |=======>                                          |  3/20 -   3.28s/it - ETA 01:03[K  |==========>                                       |  4/20 -   3.34s/it - ETA 00:58[K  |============>                                     |  5/20 -   3.20s/it - ETA 00:53[K  |===============>                                  |  6/20 -   3.30s/it - ETA 00:49[K  |=================>                                |  7/20 -   3.30s/it - ETA 00:45[K  |====================>                             |  8/20 -   3.27s/it - ETA 00:41[K  |======================>                           |  9/20 -   3.27s/it - ETA 00:37[K  |=========================>                        | 10/20 -   3.27s/it - ETA 00:34[K  |===========================>                      | 11/20 -   3.29s/it - ETA 00:30[K  |==============================>                   | 12/20 -   3.24s/it - ETA 00:27[K  |================================>                 | 13/20 -   3.27s/it - ETA 00:23[K  |===================================>              | 14/20 -   3.20s/it - ETA 00:20[K  |=====================================>            | 15/20 -   3.26s/it - ETA 00:16[K  |========================================>         | 16/20 -   3.22s/it - ETA 00:13[K  |==========================================>       | 17/20 -   3.26s/it - ETA 00:10[K  |=============================================>    | 18/20 -   3.30s/it - ETA 00:06[K  |===============================================>  | 19/20 -   3.26s/it - ETA 00:03[K  |==================================================| 20/20 -   3.20s/it[K
+[I] sample completed in 66.78 s --- executor.cpp:22
+[I] loading 110/196 tensors from /srv/models/hard-pro-content/comfyui/app/models/vae/wan2.2_vae.safetensors --- model_loader.cpp:1226
+  |##################################                |  73/110 - 447.87MB/s[K  |##################################################| 110/110 -   4.55GB/s[K
+[I] loading tensors completed, taking 0.23s (read: 0.01s, memcpy: 0.00s, convert: 0.00s, copy_to_backend: 0.08s) --- model_loader.cpp:1490
+  |=====>                                            |  1/10 -   2.66s/it - ETA 00:23[K  |==========>                                       |  2/10 -   2.20s/it - ETA 00:19[K  |===============>                                  |  3/10 -   2.19s/it - ETA 00:16[K  |====================>                             |  4/10 -   2.19s/it - ETA 00:13[K  |=========================>                        |  5/10 -   2.19s/it - ETA 00:11[K  |==============================>                   |  6/10 -   2.19s/it - ETA 00:09[K  |===================================>              |  7/10 -   2.19s/it - ETA 00:06[K  |========================================>         |  8/10 -   2.19s/it - ETA 00:04[K  |=============================================>    |  9/10 -   2.19s/it - ETA 00:02[K  |==================================================| 10/10 -   2.19s/it[K
+[I] vae_decode completed in 22.60 s --- executor.cpp:22
+[I] DGL execution completed in 92.63 s --- executor.cpp:22
+[E] media I/O failed: line 1, column 24: video output format 'mp4' requires FFmpeg --- media_io.cpp:21
+[E] Failed to save result video to '/srv/models/videogen-3090-lab/outputs/sdcpp_wan5b_fa.mp4' --- main.cpp:539

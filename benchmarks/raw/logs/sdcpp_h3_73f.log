@@ -1,0 +1,11 @@
+# id=sdcpp-minimax-h3-check engine=sd.cpp-571e42f model=minimax_h3_fl2va_int8_convrot gpu=1
+# cmd=/srv/models/videogen-3090-lab/engines/stable-diffusion.cpp/build/bin/sd-cli -M vid_gen --diffusion-model /srv/models/weights/MiniMax-H3/diffusion_models/minimax_h3_fl2va_pruned_int8_convrot.safetensors --llm /srv/models/weights/MiniMax-H3/text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors --vae /srv/models/weights/MiniMax-H3/vae/minimax_h3_video_vae_fp16.safetensors --audio-vae /srv/models/weights/MiniMax-H3/vae/minimax_h3_audio_vae_fp32.safetensors -p 'A cinematic slow-motion tracking shot of a red sports car drifting through rain-soaked neon Tokyo streets at night, wet asphalt reflections, volumetric fog, 35mm film grain' -W 832 -H 480 --video-frames 73 --fps 24 --steps 25 --cfg-scale 1.0 -s 42 --attn-type flash -o /srv/models/videogen-3090-lab/outputs/sdcpp_h3_73f.mp4
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 24124 MiB):
+  Device 0: NVIDIA GeForce RTX 3090, compute capability 8.6, VMM: yes, VRAM: 24124 MiB
+[I] Detected model family: MiniMax-H3 (minimax_h3_fl2va_pruned_int8_convrot.safetensors) --- generation.cpp:139
+[I] MiniMax-H3 attention chunk budget: 2 GiB (0 disables grouping) --- minimax_h3.hpp:1386
+[I] conv2d direct auto: CUDA0 -> off (no implicit GEMM path) --- conv_direct.cpp:90
+[I] conv3d direct auto: CUDA0 -> on (implicit GEMM) --- conv_direct.cpp:87
+[I] Diffusion model weights: 20083.17 MiB --- model_runtime.cpp:506
+[E] failed to build model runners: unsupported weight scale for 'text_encoders.llm.model.layers.46.mlp.down_proj.weight_scale': [1600, 5120, 1, 1], expected a scalar or 5120 output scales --- component_builders.cpp:60
+[E] generate failed: line 77, column 17: cannot load component from '/srv/models/weights/MiniMax-H3/text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors' --- main.cpp:835

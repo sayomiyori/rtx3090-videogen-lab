@@ -1,0 +1,53 @@
+loading edge-dit model: /srv/models/hard-pro-content/comfyui/app/models/diffusion_models/flux-2-klein-4b.safetensors
+/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/core/runtime/model_runtime.cpp:231 [info] auto thread count: 32 (physical cores=32, logical=64)
+/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/core/runtime/model_runtime.cpp:280 [info] requested backend: cuda
+/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/core/backend/ggml/ggml_extend.hpp:85 [info] ggml_cuda_init: found 1 CUDA devices (Total VRAM: 24124 MiB):
+
+/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/core/backend/ggml/ggml_extend.hpp:85 [info]   Device 0: NVIDIA GeForce RTX 3090, compute capability 8.6, VMM: yes, VRAM: 24124 MiB
+
+/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/core/runtime/model_runtime.cpp:291 [info] default backend: CUDA0
+/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/core/runtime/model_runtime.cpp:816 [info] auto-enabled VAE tiling (GPU total VRAM 23.6 GiB <= 25 GiB threshold)
+/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/core/runtime/model_loader.cpp:767 [info] loading diffusion model from '/srv/models/hard-pro-content/comfyui/app/models/diffusion_models/flux-2-klein-4b.safetensors'
+/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/core/runtime/model_loader.cpp:1178 [info] load /srv/models/hard-pro-content/comfyui/app/models/diffusion_models/flux-2-klein-4b.safetensors using safetensors format
+/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/core/runtime/model_loader.cpp:767 [info] loading llm from '/srv/models/hard-pro-content/comfyui/app/models/text_encoders/qwen_3_4b.safetensors'
+/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/core/runtime/model_loader.cpp:1178 [info] load /srv/models/hard-pro-content/comfyui/app/models/text_encoders/qwen_3_4b.safetensors using safetensors format
+/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/core/runtime/model_loader.cpp:767 [info] loading vae from '/srv/models/hard-pro-content/comfyui/app/models/vae/flux2-vae.safetensors'
+/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/core/runtime/model_loader.cpp:1178 [info] load /srv/models/hard-pro-content/comfyui/app/models/vae/flux2-vae.safetensors using safetensors format
+/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/core/runtime/model_loader.cpp:959 [info] model loader initialized: version=flux2-klein, files=3, tensors=798
+/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/dit_models/pipelines/flux_pipeline.cpp:447 [info] model component diffusion    tensors=149 bytes=7392.01MB types=[bf16=149]
+/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/dit_models/pipelines/flux_pipeline.cpp:453 [debug]   example tensor: model.diffusion_model.double_blocks.0.img_attn.norm.key_norm.scale
+/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/dit_models/pipelines/flux_pipeline.cpp:453 [debug]   example tensor: model.diffusion_model.double_blocks.0.img_attn.norm.query_norm.scale
+/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/dit_models/pipelines/flux_pipeline.cpp:453 [debug]   example tensor: model.diffusion_model.double_blocks.0.img_attn.proj.weight
+/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/dit_models/pipelines/flux_pipeline.cpp:447 [info] model component text_encoder tensors=398 bytes=7672.25MB types=[bf16=398]
+/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/dit_models/pipelines/flux_pipeline.cpp:453 [debug]   example tensor: text_encoders.llm.model.embed_tokens.weight
+/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/dit_models/pipelines/flux_pipeline.cpp:453 [debug]   example tensor: text_encoders.llm.model.layers.0.input_layernorm.weight
+/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/dit_models/pipelines/flux_pipeline.cpp:453 [debug]   example tensor: text_encoders.llm.model.layers.0.mlp.down_proj.weight
+/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/dit_models/pipelines/flux_pipeline.cpp:447 [info] model component vae          tensors=251 bytes=320.61MB types=[f32=250, i32=1]
+/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/dit_models/pipelines/flux_pipeline.cpp:453 [debug]   example tensor: first_stage_model.bn.num_batches_tracked
+/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/dit_models/pipelines/flux_pipeline.cpp:453 [debug]   example tensor: first_stage_model.bn.running_mean
+/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/dit_models/pipelines/flux_pipeline.cpp:453 [debug]   example tensor: first_stage_model.bn.running_var
+/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/dit_models/models/flux.hpp:4885 [info] flux: depth = 5, depth_single_blocks = 20, guidance_embed = false, context_in_dim = 7680, hidden_size = 3072, num_heads = 24
+/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/dit_models/models/flux.hpp:4893 [info] flux activation dtype: f32 (bf16_tensors=149/149)
+/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/dit_models/pipelines/flux_pipeline.cpp:603 [info] flux transformer spec declared 149 tensors; missing=0 shape_mismatch=0 unexpected=0
+/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/core/runtime/model_runtime.cpp:521 [info] auto-allocate: 'model.diffusion_model' 7.22 GB -> RESIDENT (16.08 GB budget left)
+/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/core/runtime/model_runtime.cpp:521 [info] auto-allocate: 'text_encoders' 7.49 GB -> RESIDENT (8.59 GB budget left)
+/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/core/runtime/model_runtime.cpp:521 [info] auto-allocate: 'first_stage_model' 0.31 GB -> RESIDENT (8.28 GB budget left)
+/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/core/runtime/model_runtime.cpp:559 [info] auto-allocate: segment budget = 6.28 GB (effective 23.30 GB - resident 15.02 GB - 2.00 GB staging slack)
+/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/dit_models/models/flux.hpp:4885 [info] flux: depth = 5, depth_single_blocks = 20, guidance_embed = false, context_in_dim = 7680, hidden_size = 3072, num_heads = 24
+/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/dit_models/models/flux.hpp:4893 [info] flux activation dtype: f32 (bf16_tensors=149/149)
+/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/dit_models/pipelines/flux_pipeline.cpp:603 [info] flux transformer spec declared 149 tensors; missing=0 shape_mismatch=0 unexpected=0
+/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/core/backend/ggml/ggml_extend.hpp:7106 [debug] flux params backend buffer size =  7392.03 MB(VRAM) (149 tensors)
+/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/dit_models/components/text_encoders/tokenizers/qwen2_tokenizer.cpp:14 [debug] merges size 151387
+/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/dit_models/components/text_encoders/tokenizers/qwen2_tokenizer.cpp:39 [debug] vocab size: 151669
+/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/dit_models/components/text_encoders/llm.hpp:1941 [debug] llm vision: arch=0 layers=32 hidden=1280 heads=16 patch=14 temporal=2 merge=2
+/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/dit_models/components/text_encoders/llm.hpp:1945 [debug] llm: num_layers = 36, vocab_size = 151936, hidden_size = 2560, intermediate_size = 9728
+/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/core/backend/ggml/ggml_extend.hpp:7106 [debug] qwen3 params backend buffer size =  8414.50 MB(VRAM) (398 tensors)
+/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/dit_models/components/autoencoders/auto_encoder_kl.hpp:525 [info] vae decoder: ch = 128
+/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/core/backend/ggml/ggml_extend.hpp:7106 [debug] vae params backend buffer size =  94.72 MB(VRAM) (140 tensors)
+loading tensors 46/795 0.00MB 0.00sloading tensors 106/795 1405.51MB 0.20sloading tensors 198/795 7397.06MB 0.82sloading tensors 330/795 9702.18MB 1.02sloading tensors 487/795 12402.33MB 1.22s/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/core/runtime/model_loader.cpp:2041 [info] loading tensor data completed in 2.77s
+/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/core/runtime/model_loader.cpp:1067 [info] Weight type stat: f32:248|bf16:547
+/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/core/runtime/model_loader.cpp:1070 [info] Conditioner weight type stat: bf16:398
+/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/core/runtime/model_loader.cpp:1073 [info] Diffusion model weight type stat: bf16:149
+/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/core/runtime/model_loader.cpp:1076 [info] VAE weight type stat: f32:248
+/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/core/runtime/edge_dit_engine.cpp:268 [info] EdgeDitEngine initialized successfully, version=flux2-klein, parallel=none rank=0/1
+edge-dit server listening on http://127.0.0.1:8182

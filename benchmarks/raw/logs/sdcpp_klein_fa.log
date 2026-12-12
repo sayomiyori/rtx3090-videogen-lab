@@ -1,0 +1,30 @@
+# id=sdcpp-flux2klein4b-1024-fa engine=sd.cpp-571e42f model=flux-2-klein-4b gpu=1
+# cmd=/srv/models/videogen-3090-lab/engines/stable-diffusion.cpp/build/bin/sd-cli --diffusion-model /srv/models/hard-pro-content/comfyui/app/models/diffusion_models/flux-2-klein-4b.safetensors --llm /srv/models/hard-pro-content/comfyui/app/models/text_encoders/qwen_3_4b.safetensors --vae /srv/models/hard-pro-content/comfyui/app/models/vae/flux2-vae.safetensors -p 'A cinematic slow-motion tracking shot of a red sports car drifting through rain-soaked neon Tokyo streets at night, wet asphalt reflections, volumetric fog, 35mm film grain' -W 1024 -H 1024 --steps 4 --cfg-scale 1.0 -s 42 --attn-type flash -o /srv/models/videogen-3090-lab/outputs/sdcpp_klein_fa.png
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 24124 MiB):
+  Device 0: NVIDIA GeForce RTX 3090, compute capability 8.6, VMM: yes, VRAM: 24124 MiB
+[I] Detected model family: Flux.2 klein (flux-2-klein-4b.safetensors) --- generation.cpp:139
+[I] conv2d direct auto: CUDA0 -> off (no implicit GEMM path) --- conv_direct.cpp:90
+[I] conv3d direct auto: CUDA0 -> on (implicit GEMM) --- conv_direct.cpp:87
+[I] Diffusion model weights: 7392.03 MiB --- model_runtime.cpp:506
+[I] Conditioner model weights: 7672.62 MiB --- model_runtime.cpp:506
+[I] using VAE for encoding / decoding --- component_builders.cpp:187
+[I] VAE weights: 160.43 MiB --- model_runtime.cpp:506
+[I] loading 298/398 tensors from /srv/models/hard-pro-content/comfyui/app/models/text_encoders/qwen_3_4b.safetensors --- model_loader.cpp:1226
+  |########                                          |  47/298 -   9.18MB/s[K  |############################                      | 165/298 -  10.89GB/s[K  |##################################################| 298/298 -   8.70GB/s[K
+[I] loading tensors completed, taking 0.67s (read: 0.03s, memcpy: 0.00s, convert: 0.00s, copy_to_backend: 0.30s) --- model_loader.cpp:1490
+[I] encode_prompt completed in 877.80 ms --- executor.cpp:22
+[I] running in Flux FLOW mode --- denoising_parameterization.cpp:72
+[I] get_sigmas with Flux2 scheduler --- denoiser.hpp:1188
+[I] sampling started: method=euler, steps=4 --- sampling.cpp:59
+[I] loading 149/149 tensors from /srv/models/hard-pro-content/comfyui/app/models/diffusion_models/flux-2-klein-4b.safetensors --- model_loader.cpp:1226
+  |################                                  |  47/149 -   0.98MB/s[K  |##############################                    |  89/149 -   7.25GB/s[K  |################################################  | 141/149 -   9.36GB/s[K  |##################################################| 149/149 -   8.25GB/s[K
+[I] loading tensors completed, taking 0.88s (read: 0.05s, memcpy: 0.00s, convert: 0.00s, copy_to_backend: 0.26s) --- model_loader.cpp:1490
+  |============>                                     | 1/4 -   1.89s/it[K  |=========================>                        | 2/4 -   1.18it/s[K  |=====================================>            | 3/4 -   1.19it/s[K  |==================================================| 4/4 -   1.21it/s[K
+[I] sample completed in 4.45 s --- executor.cpp:22
+[I] loading 140/251 tensors from /srv/models/hard-pro-content/comfyui/app/models/vae/flux2-vae.safetensors --- model_loader.cpp:1226
+  |##########################                        |  72/140 - 405.80MB/s[K  |##################################################| 140/140 - 923.35MB/s[K
+[I] loading tensors completed, taking 0.20s (read: 0.00s, memcpy: 0.00s, convert: 0.00s, copy_to_backend: 0.03s) --- model_loader.cpp:1490
+[I] vae_decode completed in 925.52 ms --- executor.cpp:22
+[I] DGL execution completed in 6.78 s --- executor.cpp:22
+[I] save result image 0 to '/srv/models/videogen-3090-lab/outputs/sdcpp_klein_fa.png' (success) --- main.cpp:481
+[I] 1/1 images saved --- main.cpp:557

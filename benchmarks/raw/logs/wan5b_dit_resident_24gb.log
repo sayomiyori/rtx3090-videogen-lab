@@ -1,0 +1,4 @@
+# id=wan5b-dit-resident_24gb engine=resident_24gb model=wan2.2_ti2v_5B_fp16 gpu=1
+# cmd=/srv/models/videogen-3090-lab/venvs/accel/bin/python /srv/models/videogen-3090-lab/bench/mmgp_cache_bench.py --mode resident_24gb --steps 20
+There are modules in WanTransformer3DModel that should be kept in float32: ['rope', 'time_embedder', 'scale_shift_table', 'norm1', 'norm2', 'norm3']. Casting directly with `to()` can lead to inconsistent results; set `torch_dtype` in `from_pretrained()` instead to keep these modules in float32.
+RESULT_JSON={"mode": "resident_24gb", "steps": 20, "load_s": 1.186, "setup_s": 1.498, "loop_s": 12.53, "per_step_ms": 626.5, "torch_peak_alloc_gib": 9.727}

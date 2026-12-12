@@ -1,0 +1,98 @@
+# id=edgedit-flux2klein4b-1024-q8 engine=edge-dit.cpp model=flux-2-klein-4b gpu=1
+# cmd=/srv/models/videogen-3090-lab/engines/edge-dit.cpp/build-cuda/bin/ed-cli --backend cuda --diffusion-model /srv/models/hard-pro-content/comfyui/app/models/diffusion_models/flux-2-klein-4b.safetensors --llm /srv/models/hard-pro-content/comfyui/app/models/text_encoders/qwen_3_4b.safetensors --vae /srv/models/hard-pro-content/comfyui/app/models/vae/flux2-vae.safetensors --prompt 'A cinematic slow-motion tracking shot of a red sports car drifting through rain-soaked neon Tokyo streets at night, wet asphalt reflections, volumetric fog, 35mm film grain' -W 1024 -H 1024 --steps 4 --cfg-scale 1.0 -s 42 --type q8_0 -o /srv/models/videogen-3090-lab/outputs/edgedit_klein_q8.png
+/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/core/runtime/model_runtime.cpp:231 [info] auto thread count: 32 (physical cores=32, logical=64)
+/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/core/runtime/model_runtime.cpp:280 [info] requested backend: cuda
+/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/core/backend/ggml/ggml_extend.hpp:85 [info] ggml_cuda_init: found 1 CUDA devices (Total VRAM: 24124 MiB):
+
+/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/core/backend/ggml/ggml_extend.hpp:85 [info]   Device 0: NVIDIA GeForce RTX 3090, compute capability 8.6, VMM: yes, VRAM: 24124 MiB
+
+/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/core/runtime/model_runtime.cpp:291 [info] default backend: CUDA0
+/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/core/runtime/model_runtime.cpp:816 [info] auto-enabled VAE tiling (GPU total VRAM 23.6 GiB <= 25 GiB threshold)
+/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/core/runtime/model_loader.cpp:767 [info] loading diffusion model from '/srv/models/hard-pro-content/comfyui/app/models/diffusion_models/flux-2-klein-4b.safetensors'
+/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/core/runtime/model_loader.cpp:1178 [info] load /srv/models/hard-pro-content/comfyui/app/models/diffusion_models/flux-2-klein-4b.safetensors using safetensors format
+/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/core/runtime/model_loader.cpp:767 [info] loading llm from '/srv/models/hard-pro-content/comfyui/app/models/text_encoders/qwen_3_4b.safetensors'
+/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/core/runtime/model_loader.cpp:1178 [info] load /srv/models/hard-pro-content/comfyui/app/models/text_encoders/qwen_3_4b.safetensors using safetensors format
+/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/core/runtime/model_loader.cpp:767 [info] loading vae from '/srv/models/hard-pro-content/comfyui/app/models/vae/flux2-vae.safetensors'
+/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/core/runtime/model_loader.cpp:1178 [info] load /srv/models/hard-pro-content/comfyui/app/models/vae/flux2-vae.safetensors using safetensors format
+/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/core/runtime/model_loader.cpp:959 [info] model loader initialized: version=flux2-klein, files=3, tensors=798
+/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/core/runtime/model_loader.cpp:1794 [info] set_wtype_override: wtype=q8_0 rules='' marked 535/798 tensors for conversion
+/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/dit_models/pipelines/flux_pipeline.cpp:447 [info] model component diffusion    tensors=149 bytes=7392.01MB types=[bf16=149]
+/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/dit_models/pipelines/flux_pipeline.cpp:453 [debug]   example tensor: model.diffusion_model.double_blocks.0.img_attn.norm.key_norm.scale
+/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/dit_models/pipelines/flux_pipeline.cpp:453 [debug]   example tensor: model.diffusion_model.double_blocks.0.img_attn.norm.query_norm.scale
+/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/dit_models/pipelines/flux_pipeline.cpp:453 [debug]   example tensor: model.diffusion_model.double_blocks.0.img_attn.proj.weight
+/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/dit_models/pipelines/flux_pipeline.cpp:447 [info] model component text_encoder tensors=398 bytes=7672.25MB types=[bf16=398]
+/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/dit_models/pipelines/flux_pipeline.cpp:453 [debug]   example tensor: text_encoders.llm.model.embed_tokens.weight
+/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/dit_models/pipelines/flux_pipeline.cpp:453 [debug]   example tensor: text_encoders.llm.model.layers.0.input_layernorm.weight
+/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/dit_models/pipelines/flux_pipeline.cpp:453 [debug]   example tensor: text_encoders.llm.model.layers.0.mlp.down_proj.weight
+/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/dit_models/pipelines/flux_pipeline.cpp:447 [info] model component vae          tensors=251 bytes=320.61MB types=[f32=250, i32=1]
+/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/dit_models/pipelines/flux_pipeline.cpp:453 [debug]   example tensor: first_stage_model.bn.num_batches_tracked
+/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/dit_models/pipelines/flux_pipeline.cpp:453 [debug]   example tensor: first_stage_model.bn.running_mean
+/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/dit_models/pipelines/flux_pipeline.cpp:453 [debug]   example tensor: first_stage_model.bn.running_var
+/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/dit_models/models/flux.hpp:4885 [info] flux: depth = 5, depth_single_blocks = 20, guidance_embed = false, context_in_dim = 7680, hidden_size = 3072, num_heads = 24
+/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/dit_models/models/flux.hpp:4893 [info] flux activation dtype: f32 (bf16_tensors=66/149)
+/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/dit_models/pipelines/flux_pipeline.cpp:603 [info] flux transformer spec declared 149 tensors; missing=0 shape_mismatch=0 unexpected=0
+/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/dit_models/models/flux.hpp:4885 [info] flux: depth = 5, depth_single_blocks = 20, guidance_embed = false, context_in_dim = 7680, hidden_size = 3072, num_heads = 24
+/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/dit_models/models/flux.hpp:4893 [info] flux activation dtype: f32 (bf16_tensors=66/149)
+/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/dit_models/pipelines/flux_pipeline.cpp:603 [info] flux transformer spec declared 149 tensors; missing=0 shape_mismatch=0 unexpected=0
+/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/core/backend/ggml/ggml_extend.hpp:7106 [debug] flux params backend buffer size =  3974.84 MB(VRAM) (149 tensors)
+/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/dit_models/components/text_encoders/tokenizers/qwen2_tokenizer.cpp:14 [debug] merges size 151387
+/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/dit_models/components/text_encoders/tokenizers/qwen2_tokenizer.cpp:39 [debug] vocab size: 151669
+/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/dit_models/components/text_encoders/llm.hpp:1941 [debug] llm vision: arch=0 layers=32 hidden=1280 heads=16 patch=14 temporal=2 merge=2
+/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/dit_models/components/text_encoders/llm.hpp:1945 [debug] llm: num_layers = 36, vocab_size = 151936, hidden_size = 2560, intermediate_size = 9728
+/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/core/backend/ggml/ggml_extend.hpp:7106 [debug] qwen3 params backend buffer size =  4076.43 MB(VRAM) (398 tensors)
+/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/dit_models/components/autoencoders/auto_encoder_kl.hpp:525 [info] vae decoder: ch = 128
+/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/core/backend/ggml/ggml_extend.hpp:7106 [debug] vae params backend buffer size =  94.72 MB(VRAM) (140 tensors)
+loading tensors 46/795 0.00MB 0.01sloading tensors 60/795 144.00MB 0.21sloading tensors 70/795 487.50MB 0.41sloading tensors 103/795 1297.51MB 0.61sloading tensors 116/795 2053.51MB 0.81sloading tensors 130/795 2665.51MB 1.01sloading tensors 138/795 2953.51MB 1.21sloading tensors 197/795 7392.06MB 2.65sloading tensors 242/795 7712.10MB 2.85sloading tensors 281/795 8517.14MB 3.05sloading tensors 336/795 9422.19MB 3.25sloading tensors 385/795 10312.23MB 3.45sloading tensors 436/795 11187.28MB 3.65sloading tensors 483/795 11982.33MB 3.85sloading tensors 539/795 13074.88MB 4.05s/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/core/runtime/model_loader.cpp:2041 [info] loading tensor data completed in 6.68s
+/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/core/runtime/model_loader.cpp:1067 [info] Weight type stat: f32:196|q8_0:533|bf16:66
+/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/core/runtime/model_loader.cpp:1070 [info] Conditioner weight type stat: q8_0:398
+/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/core/runtime/model_loader.cpp:1073 [info] Diffusion model weight type stat: q8_0:83|bf16:66
+/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/core/runtime/model_loader.cpp:1076 [info] VAE weight type stat: f32:196|q8_0:52
+/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/core/runtime/edge_dit_engine.cpp:268 [info] EdgeDitEngine initialized successfully, version=flux2-klein, parallel=none rank=0/1
+[[phase]] stage=encode event=begin t=1797078747.043551
+/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/dit_models/components/text_encoders/conditioner.hpp:2137 [debug] parse '<|im_start|>user
+A cinematic slow-motion tracking shot of a red sports car drifting through rain-soaked neon Tokyo streets at night, wet asphalt reflections, volumetric fog, 35mm film grain<|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+' to [['<|im_start|>user
+', 1], ['A cinematic slow-motion tracking shot of a red sports car drifting through rain-soaked neon Tokyo streets at night, wet asphalt reflections, volumetric fog, 35mm film grain', 1], ['<|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+', 1], ]
+/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/dit_models/components/text_encoders/tokenizers/bpe_tokenizer.cpp:199 [debug] split prompt "<|im_start|>user
+" to 3 tokens ["<|im_start|>", "user", "Ċ", ]
+/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/dit_models/components/text_encoders/tokenizers/bpe_tokenizer.cpp:199 [debug] split prompt "A cinematic slow-motion tracking shot of a red sports car drifting through rain-soaked neon Tokyo streets at night, wet asphalt reflections, volumetric fog, 35mm film grain" to 36 tokens ["A", "Ġcinematic", "Ġslow", "-motion", "Ġtracking", "Ġshot", "Ġof", "Ġa", "Ġred", "Ġsports", "Ġcar", "Ġdrifting", "Ġthrough", "Ġrain", "-so", "aked", "Ġneon", "ĠTokyo", "Ġstreets", "Ġat", "Ġnight", ",", "Ġwet", "Ġasphalt", "Ġreflections", ",", "Ġvolum", "etric", "Ġfog", ",", "Ġ", "3", "5", "mm", "Ġfilm", "Ġgrain", ]
+/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/dit_models/components/text_encoders/tokenizers/bpe_tokenizer.cpp:199 [debug] split prompt "<|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+" to 9 tokens ["<|im_end|>", "Ċ", "<|im_start|>", "assistant", "Ċ", "<think>", "ĊĊ", "</think>", "ĊĊ", ]
+/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/dit_models/components/text_encoders/conditioner.hpp:2600 [debug] computing condition graph completed, taking 188 ms
+/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/dit_models/pipelines/flux_pipeline.cpp:990 [info] flux prompt encoded: cross_attn=[7680, 512] vector=[]
+/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/dit_models/pipelines/flux_pipeline.cpp:1041 [info] flux txt2img: 1024x1024 latent=64x64 image_seq_len=4096 steps=4 flux2_mu=2.291 guidance=3.50 cfg=1.00 seed=42
+[[phase]] stage=encode event=end t=1797078747.376374
+[[phase]] stage=denoise event=begin t=1797078747.376382
+/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/dit_models/pipelines/flux_pipeline.cpp:1295 [info] flux step 1/4 sigma=1.000000 next=0.967384
+/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/dit_models/pipelines/flux_pipeline.cpp:1295 [info] flux step 2/4 sigma=0.967384 next=0.908144
+/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/dit_models/pipelines/flux_pipeline.cpp:1295 [info] flux step 3/4 sigma=0.908144 next=0.767200
+/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/dit_models/pipelines/flux_pipeline.cpp:1295 [info] flux step 4/4 sigma=0.767200 next=0.000000
+/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/dit_models/pipelines/flux_pipeline.cpp:1307 [info] flux sampling completed, taking 2.12s
+[[phase]] stage=denoise event=end t=1797078749.500631
+[[phase]] stage=decode event=begin t=1797078749.501431
+/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/dit_models/components/autoencoders/vae.hpp:180 [debug] VAE Tile size: 16x16
+/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/core/backend/ggml/ggml_extend.hpp:1157 [debug] num tiles : 5, 5 
+/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/core/backend/ggml/ggml_extend.hpp:1158 [debug] optimal overlap : 0.250000, 0.250000 (targeting 0.250000)
+/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/core/backend/ggml/ggml_extend.hpp:1159 [debug] processing 25 tiles
+progress 1/25 6.10it/sprogress 2/25 43.48it/sprogress 3/25 43.48it/sprogress 4/25 43.48it/sprogress 5/25 45.45it/sprogress 6/25 43.48it/sprogress 7/25 43.48it/sprogress 8/25 45.45it/sprogress 9/25 43.48it/sprogress 10/25 43.48it/sprogress 11/25 43.48it/sprogress 12/25 43.48it/sprogress 13/25 43.48it/sprogress 14/25 45.45it/sprogress 15/25 43.48it/sprogress 16/25 43.48it/sprogress 17/25 43.48it/sprogress 18/25 43.48it/sprogress 19/25 43.48it/sprogress 20/25 43.48it/sprogress 21/25 43.48it/sprogress 22/25 45.45it/sprogress 23/25 43.48it/sprogress 24/25 43.48it/sprogress 25/25 43.48it/s
+/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/dit_models/components/autoencoders/vae.hpp:210 [debug] computing vae decode graph completed, taking 0.72s
+[[phase]] stage=decode event=end t=1797078750.233726
+/srv/models/videogen-3090-lab/engines/edge-dit.cpp/src/dit_models/pipelines/flux_pipeline.cpp:1342 [info] flux generate breakdown: total=3.19s | text_encode=0.19s sampling=2.12s vae_decode=0.73s other=0.15s
+saved image to /srv/models/videogen-3090-lab/outputs/edgedit_klein_q8.png
+[ED_WALL] load=7113ms gen=0ms save=0ms free=95ms (sum=7208ms)
