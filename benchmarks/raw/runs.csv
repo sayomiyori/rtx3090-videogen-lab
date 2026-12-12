@@ -40,3 +40,4 @@ tela-v0520-h3-73f-25step-dense,tela-v0.5.20-dense,minimax_h3_fl2va_int8,t2va_480
 tela-v0520-h3-73f-25step-spark-tea,tela-v0.5.20-spark-tea,minimax_h3_fl2va_int8,t2va_480p_73f_25step,1,0,47.13,23133.0,22.59,3.292,335.6,96.2,76.0,2057238,True,832,480,73,True
 tela-v0520-h3-73f-25step-spark-tea-reblock,tela-v0.5.20-spark-tea-reblock,minimax_h3_fl2va_int8,t2va_480p_73f_25step,1,0,47.195,23133.0,22.59,3.481,335.4,96.3,76.0,2057238,True,832,480,73,True
 tela-v0520-h3-73f-25step-6gb-stream,tela-v0.5.20-6gb-stream,minimax_h3_fl2va_int8,t2va_480p_73f_25step,1,0,52.205,5561.0,5.43,20.914,317.4,85.7,76.0,2057238,True,832,480,73,True
+nunchaku-zimage-int4-1024,nunchaku-svdq-int4-r32,z_image_turbo_svdq_int4,image_1024_8step,1,0,73.642,16485.0,16.1,19.152,61.3,9.6,59.0,1444093,True,1024,1024,,

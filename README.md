@@ -7,7 +7,7 @@
   <a href="README.ru.md">Русский</a>
   &nbsp;&nbsp;|&nbsp;&nbsp;
   <a href="docs/borrow-matrix.md">Borrow Matrix</a> ·
-  <a href="docs/stages.md">10-Stage Log</a> ·
+  <a href="docs/stages.md">12-Stage Log</a> ·
   <a href="docs/engines.md">Engines</a> ·
   <a href="docs/setup.md">Setup</a> ·
   <a href="docs/faq.md">FAQ</a> ·
@@ -24,7 +24,7 @@
 <p>
   <a href="assets/dashboard/badge-imagegen-warm.svg"><img src="assets/dashboard/badge-imagegen-warm.svg" alt="2.51s warm 1024x1024 FLUX.2-Klein-4B PNG on ComfyUI+SageAttention (2.64s ed-server compute)" width="32%" /></a>
   <a href="assets/dashboard/badge-warm-encode.svg"><img src="assets/dashboard/badge-warm-encode.svg" alt="0.00s warm prompt encode via tela v0.5.20 disk BlobStore and 0.62s pinned RAM TE" width="32%" /></a>
-  <a href="assets/dashboard/badge-engines-tested.svg"><img src="assets/dashboard/badge-engines-tested.svg" alt="41 measured GPU 1 runs across 6 engines, tela v0.5.20, and 4 implemented runtime modules" width="32%" /></a>
+  <a href="assets/dashboard/badge-engines-tested.svg"><img src="assets/dashboard/badge-engines-tested.svg" alt="42 measured GPU 1 runs across 7 engines, 4 runtime modules, and quality evaluation" width="32%" /></a>
 </p>
 
 <p>
@@ -44,9 +44,9 @@
 
 Hardware-verified benchmarking of open video and image generation runtimes on an **NVIDIA RTX 3090 (24 GiB VRAM, `sm_86`)** backed by an **AMD EPYC 7543** and **503 GiB DDR4 RAM** — built specifically to pick the optimal serving stack for the dedicated 3rd GPU of the [`qwen4-35b-a3b-lab`](https://github.com/sayomiyori/qwen4-35b-a3b-lab) server (`GPU 0` &amp; `GPU 2` left untouched via `CUDA_VISIBLE_DEVICES=1`).
 
-Six runtimes were measured end-to-end on GPU 1 (`tela` `v0.5.18` &amp; `v0.5.20`, `ComfyUI`, `edge-dit.cpp`, `stable-diffusion.cpp`, `cache-dit`, `mmgp`), four companion repositories were audited at the code level (`creatify-ai/native-video-inference`, `LightX2V`, `FastVideo`, `MagCache`, plus `nunchaku` wheel check), and **the key architectural patterns were implemented directly in [`runtime/`](runtime/__init__.py) and verified on GPU 1**. Every launch script, stdlib telemetry runner ([`bench/measure.py`](bench/measure.py)), raw log, and `ffprobe`/PyAV/PNG validation stays in the repository.
+Seven runtimes were measured end-to-end on GPU 1 (`tela` `v0.5.18` &amp; `v0.5.20`, `ComfyUI`, `edge-dit.cpp`, `stable-diffusion.cpp`, `nunchaku` SVDQ-INT4, `cache-dit`, `mmgp`), four companion repositories were audited at the code level (`creatify-ai/native-video-inference`, `LightX2V`, `FastVideo`, `MagCache`), and **the key architectural patterns were implemented directly in [`runtime/`](runtime/__init__.py) and verified on GPU 1**. Every launch script, stdlib telemetry runner ([`bench/measure.py`](bench/measure.py)), perceptual quality evaluator ([`bench/quality_eval.py`](bench/quality_eval.py)), raw log, and `ffprobe`/PyAV/PNG validation stays in the repository.
 
-Every number below was measured on GPU 1. Unsupported checkpoints and gaps — `stable-diffusion.cpp` rejecting NVFP4 AWQ text-encoder scales (`[1600, 5120, 1, 1]`), `tela serve v0.5.18` crashing with `--step-cache tea` (fixed in **`v0.5.20`**), `edge-dit.cpp` requiring non-packed MiniMax-H3/Wan 2.1 weights, and Ampere (`sm_86`) emulating FP8/NVFP4 ops — are documented explicitly under [`#caveats`](#caveats).
+Every number below was measured on GPU 1. Unsupported checkpoints and gaps — `stable-diffusion.cpp` rejecting NVFP4 AWQ text-encoder scales (`[1600, 5120, 1, 1]`), `tela serve v0.5.18` crashing with `--step-cache tea` (fixed in **`v0.5.20`**; missing `ffmpeg` fail-fast reported upstream at [`sfumato-ai/tela#309`](https://github.com/sfumato-ai/tela/issues/309)), `edge-dit.cpp` requiring non-packed MiniMax-H3/Wan 2.1 weights, and Ampere (`sm_86`) emulating FP8/NVFP4 ops — are documented explicitly under [`#caveats`](#caveats).
 
 ---
 
@@ -144,7 +144,25 @@ To isolate PyTorch PCIe offload overhead and cache-step skipping on real `wan2.2
 | `FLUX.2-Klein-4B` (4 steps) | `edge-dit.cpp` `ed-cli` (`GGUF Q8_0`, cold) | `6.76 s` (`3.22 s` gen) | `2.01 s` | `13.67 GiB` | Pre-converted `ed-convert` GGUF avoids `6.68 s` CPU quant |
 | `FLUX.2-Klein-4B` (4 steps) | `edge-dit.cpp` `ed-cli` (`BF16`, cold) | `7.02 s` (`3.15 s` gen) | `1.94 s` | `17.21 GiB` | 2.3× faster sampling than `sd-cli` (`4.45 s`) |
 | `FLUX.2-Klein-4B` (4 steps) | `stable-diffusion.cpp` `sd-cli` (FlashAttn cold) | `7.40 s` (`6.78 s` gen) | `4.45 s` | **`12.36 GiB`** | Lowest VRAM cold CLI |
-| **`Z-Image-Turbo`** (8 steps) | `ComfyUI` (warm, SDPA or `SageAttention`) | **`5.52 s`** | — | `22.09–22.15 GiB` | Cold `7.60 s`; `sd-cli` FlashAttn `16.01 s` (`20.30 s` no-FA) |
+| **`Z-Image-Turbo`** (8 steps) | **`nunchaku` 1.2.1 (`SVDQ-INT4` r32, warm / cold)** | **`3.29 s`** (`3.59 s` cold) | — | **`16.10 GiB`** | **1.68× faster** &amp; **−6.05 GiB VRAM** vs BF16 ComfyUI (`13.52 GiB` torch alloc) |
+| `Z-Image-Turbo` (8 steps) | `ComfyUI` (warm, SDPA or `SageAttention`) | `5.52 s` | — | `22.09–22.15 GiB` | Cold `7.60 s`; `sd-cli` FlashAttn `16.01 s` (`20.30 s` no-FA) |
+
+---
+
+### 4. Perceptual Quality Audit (`VMAF`, `SSIM`, `PSNR`, `LPIPS`, `CLIP`, `VBench-Style`)
+
+Full dataset: [`benchmarks/quality.json`](benchmarks/quality.json) (evaluated on GPU 1 via [`bench/quality_eval.py`](bench/quality_eval.py) using `ffmpeg libvmaf/ssim/psnr`, `lpips` AlexNet, `open_clip` `ViT-B-32`, and Kinetics-400 `r3d_18` video embeddings on [`bench/prompt.txt`](bench/prompt.txt)):
+
+| Comparison / Clip | SSIM ↑ | PSNR (dB) ↑ | VMAF ↑ | LPIPS ↓ | R3D-18 Cos Dist ↓ | CLIP / Consistency / Sharpness |
+| :--- | ---: | ---: | ---: | ---: | ---: | :--- |
+| **`tela` `v0.5.20` Dense vs `v0.5.18` Dense** | **`1.0000`** | **`inf (100)`** | **`99.97`** | **`0.0000`** | **`0.0000`** | Identical dense render across versions (`CLIP 34.85`) |
+| **`tela` Spark+Tea vs `tela` Dense** (`73f`) | `0.9032` | `26.00` | `44.92` | `0.1162` | **`0.0137`** | Semantic boost: `CLIP 35.25` (vs `34.85`), `Subj 0.951` (vs `0.948`) |
+| **`tela` `--vram-budget 6gb` vs `Spark+Tea`** | **`1.0000`** | **`inf`** | **`100.0`** | **`0.0000`** | **`0.0000`** | `6gb` stream matches full-VRAM `spark+tea` identically (`0.9032` vs Dense) |
+| **`edge-dit.cpp` `GGUF Q8_0` vs `BF16`** (`Klein`) | **`0.9822`** | **`31.30`** | — | **`0.0139`** | — | Near-lossless `Q8_0` (`CLIP 33.85`, Laplacian `889.4` vs `875.9` BF16) |
+| **`ComfyUI` `SageAttn` vs `SDPA`** (`Klein` / `ZImg`) | **`0.964` / `0.971`** | **`28.98` / `31.11`** | — | **`0.027` / `0.033`** | — | Almost identical images faster; on H3 Sage diverged (`0.668`, `LPIPS 0.460`) |
+| **`sd.cpp` `EasyCache` vs `FlashAttn`** (`Wan 5B`) | `0.8990` | `27.56` | `5.89` | `0.1664` | `0.0607` | Higher `CLIP 35.87` (`0.960` subj), softer `laplacian_var 43.1` vs `75.7` |
+| **`Wan A14B` `LightX2V 4-step` vs `20-step`** | `0.5111` | `14.02` | `3.11` | `0.6561` | `0.2289` | Distilled LoRA trajectory differs pixel-wise; `Subj 0.912` &gt; `0.860`, sharper (`207.7`) |
+| **`nunchaku` `INT4 r32` warm** (`Z-Image-Turbo`) | — | — | — | — | — | Strong sharpness (`laplacian_var 179.7` vs Comfy BF16 `120.6`), `CLIP 33.18` (cold `30.76`) |
 
 ---
 
@@ -215,9 +233,10 @@ Snapshot: [`logs/rig/rig-snapshot-2026-12-12.txt`](logs/rig/rig-snapshot-2026-12
 | :--- | :--- |
 | **`sm_86` precision fallback** | Ampere lacks Blackwell `NVFP4` and Hopper `FP8` Tensor Core MMA: `comfy_kitchen` runs `int8_tensorwise`/`convrot_w4a4` natively and emulates `float8_e4m3fn`/`nvfp4`; `tela` falls back to `dequant_nvfp4_to_bf16` for `Qwen3-VL 32B` (`21.05 s` cold load -> `0.62 s` when pinned in `tela serve`). |
 | **`tela serve` TeaCache (`v0.5.18` → `v0.5.20`)** | `v0.5.18` `tela serve --step-cache tea` crashed on startup (`Bus error`); **`v0.5.20` fixes it cleanly** (`45.13 s` req 1, `40.11 s` req 2 warm HTTP). |
+| **`tela` `ffmpeg` fail-fast issue** | When `~/.local/bin` is absent from `PATH` (SSH/systemd), `tela v0.5.20` finishes 44–85 s of DiT/VAE compute before failing at `progress=99` with `ffmpeg: posix_spawnp failed`. Reported upstream at [`sfumato-ai/tela#309`](https://github.com/sfumato-ai/tela/issues/309). |
 | **MiniMax-H3 cross-engine formats** | `sd-cli` (`571e42f`) failed parsing packed NVFP4 AWQ scales `[1600, 5120, 1, 1]`, and `edge-dit.cpp` expects BF16 or `GGUF Q4_K_M/Q8_0` rather than packed Comfy NVFP4/INT8-ConvRot weights. |
 | **DiT-only vs End-to-End** | `cache-dit` and `mmgp` numbers measure the real `wan2.2_ti2v_5B_fp16` (`5.0B` DiT) 20-step Euler loop at `(1,48,13,30,52)` excluding text encoder &amp; VAE; every other chart row is full end-to-end wall time producing a verified `.mp4`/`.avi`/`.png`. |
-| **Artifact integrity vs perceptual metrics** | Every output passed container/stream validation (`ffprobe` / PyAV / PNG `IHDR` headers); VBench/FVD perceptual quality suites were not run. |
+| **Perceptual quality scope** | [`benchmarks/quality.json`](benchmarks/quality.json) quantifies `VMAF`, `SSIM`, `PSNR`, `LPIPS` (AlexNet), `OpenCLIP` alignment, VBench-style subject consistency &amp; temporal flicker, and single-prompt Kinetics-400 `r3d_18` embedding distance (full 2048-clip FVD requires multi-thousand prompt suites). |
 
 ---
 
@@ -249,14 +268,15 @@ python scripts/make-charts.py
 
 | Document | Scope |
 | :--- | :--- |
-| [`docs/stages.md`](docs/stages.md) | Chronological 10-stage engineering log with failures, `v0.5.20` upgrades, and `runtime/` builds |
-| [`docs/engines.md`](docs/engines.md) | Profile of all 6 tested engines and 4 audited codebases on Ampere `sm_86` |
-| [`docs/borrow-matrix.md`](docs/borrow-matrix.md) | Architectural borrow matrix: exact files &amp; mechanisms for RTX 3090 + 503 GiB RAM |
+| [`docs/stages.md`](docs/stages.md) | Chronological 12-stage engineering log (`v0.5.20`, `runtime/`, `nunchaku`, quality audit) |
+| [`docs/engines.md`](docs/engines.md) | Profile of all 7 tested engines and 4 audited codebases on Ampere `sm_86` |
+| [`docs/borrow-matrix.md`](docs/borrow-matrix.md) | Architectural borrow matrix &amp; implemented [`runtime/`](runtime/__init__.py) (`5/5` tests on CPU &amp; GPU) |
 | [`docs/methodology.md`](docs/methodology.md) | Hardware specs, GPU 1 isolation, prompts, telemetry, and measurement traps |
-| [`docs/setup.md`](docs/setup.md) | Exact CUDA 12.8 build flags, `tela`, `ed-server`, `sd-cli`, and ComfyUI commands |
+| [`docs/setup.md`](docs/setup.md) | Exact CUDA 12.8, `tela v0.5.20`, `nunchaku`, `ed-server`, `sd-cli`, ComfyUI &amp; quality-eval commands |
 | [`docs/faq.md`](docs/faq.md) | Concise answers on RTX 3090 `sm_86` video/image serving |
 | [`benchmarks/results.json`](benchmarks/results.json) | Single-source-of-truth metrics &amp; chart spec driving `scripts/make-charts.py` |
-| [`benchmarks/raw/`](benchmarks/raw/README.md) | Unedited server/CLI logs (`31` files), `runs.jsonl`, and generated [`runs.csv`](benchmarks/raw/runs.csv) |
+| [`benchmarks/quality.json`](benchmarks/quality.json) | Full-reference (`VMAF`, `SSIM`, `PSNR`, `LPIPS`, `r3d_18`) + no-reference (`CLIP`, VBench) audit |
+| [`benchmarks/raw/`](benchmarks/raw/README.md) | Unedited server/CLI logs (`32` files), `runs.jsonl`, and generated [`runs.csv`](benchmarks/raw/runs.csv) |
 | [`llms.txt`](llms.txt) | Structured summary for crawlers and AI assistants |
 
 ---

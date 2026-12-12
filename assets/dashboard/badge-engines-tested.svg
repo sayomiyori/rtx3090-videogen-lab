@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="340" height="140" viewBox="0 0 340 140" role="img" aria-label="41 measured runs across 6 engines and 4 runtime modules">
-  <title>6 engines · 4 runtime modules</title>
-  <desc>tela v0.5.20 · Comfy+LightX2V · ed/sd-cli · runtime/ pinned+cache 7.72s DiT @ 4.21 GiB</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="340" height="140" viewBox="0 0 340 140" role="img" aria-label="42 measured runs across 7 engines, 4 runtime modules, and quality evaluation">
+  <title>7 engines · 4 runtime modules</title>
+  <desc>tela v0.5.20 · Comfy · nunchaku INT4 · ed/sd · runtime/ 7.72s @ 4.21G · VMAF/LPIPS/CLIP audited</desc>
   <style>
     .s { font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
     .m { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
@@ -8,8 +8,8 @@
   <rect width="340" height="140" rx="8" fill="#0C0D12"/>
   <rect x="0.5" y="0.5" width="339" height="139" rx="7.5" fill="none" stroke="#2B3040" stroke-width="1"/>
   <rect x="18" y="20" width="3" height="100" rx="1.5" fill="#878279"/>
-  <text x="36" y="62" class="m" font-size="36" font-weight="600" letter-spacing="-1" fill="#F4F1EC">41<tspan class="m" font-size="13.5" font-weight="400" letter-spacing="0" dx="7" fill="#8D887E">runs</tspan></text>
-  <text x="36" y="88" class="s" font-size="13" font-weight="600" fill="#F4F1EC">6 engines · 4 runtime modules</text>
-  <text x="36" y="109" class="m" font-size="10" fill="#C7C2BA">tela v0.5.20 · Comfy+LightX2V · ed/sd-cli</text>
-  <text x="36" y="124" class="m" font-size="9.4" fill="#646058">runtime/ pinned+cache 7.72s DiT @ 4.21 GiB</text>
+  <text x="36" y="62" class="m" font-size="36" font-weight="600" letter-spacing="-1" fill="#F4F1EC">42<tspan class="m" font-size="13.5" font-weight="400" letter-spacing="0" dx="7" fill="#8D887E">runs</tspan></text>
+  <text x="36" y="88" class="s" font-size="13" font-weight="600" fill="#F4F1EC">7 engines · 4 runtime modules</text>
+  <text x="36" y="109" class="m" font-size="10" fill="#C7C2BA">tela v0.5.20 · Comfy · nunchaku INT4 · ed/sd</text>
+  <text x="36" y="124" class="m" font-size="9.4" fill="#646058">runtime/ 7.72s @ 4.21G · VMAF/LPIPS/CLIP audited</text>
 </svg>

@@ -15,7 +15,9 @@ Chronological engineering log of all test tracks executed on `hardpro-llm` **GPU
 | 7 | Track C — `Wan 2.2 T2V A14B FP8` (28B MoE) + `LightX2V` 4-step LoRA | **`347.47 s`** (20-step baseline) -> **`44.66 s`** warm (4-step distilled LoRA, **7.78× speedup**) |
 | 8 | Track C — `mmgp` & `cache-dit` Wan 2.2 5B DiT microbench + wheel checks | `cache-dit DBCache` **`1.86×`** (`6.75 s` vs `12.53 s`); `mmgp` pinned shuttle **`4.82 GiB`** (`17.43 s` vs `22.30 s` pageable); `nunchaku` wheel imported |
 | 9 | Upstream re-test — `sfumato-ai/tela` **`v0.5.19` → `v0.5.20`** | Fixed `serve --step-cache tea` (**`40.11 s`** HTTP req 2, **5.83×** vs ComfyUI); disk prompt BlobStore drops CLI Spark+Tea to **`47.13 s`** (`0.00 s` encode); `6gb` RAM delta `-10.7 GiB` |
-| 10 | Borrow implementation — [`runtime/`](../runtime/__init__.py) modules & GPU 1 verification | `PinnedRingRunner` + `ResidualCache`: **`7.72 s`** Wan 5B 20-step DiT loop @ **`4.21 GiB`** (**2.26×** vs `mmgp_pinned`); `perf_gate.py --lint` `0` violations; `--cuobjdump` `0` SASS spills |
+| 10 | Borrow implementation — [`runtime/`](../runtime/__init__.py) modules & GPU 1 verification | `PinnedRingRunner` + `ResidualCache`: **`7.72 s`** Wan 5B 20-step DiT loop @ **`4.21 GiB`** (**2.26×** vs `mmgp_pinned`); `5/5` tests pass on both CPU-only Python and GPU PyTorch |
+| 11 | `nunchaku 1.2.1` SVDQuant INT4 (`Z-Image-Turbo` 1024px) | **`3.29 s`** warm / **`3.59 s`** cold (**1.68×** vs ComfyUI BF16 `5.52 s`, **`16.10 GiB`** VRAM = **−6.05 GiB**) |
+| 12 | Perceptual quality audit & upstream `tela` issue | Evaluated `VMAF`, `SSIM`, `PSNR`, `LPIPS`, `CLIP`, VBench metrics & `r3d_18` (`benchmarks/quality.json`); opened [`sfumato-ai/tela#309`](https://github.com/sfumato-ai/tela/issues/309) |
 
 ---
 
@@ -122,4 +124,24 @@ Chronological engineering log of all test tracks executed on `hardpro-llm` **GPU
   - [`runtime/residual_cache.py`](../runtime/residual_cache.py): `ResidualStepCache` L1 first-block delta cache with warmup + max consecutive skip caps (`wan5b-dit-runtime-pinned_ring_cache`: **`7.72 s`** 20-step loop, `386.0 ms/step`, `10/20` cached steps, **`4.21 GiB`** VRAM — **2.26× faster** than `mmgp_pinned` at **60% lower VRAM** than `cache-dit DBCache`).
   - [`runtime/media_router.py`](../runtime/media_router.py): `IdleGatedPinnedPool` + `MediaRouter` (`minimax-h3`, `wan2.2-a14b`, `wan2.2-5b`, `flux2-klein-4b`, `z-image-turbo`).
   - [`runtime/perf_gate.py`](../runtime/perf_gate.py): AST/regex perf-linter (`violations=0` on `runtime/`) + fail-closed `cuobjdump` SASS spill checker (`[perf_gate:sass] checked=3 findings=0` on compiled `edge-dit.cpp` `.cu.o` objects; exits non-zero when `cuobjdump` is unavailable).
-  - Unit tests [`runtime/tests/test_runtime.py`](../runtime/tests/test_runtime.py): **`5/5` pass** on GPU 1 venv (`torch 2.9.1+cu128`).
+  - Unit tests [`runtime/tests/test_runtime.py`](../runtime/tests/test_runtime.py): **`5/5` pass** on GPU 1 venv (`torch 2.9.1+cu128`) AND **`5/5` pass** (`0` skipped) on CPU-only Python without PyTorch.
+
+---
+
+## Stage 11 · `nunchaku` SVDQuant INT4 (`Z-Image-Turbo`, `1024×1024`) on GPU 1
+
+- Fetched `svdq-int4_r32-z-image-turbo.safetensors` (`3.44 GiB`) + `Tongyi-MAI/Z-Image-Turbo` configs/tokenizer and paired them cleanly with existing local `qwen_3_4b.safetensors` (`Qwen3Model`) and `ae.safetensors` (`AutoencoderKL`) in [`bench/nunchaku_zimage_bench.py`](../bench/nunchaku_zimage_bench.py).
+- Bridged a `diffusers 0.43.0` API drift where `nunchaku 1.2.1` (`transformer_zimage.py:352`) calls positional `super().forward(x, t, cap_feats, patch_size, f_patch_size, return_dict)` vs keyword-reordered `ZImageTransformer2DModel.forward` while preserving `NunchakuZImageRopeHook`.
+- Measured on GPU 1 (`8` steps, `guidance_scale=0.0`, `1024×1024`, validated `1,444,093`-byte PNG):
+  - **`3.59 s`** cold (`load=60.86 s`, `wall_s=73.64 s`) and **`3.29 s`** warm (`13.52 GiB` PyTorch alloc, **`16.10 GiB`** `nvidia-smi` peak) — **1.68× faster** and **6.05 GiB less VRAM** than ComfyUI `Z-Image-Turbo` BF16 (`5.52 s` @ `22.15 GiB`).
+
+---
+
+## Stage 12 · Perceptual Quality Audit & Upstream `sfumato-ai/tela` Issue
+
+- Built [`bench/quality_eval.py`](../bench/quality_eval.py) and ran full-reference (`ffmpeg` `libvmaf/ssim/psnr`, `lpips` AlexNet, Kinetics-400 `r3d_18` feature distance) + no-reference (`open_clip ViT-B-32` alignment, VBench-style subject consistency & temporal flicker, Laplacian variance sharpness) checks across GPU 1 outputs into [`benchmarks/quality.json`](../benchmarks/quality.json):
+  - `tela` `v0.5.20` Dense vs `v0.5.18` Dense: **`SSIM = 1.0000`, `VMAF = 99.97`, `LPIPS = 0.0000`, `r3d18_cos_dist = 0.0000`**.
+  - `tela` `--vram-budget 6gb` vs resident `Spark+Tea`: identical video outputs (`SSIM = 0.9032`, `PSNR = 26.00 dB`, `LPIPS = 0.1162`, `r3d18_cos_dist = 0.0137` vs Dense; `CLIP 35.25` vs `34.85`, `Subj 0.951` vs `0.948`).
+  - `edge-dit.cpp` `GGUF Q8_0` vs `BF16` (`FLUX.2-Klein-4B`): **`SSIM = 0.9822`, `PSNR = 31.30 dB`, `LPIPS = 0.0139`**.
+  - `nunchaku` `INT4 r32` warm: `CLIP = 33.18`, `laplacian_var = 179.66` (sharper than ComfyUI BF16 `120.64`).
+- Filed upstream bug/enhancement issue [`sfumato-ai/tela#309`](https://github.com/sfumato-ai/tela/issues/309) requesting a pre-flight `ffmpeg` check before denoising and optional `~/.local/bin` / `TELA_FFMPEG` fallback.

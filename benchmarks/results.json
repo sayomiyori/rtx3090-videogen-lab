@@ -9,13 +9,15 @@
       "peak_vram_gib": "peak device memory allocated on isolated GPU 1 sampled at 0.5 s intervals via nvidia-smi",
       "host_ram_delta_gib": "peak decrease in /proc/meminfo MemAvailable during the run"
     },
+    "quality_ref": "benchmarks/quality.json",
+    "upstream_issues": [
+      "https://github.com/sfumato-ai/tela/issues/309"
+    ],
     "not_claimed": [
       "stable-diffusion.cpp MiniMax-H3 execution (exits 1 rejecting NVFP4 AWQ scale shape [1600, 5120, 1, 1] on qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors)",
       "edge-dit.cpp MiniMax-H3 on packed NVFP4/INT8-ConvRot weights (upstream requires BF16 or leejet/MiniMax-H3-GGUF Q4_K_M/Q8_0) or standalone Wan 2.2 TI2V 5B CLI (--t5xxl standalone rejected without Wan 2.1 layout)",
-      "tela serve v0.5.18 with --step-cache tea (crashes with Bus error on startup in v0.5.18; TeaCache verified in tela render CLI)",
-      "Blackwell-native NVFP4/FP8 Tensor Core throughput (RTX 3090 sm_86 executes NVFP4 and FP8 via software dequant/emulation; native int8_tensorwise and convrot_w4a4 run fast)",
-      "Visual quality metrics such as VBench or FVD scores (automated validation checked container/stream/frame-count integrity via ffprobe/PyAV/PNG headers)",
-      "nunchaku 1024px FLUX.1-schnell INT4 end-to-end timing (wheel nunchaku-1.2.1+cu12.8torch2.9 installed and imported cleanly, skipped multi-GB checkpoint download)",
+      "Blackwell-native NVFP4/FP8 Tensor Core throughput (RTX 3090 sm_86 executes NVFP4 and FP8 via software dequant/emulation; native int8_tensorwise, convrot_w4a4, and nunchaku svdq-int4 run natively)",
+      "Full 2048-clip FVD dataset scoring (benchmarks/quality.json reports single-prompt VMAF, SSIM, PSNR, LPIPS AlexNet, OpenCLIP alignment, VBench-style subject consistency/temporal flicker, and Kinetics-400 R3D-18 embedding distance across GPU 1 outputs)",
       "vllm-omni serving (host runs vllm 0.34.0 without vllm_omni package)"
     ]
   },
@@ -521,6 +523,22 @@
       "host_ram_delta_gib": 19.177,
       "verified": true,
       "log": "benchmarks/raw/logs/wan5b_dit_runtime_pinned_ring_cache.log"
+    },
+    {
+      "id": "nunchaku-zimage-int4-1024-warm",
+      "group": "imagegen",
+      "engine": "nunchaku 1.2.1 SVDQ-INT4 r32 (warm)",
+      "model": "svdq-int4_r32-z-image-turbo",
+      "workload": "1024x1024 · 8 steps · guidance=0.0 · native sm_86 W4A4",
+      "wall_s": 3.289,
+      "cold_s": 3.587,
+      "load_s": 60.864,
+      "cold_total_s": 73.642,
+      "peak_vram_gib": 16.10,
+      "host_ram_delta_gib": 19.152,
+      "out_bytes": 1444093,
+      "verified": true,
+      "log": "benchmarks/raw/logs/nunchaku_zimage_int4.log"
     }
   ],
   "dashboard": {
@@ -528,8 +546,8 @@
       "title": "rtx3090-videogen-lab — Video & Image Generation Benchmarks on RTX 3090",
       "aria": "Hardware-verified video and image generation benchmarks on RTX 3090 24 GiB sm_86 with 503 GiB EPYC host RAM",
       "headline": "rtx3090-videogen-lab",
-      "subhead": "Bare-metal C++/CUDA, ComfyUI, LightX2V & pinned-RAM offload benchmarks + runtime on 1x RTX 3090",
-      "meta": "GPU 1 (24 GiB, sm_86) · EPYC 7543 · 503 GiB RAM · 41 logged runs + serve · Dec 2026",
+      "subhead": "C++/CUDA, ComfyUI, Nunchaku W4A4 & pinned-RAM video benchmarks on 1x RTX 3090",
+      "meta": "GPU 1 (24 GiB, sm_86) · EPYC 7543 · 503 GiB RAM · 42 logged runs + quality eval · Dec 2026",
       "kpis": [
         {
           "label": "MINIMAX-H3 SPEEDUP",
@@ -633,12 +651,12 @@
       {
         "filename": "badge-engines-tested.svg",
         "tone": "neutral",
-        "value": "41",
+        "value": "42",
         "unit": "runs",
-        "title": "6 engines · 4 runtime modules",
-        "line1": "tela v0.5.20 · Comfy+LightX2V · ed/sd-cli",
-        "line2": "runtime/ pinned+cache 7.72s DiT @ 4.21 GiB",
-        "aria": "41 measured runs across 6 engines and 4 runtime modules"
+        "title": "7 engines · 4 runtime modules",
+        "line1": "tela v0.5.20 · Comfy · nunchaku INT4 · ed/sd",
+        "line2": "runtime/ 7.72s @ 4.21G · VMAF/LPIPS/CLIP audited",
+        "aria": "42 measured runs across 7 engines, 4 runtime modules, and quality evaluation"
       }
     ],
     "minimax_h3": [
@@ -771,6 +789,13 @@
         "wall_s": 3.017,
         "vram_gib": 15.88,
         "tone": "neutral"
+      },
+      {
+        "label": "Z-Image-Turbo · Nunchaku INT4 (warm)",
+        "detail": "8 steps · SVDQ W4A4 r32 · -6.0 GiB vs BF16",
+        "wall_s": 3.289,
+        "vram_gib": 16.10,
+        "tone": "teal"
       },
       {
         "label": "Z-Image-Turbo · ComfyUI (warm)",

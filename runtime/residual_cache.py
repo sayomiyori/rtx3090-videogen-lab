@@ -9,8 +9,12 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Callable, List, Optional
 
-import torch
-import torch.nn as nn
+try:
+    import torch
+    import torch.nn as nn
+except ImportError:  # pragma: no cover - CPU-only hosts exercise cache state machine without torch
+    torch = None  # type: ignore[assignment]
+    nn = None  # type: ignore[assignment]
 
 
 @dataclass
@@ -58,7 +62,7 @@ class AdaptiveResidualCache:
 
     @staticmethod
     def _rel_l1(a: torch.Tensor, b: torch.Tensor) -> float:
-        denom = float(b.abs().mean().clamp_min(1e-6).item())
+        denom = max(float(b.abs().mean().item()), 1e-6)
         return float((a - b).abs().mean().item() / denom)
 
     def step(

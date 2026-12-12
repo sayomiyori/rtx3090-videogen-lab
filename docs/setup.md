@@ -121,7 +121,7 @@ CUDA_VISIBLE_DEVICES=1 /srv/models/videogen-3090-lab/venvs/accel/bin/python \
 ## 6. Borrowed `runtime/` Verification & Benchmark
 
 ```bash
-# 1. Unit tests (5/5 pass with PyTorch; CUDA-optional tests cleanly skip on CPU-only Python)
+# 1. Unit tests (5/5 pass on both GPU PyTorch and CPU-only Python with 0 skips)
 python runtime/tests/test_runtime.py
 
 # 2. Static perf lint + fail-closed SASS spill check via cuobjdump
@@ -130,4 +130,17 @@ python runtime/perf_gate.py --cuobjdump build/*.cu.o
 
 # 3. GPU 1 PinnedRing + ResidualCache microbenchmark on Wan 2.2 5B (7.72 s @ 4.21 GiB VRAM)
 CUDA_VISIBLE_DEVICES=1 python bench/runtime_bench.py --mode pinned_ring_cache --persistent-blocks 8 --steps 20
+```
+
+---
+
+## 7. `nunchaku` SVDQuant INT4 & Perceptual Quality Audit
+
+```bash
+# Nunchaku SVDQuant W4A4 r32 Z-Image-Turbo (3.29 s warm @ 16.10 GiB VRAM)
+CUDA_VISIBLE_DEVICES=1 /srv/models/videogen-3090-lab/venvs/accel/bin/python bench/nunchaku_zimage_bench.py
+
+# Full-reference (VMAF, SSIM, PSNR, LPIPS, r3d_18) + no-reference (CLIP, VBench-style) quality audit
+CUDA_VISIBLE_DEVICES=1 /srv/models/videogen-3090-lab/venvs/accel/bin/python bench/quality_eval.py \
+  --out-json /srv/models/videogen-3090-lab/logs/quality_metrics.json
 ```

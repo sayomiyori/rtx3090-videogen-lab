@@ -1,6 +1,6 @@
 # RTX 3090 Video & Image Generation Lab (`rtx3090-videogen-lab`)
 
-> Hardware-verified 10-stage video & image generation benchmark repository + implemented `runtime/` modules on an isolated NVIDIA RTX 3090 (`sm_86`, 24 GiB VRAM, stock clocks) backed by AMD EPYC 7543 (64 threads) and 503 GiB DDR4 RAM. Built as a companion lab to `sayomiyori/qwen4-35b-a3b-lab` to select and architect the optimal media serving stack for the 3rd RTX 3090 GPU.
+> Hardware-verified 12-stage video & image generation benchmark repository + implemented `runtime/` modules + perceptual quality audit on an isolated NVIDIA RTX 3090 (`sm_86`, 24 GiB VRAM, stock clocks) backed by AMD EPYC 7543 (64 threads) and 503 GiB DDR4 RAM. Built as a companion lab to `sayomiyori/qwen4-35b-a3b-lab` to select and architect the optimal media serving stack for the 3rd RTX 3090 GPU.
 
 Repository: https://github.com/sayomiyori/rtx3090-videogen-lab
 Sibling LLM Lab: https://github.com/sayomiyori/qwen4-35b-a3b-lab
@@ -26,25 +26,30 @@ License: MIT
   - `runtime/PinnedRingRunner` (`8` persistent blocks): **13.48 s** loop in **4.21 GiB VRAM** (**1.29x** faster than `mmgp_pinned` `17.43 s`).
   - `runtime/PinnedRingRunner` + `ResidualCache`: **7.72 s** loop (`386.0 ms/step`, `10/20` steps skipped) in **4.21 GiB VRAM** (**2.26x** faster than `mmgp_pinned` `17.43 s`).
   - `mmgp` Async Pinned Shuttle (`4 GB` budget): **17.43 s** (`871.7 ms/step`) in **4.82 GiB VRAM** (**1.28x** faster step loop than pageable offload `22.30 s`).
-- **1024x1024 Image Generation (`FLUX.2-Klein-4B` 4-step / `Z-Image-Turbo` 8-step)**:
+- **1024x1024 Image Generation (`FLUX.2-Klein-4B` 4-step / `Z-Image-Turbo` 8-step):**
   - `ComfyUI + SageAttention 1.0.6` warm FLUX.2: **2.51 s** (`16.82 GiB`, **1.20x** vs SDPA `3.02 s`).
-  - `edge-dit.cpp` `ed-server` warm FLUX.2 (`Q8_0` GGUF): **2.64 s** internal compute (`1.78 s` sampling, `13.67 GiB`); `ed-cli` cold `GGUF Q8_0` **6.76 s**; `sd-cli` FlashAttn cold **7.40 s** (`12.36 GiB`).
-  - `Z-Image-Turbo` warm `ComfyUI`: **5.52 s** (`sd-cli` FlashAttn cold **16.01 s**).
+  - `edge-dit.cpp` `ed-server` warm FLUX.2 (`Q8_0` GGUF): **2.64 s** internal compute (`1.78 s` sampling, `13.67 GiB`); `ed-cli` cold `GGUF Q8_0` **6.76 s** (`SSIM 0.982`, `LPIPS 0.014` vs BF16); `sd-cli` FlashAttn cold **7.40 s** (`12.36 GiB`).
+  - `nunchaku 1.2.1` SVDQuant INT4 (`r32`) `Z-Image-Turbo`: **3.29 s** warm / **3.59 s** cold (**16.10 GiB** peak VRAM vs `5.52 s` / `22.15 GiB` BF16 ComfyUI = **1.68x faster**, **-6.05 GiB VRAM**; `laplacian_var 179.7`, `CLIP 33.18`).
+- **Perceptual Quality Audit (`benchmarks/quality.json`):**
+  - `tela` `6gb` stream matches full-VRAM `Spark+Tea` bit-for-bit (`SSIM 1.000`, `LPIPS 0.000`); `Spark+Tea` vs Dense: `SSIM 0.9032`, `PSNR 26.00 dB`, `LPIPS 0.1162`, `r3d18_cos_dist 0.0137`, `CLIP 35.25` (vs `34.85`).
+  - `tela` `v0.5.20` Dense vs `v0.5.18` Dense: `SSIM 1.000`, `VMAF 99.97`, `LPIPS 0.000`.
+  - Upstream issue opened for missing-`ffmpeg` fail-fast on `tela`: https://github.com/sfumato-ai/tela/issues/309.
 
 ## Quick Stack Verdict & Not Claimed
 
-- **3rd GPU Recommendation:** Run `sfumato-ai/tela v0.5.20` (`serve --spark on --step-cache tea`) for MiniMax-H3, `ComfyUI + SageAttention + LightX2V 4-step` for Wan 2.2 & images, `edge-dit.cpp` (`ed-server`) for zero-Python 1024px image serving, and `runtime/` (`PinnedRingRunner` + `ResidualCache`) for low-VRAM custom PyTorch DiTs.
-- **Not Claimed:** `sd-cli` MiniMax-H3 (rejects packed NVFP4 scales `[1600, 5120, 1, 1]`), `tela serve v0.5.18 --step-cache tea` (Bus error in daemon init; fixed in `v0.5.20`), `edge-dit.cpp` on packed NVFP4 MiniMax-H3/standalone Wan 2.2, Blackwell native FP8/NVFP4 Tensor Core throughput on Ampere `sm_86`, VBench/FVD quality scores.
+- **3rd GPU Recommendation:** Run `sfumato-ai/tela v0.5.20` (`serve --spark on --step-cache tea`) for MiniMax-H3, `ComfyUI + SageAttention + LightX2V 4-step` for Wan 2.2 & images, `nunchaku` SVDQ-INT4 for memory-tight `Z-Image-Turbo`, `edge-dit.cpp` (`ed-server`) for zero-Python 1024px image serving, and `runtime/` (`PinnedRingRunner` + `ResidualCache`, `5/5` tests pass on both CPU & GPU) for low-VRAM custom PyTorch DiTs.
+- **Not Claimed:** `sd-cli` MiniMax-H3 (rejects packed NVFP4 scales `[1600, 5120, 1, 1]`), `edge-dit.cpp` on packed NVFP4 MiniMax-H3/standalone Wan 2.2, Blackwell native FP8/NVFP4 Tensor Core throughput on Ampere `sm_86`, full 2048-clip dataset FVD (`benchmarks/quality.json` uses single-prompt `VMAF/SSIM/PSNR/LPIPS/CLIP/VBench/r3d_18`).
 
 ## Documentation Map
 
 - [English Overview](README.md)
 - [Russian Overview](README.ru.md)
-- [10-Stage Benchmark Log](docs/stages.md)
+- [12-Stage Benchmark Log](docs/stages.md)
 - [Engines & Audited Repos](docs/engines.md)
 - [Borrow Matrix & `runtime/` Implementation](docs/borrow-matrix.md)
 - [Methodology & Test Rig](docs/methodology.md)
 - [Setup & Exact Commands](docs/setup.md)
 - [FAQ](docs/faq.md)
 - [Machine-Readable Telemetry](benchmarks/results.json)
+- [Perceptual Quality Audit](benchmarks/quality.json)
 - [Raw Logs & runs.csv](benchmarks/raw/README.md)

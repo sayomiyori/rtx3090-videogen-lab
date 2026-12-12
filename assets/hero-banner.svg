@@ -26,8 +26,8 @@
     <text x="162" y="11" class="m" font-size="13" font-weight="500" fill="#8D887E">RTX 3090 sm_86 video &amp; image lab</text>
   </g>
   <text x="48" y="110" class="m" font-size="38" font-weight="600" letter-spacing="-1" fill="#F4F1EC">rtx3090-videogen-lab</text>
-  <text x="48" y="144" class="s" font-size="15.5" font-weight="400" fill="#C7C2BA">Bare-metal C++/CUDA, ComfyUI, LightX2V &amp; pinned-RAM offload benchmarks + runtime on 1x RTX 3090</text>
-  <text x="48" y="170" class="m" font-size="11.5" font-weight="400" fill="#8D887E">GPU 1 (24 GiB, sm_86) · EPYC 7543 · 503 GiB RAM · 41 logged runs + serve · Dec 2026</text>
+  <text x="48" y="144" class="s" font-size="15.5" font-weight="400" fill="#C7C2BA">C++/CUDA, ComfyUI, Nunchaku W4A4 &amp; pinned-RAM video benchmarks on 1x RTX 3090</text>
+  <text x="48" y="170" class="m" font-size="11.5" font-weight="400" fill="#8D887E">GPU 1 (24 GiB, sm_86) · EPYC 7543 · 503 GiB RAM · 42 logged runs + quality eval · Dec 2026</text>
   <rect x="48" y="202" width="162" height="88" rx="6" fill="#13151C" stroke="#7C3D12" stroke-width="1"/>
   <rect x="48" y="202" width="162" height="2" rx="1" fill="#F97316"/>
   <text x="62" y="226" class="m" font-size="10.2" font-weight="500" fill="#8D887E">MINIMAX-H3 SPEEDUP</text>

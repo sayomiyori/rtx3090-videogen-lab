@@ -1,0 +1,399 @@
+{
+  "prompt": "A cinematic slow-motion tracking shot of a red sports car drifting through rain-soaked neon Tokyo streets at night, wet asphalt reflections, volumetric fog, 35mm film grain",
+  "models": {
+    "lpips": "AlexNet (lpips 0.1.4)",
+    "clip": "ViT-B-32 (laion2b_s34b_b79k)",
+    "vmaf_ssim_psnr": "ffmpeg libvmaf/ssim/psnr",
+    "video_feature_distance": "torchvision r3d_18 Kinetics-400 (single-prompt embedding distance; not 2048-clip FVD)"
+  },
+  "full_reference_videos": [
+    {
+      "id": "h3_v0520_spark_tea_vs_dense",
+      "group": "MiniMax-H3",
+      "dist": "tela_v0520_h3_spark_tea.mp4",
+      "ref": "tela_v0520_h3_dense.mp4",
+      "ssim": 0.9032,
+      "psnr_db": 26.001,
+      "vmaf": 44.921,
+      "lpips_alex": 0.1162,
+      "r3d18_cos_dist": 0.0137,
+      "r3d18_l2": 3.306
+    },
+    {
+      "id": "h3_v0520_6gb_vs_dense",
+      "group": "MiniMax-H3",
+      "dist": "tela_v0520_h3_6gb_stream.mp4",
+      "ref": "tela_v0520_h3_dense.mp4",
+      "ssim": 0.9032,
+      "psnr_db": 26.001,
+      "vmaf": 44.921,
+      "lpips_alex": 0.1162,
+      "r3d18_cos_dist": 0.0137,
+      "r3d18_l2": 3.306
+    },
+    {
+      "id": "h3_v0520_serve42_vs_dense",
+      "group": "MiniMax-H3",
+      "dist": "tela_v0520_serve_seed42.mp4",
+      "ref": "tela_v0520_h3_dense.mp4",
+      "ssim": 0.9032,
+      "psnr_db": 26.001,
+      "vmaf": 44.921,
+      "lpips_alex": 0.1162,
+      "r3d18_cos_dist": 0.0137,
+      "r3d18_l2": 3.306
+    },
+    {
+      "id": "h3_v0520_dense_vs_v0518_dense",
+      "group": "MiniMax-H3",
+      "dist": "tela_v0520_h3_dense.mp4",
+      "ref": "tela_h3_73f_dense.mp4",
+      "ssim": 1.0,
+      "psnr_db": 100.0,
+      "vmaf": 99.965,
+      "lpips_alex": 0.0,
+      "r3d18_cos_dist": 0.0,
+      "r3d18_l2": 0.0
+    },
+    {
+      "id": "h3_comfy_sage_vs_sdpa",
+      "group": "MiniMax-H3",
+      "dist": "sage_h3_73f_00001_.mp4",
+      "ref": "h3_73f_00001_.mp4",
+      "ssim": 0.66756,
+      "psnr_db": 16.947,
+      "vmaf": 2.477,
+      "lpips_alex": 0.45984,
+      "r3d18_cos_dist": 0.06455,
+      "r3d18_l2": 6.057
+    },
+    {
+      "id": "wan5b_comfy_sage_vs_sdpa",
+      "group": "Wan2.2-5B",
+      "dist": "sage_wan5b_00001_.mp4",
+      "ref": "wan5b_00001_.mp4",
+      "ssim": 0.83198,
+      "psnr_db": 25.593,
+      "vmaf": 1.712,
+      "lpips_alex": 0.23605,
+      "r3d18_cos_dist": 0.05479,
+      "r3d18_l2": 7.326
+    },
+    {
+      "id": "wan5b_sdcpp_easycache_vs_fa",
+      "group": "Wan2.2-5B",
+      "dist": "sdcpp_wan5b_easycache.avi",
+      "ref": "sdcpp_wan5b_fa.avi",
+      "ssim": 0.89902,
+      "psnr_db": 27.556,
+      "vmaf": 5.893,
+      "lpips_alex": 0.16643,
+      "r3d18_cos_dist": 0.0607,
+      "r3d18_l2": 7.466
+    },
+    {
+      "id": "wana14b_lightx2v_4step_vs_20step",
+      "group": "Wan2.2-A14B",
+      "dist": "sage_wana14b_4step_cold_00001_.mp4",
+      "ref": "sage_wana14b_20_00001_.mp4",
+      "ssim": 0.51111,
+      "psnr_db": 14.02,
+      "vmaf": 3.109,
+      "lpips_alex": 0.65605,
+      "r3d18_cos_dist": 0.22887,
+      "r3d18_l2": 11.37
+    }
+  ],
+  "full_reference_images": [
+    {
+      "id": "klein_comfy_sage_vs_sdpa",
+      "group": "FLUX.2-Klein-4B",
+      "dist": "sage_klein_cold_00001_.png",
+      "ref": "klein_cold_00001_.png",
+      "ssim": 0.96367,
+      "psnr_db": 28.984,
+      "lpips_alex": 0.02718
+    },
+    {
+      "id": "klein_edgedit_q8_vs_bf16",
+      "group": "FLUX.2-Klein-4B",
+      "dist": "edgedit_klein_gguf_q8.png",
+      "ref": "edgedit_klein_preserve.png",
+      "ssim": 0.98218,
+      "psnr_db": 31.303,
+      "lpips_alex": 0.01391
+    },
+    {
+      "id": "klein_sdcpp_vs_edgedit_bf16",
+      "group": "FLUX.2-Klein-4B",
+      "dist": "sdcpp_klein_fa.png",
+      "ref": "edgedit_klein_preserve.png",
+      "ssim": 0.83956,
+      "psnr_db": 21.901,
+      "lpips_alex": 0.10405
+    },
+    {
+      "id": "zimg_comfy_sage_vs_sdpa",
+      "group": "Z-Image-Turbo",
+      "dist": "sage_zimg_cold_00001_.png",
+      "ref": "zimg_cold_00001_.png",
+      "ssim": 0.97149,
+      "psnr_db": 31.11,
+      "lpips_alex": 0.03304
+    },
+    {
+      "id": "zimg_nunchaku_int4_vs_comfy",
+      "group": "Z-Image-Turbo",
+      "dist": "nunchaku_zimg_int4_cold.png",
+      "ref": "zimg_cold_00001_.png",
+      "ssim": 0.25736,
+      "psnr_db": 10.514,
+      "lpips_alex": 0.66314
+    },
+    {
+      "id": "zimg_sdcpp_fa_vs_nofa",
+      "group": "Z-Image-Turbo",
+      "dist": "sdcpp_zimg_fa.png",
+      "ref": "sdcpp_zimg_nofa.png",
+      "ssim": 0.97213,
+      "psnr_db": 30.626,
+      "lpips_alex": 0.04092
+    }
+  ],
+  "no_reference_videos": [
+    {
+      "file": "h3_73f_00001_.mp4",
+      "frames": 73,
+      "size": "832x480",
+      "clip_score": 31.388,
+      "subject_consistency": 0.92217,
+      "laplacian_var": 165.01,
+      "temporal_flicker": 0.94999,
+      "motion_energy": 0.05001
+    },
+    {
+      "file": "wan5b_00001_.mp4",
+      "frames": 49,
+      "size": "832x480",
+      "clip_score": 33.117,
+      "subject_consistency": 0.96156,
+      "laplacian_var": 218.99,
+      "temporal_flicker": 0.97786,
+      "motion_energy": 0.02214
+    },
+    {
+      "file": "sage_h3_73f_00001_.mp4",
+      "frames": 73,
+      "size": "832x480",
+      "clip_score": 35.431,
+      "subject_consistency": 0.92994,
+      "laplacian_var": 168.54,
+      "temporal_flicker": 0.95281,
+      "motion_energy": 0.04719
+    },
+    {
+      "file": "sage_wan5b_00001_.mp4",
+      "frames": 49,
+      "size": "832x480",
+      "clip_score": 35.108,
+      "subject_consistency": 0.95704,
+      "laplacian_var": 164.49,
+      "temporal_flicker": 0.9784,
+      "motion_energy": 0.0216
+    },
+    {
+      "file": "sage_wana14b_20_00001_.mp4",
+      "frames": 49,
+      "size": "832x480",
+      "clip_score": 35.851,
+      "subject_consistency": 0.86031,
+      "laplacian_var": 142.39,
+      "temporal_flicker": 0.92175,
+      "motion_energy": 0.07825
+    },
+    {
+      "file": "sage_wana14b_4step_cold_00001_.mp4",
+      "frames": 49,
+      "size": "832x480",
+      "clip_score": 34.126,
+      "subject_consistency": 0.91232,
+      "laplacian_var": 207.69,
+      "temporal_flicker": 0.89727,
+      "motion_energy": 0.10273
+    },
+    {
+      "file": "sdcpp_wan5b_easycache.avi",
+      "frames": 49,
+      "size": "832x480",
+      "clip_score": 35.87,
+      "subject_consistency": 0.96024,
+      "laplacian_var": 43.09,
+      "temporal_flicker": 0.98032,
+      "motion_energy": 0.01968
+    },
+    {
+      "file": "sdcpp_wan5b_fa.avi",
+      "frames": 49,
+      "size": "832x480",
+      "clip_score": 35.559,
+      "subject_consistency": 0.96343,
+      "laplacian_var": 75.7,
+      "temporal_flicker": 0.97843,
+      "motion_energy": 0.02157
+    },
+    {
+      "file": "tela_h3_73f_dense.mp4",
+      "frames": 73,
+      "size": "832x480",
+      "clip_score": 34.849,
+      "subject_consistency": 0.94779,
+      "laplacian_var": 200.62,
+      "temporal_flicker": 0.92625,
+      "motion_energy": 0.07375
+    },
+    {
+      "file": "tela_v0520_h3_6gb_stream.mp4",
+      "frames": 73,
+      "size": "832x480",
+      "clip_score": 35.247,
+      "subject_consistency": 0.95088,
+      "laplacian_var": 189.98,
+      "temporal_flicker": 0.92866,
+      "motion_energy": 0.07134
+    },
+    {
+      "file": "tela_v0520_h3_dense.mp4",
+      "frames": 73,
+      "size": "832x480",
+      "clip_score": 34.849,
+      "subject_consistency": 0.94779,
+      "laplacian_var": 200.62,
+      "temporal_flicker": 0.92625,
+      "motion_energy": 0.07375
+    },
+    {
+      "file": "tela_v0520_h3_spark_tea.mp4",
+      "frames": 73,
+      "size": "832x480",
+      "clip_score": 35.247,
+      "subject_consistency": 0.95088,
+      "laplacian_var": 189.98,
+      "temporal_flicker": 0.92866,
+      "motion_energy": 0.07134
+    },
+    {
+      "file": "tela_v0520_serve_seed42.mp4",
+      "frames": 73,
+      "size": "832x480",
+      "clip_score": 35.247,
+      "subject_consistency": 0.95088,
+      "laplacian_var": 189.98,
+      "temporal_flicker": 0.92866,
+      "motion_energy": 0.07134
+    },
+    {
+      "file": "tela_h3_73f_spark_tea.mp4",
+      "frames": 73,
+      "size": "832x480",
+      "clip_score": 35.247,
+      "subject_consistency": 0.95088,
+      "laplacian_var": 189.98,
+      "temporal_flicker": 0.92866,
+      "motion_energy": 0.07134
+    },
+    {
+      "file": "tela_h3_73f_6gb.mp4",
+      "frames": 73,
+      "size": "832x480",
+      "clip_score": 35.247,
+      "subject_consistency": 0.95088,
+      "laplacian_var": 189.98,
+      "temporal_flicker": 0.92866,
+      "motion_energy": 0.07134
+    },
+    {
+      "file": "tela_v0520_serve_seed43.mp4",
+      "frames": 73,
+      "size": "832x480",
+      "clip_score": 32.527,
+      "subject_consistency": 0.87756,
+      "laplacian_var": 145.24,
+      "temporal_flicker": 0.94261,
+      "motion_energy": 0.05739
+    }
+  ],
+  "no_reference_images": [
+    {
+      "file": "klein_cold_00001_.png",
+      "size": "1024x1024",
+      "clip_score": 33.103,
+      "laplacian_var": 915.29
+    },
+    {
+      "file": "zimg_cold_00001_.png",
+      "size": "1024x1024",
+      "clip_score": 37.088,
+      "laplacian_var": 120.64
+    },
+    {
+      "file": "sage_klein_cold_00001_.png",
+      "size": "1024x1024",
+      "clip_score": 32.707,
+      "laplacian_var": 917.03
+    },
+    {
+      "file": "sage_zimg_cold_00001_.png",
+      "size": "1024x1024",
+      "clip_score": 36.937,
+      "laplacian_var": 119.25
+    },
+    {
+      "file": "edgedit_klein_gguf_q8.png",
+      "size": "1024x1024",
+      "clip_score": 33.852,
+      "laplacian_var": 889.43
+    },
+    {
+      "file": "edgedit_klein_preserve.png",
+      "size": "1024x1024",
+      "clip_score": 33.782,
+      "laplacian_var": 875.86
+    },
+    {
+      "file": "nunchaku_zimg_int4_cold.png",
+      "size": "1024x1024",
+      "clip_score": 30.764,
+      "laplacian_var": 156.33
+    },
+    {
+      "file": "sdcpp_klein_fa.png",
+      "size": "1024x1024",
+      "clip_score": 32.602,
+      "laplacian_var": 868.84
+    },
+    {
+      "file": "sdcpp_zimg_fa.png",
+      "size": "1024x1024",
+      "clip_score": 32.171,
+      "laplacian_var": 141.89
+    },
+    {
+      "file": "sdcpp_zimg_nofa.png",
+      "size": "1024x1024",
+      "clip_score": 32.496,
+      "laplacian_var": 138.16
+    },
+    {
+      "file": "nunchaku_zimg_int4_warm.png",
+      "size": "1024x1024",
+      "clip_score": 33.176,
+      "laplacian_var": 179.66
+    },
+    {
+      "file": "sage_klein_warm_00001_.png",
+      "size": "1024x1024",
+      "clip_score": 31.99,
+      "laplacian_var": 713.6
+    }
+  ]
+}

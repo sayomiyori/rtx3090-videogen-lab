@@ -23,13 +23,46 @@ sys.path.insert(0, str(ROOT))
 
 from runtime.media_router import GpuLeaseManager, IdlePrewarmGate, resolve_route
 from runtime.perf_gate import lint_sources, parse_sass_spills
-if HAS_TORCH:
-    from runtime.pinned_ring import HostBudget
-    from runtime.residual_cache import AdaptiveResidualCache
+from runtime.pinned_ring import HostBudget
+from runtime.residual_cache import AdaptiveResidualCache
+
+
+class _FakeTensor:
+    """Minimal stdlib tensor supporting AdaptiveResidualCache when PyTorch is absent."""
+
+    def __init__(self, vals: list[float]) -> None:
+        self.vals = vals
+
+    def __mul__(self, scalar: float) -> "_FakeTensor":
+        return _FakeTensor([v * scalar for v in self.vals])
+
+    def __add__(self, other: "_FakeTensor | float") -> "_FakeTensor":
+        if isinstance(other, _FakeTensor):
+            return _FakeTensor([a + b for a, b in zip(self.vals, other.vals)])
+        return _FakeTensor([v + other for v in self.vals])
+
+    def __sub__(self, other: "_FakeTensor") -> "_FakeTensor":
+        return _FakeTensor([a - b for a, b in zip(self.vals, other.vals)])
+
+    def abs(self) -> "_FakeTensor":
+        return _FakeTensor([abs(v) for v in self.vals])
+
+    def mean(self) -> "_FakeTensor":
+        return _FakeTensor([sum(self.vals) / max(1, len(self.vals))])
+
+    def item(self) -> float:
+        return float(self.vals[0])
+
+    def detach(self) -> "_FakeTensor":
+        return _FakeTensor(list(self.vals))
+
+
+class _FakeBlock:
+    def __call__(self, x: _FakeTensor) -> _FakeTensor:
+        return x * 0.99 + 0.01
 
 
 class RuntimeUnitTests(unittest.TestCase):
-    @unittest.skipUnless(HAS_TORCH, "torch not installed")
     def test_host_budget_bounds(self) -> None:
         b = HostBudget(limit_bytes=1024, min_headroom_bytes=0)
         b.reserve(600)
@@ -40,22 +73,26 @@ class RuntimeUnitTests(unittest.TestCase):
         b.release(600)
         self.assertTrue(b.can_reserve(500))
 
-    @unittest.skipUnless(HAS_TORCH, "torch not installed")
     def test_adaptive_residual_cache_skips_middle_steps(self) -> None:
-        class TinyBlock(nn.Module):
-            def forward(self, x: torch.Tensor) -> torch.Tensor:
-                return x * 0.99 + 0.01
+        if HAS_TORCH:
+            class TinyBlock(nn.Module):
+                def forward(self, x: torch.Tensor) -> torch.Tensor:
+                    return x * 0.99 + 0.01
 
-        blocks = nn.ModuleList([TinyBlock() for _ in range(4)])
+            blocks = [TinyBlock() for _ in range(4)]
+            x = torch.ones(1, 8)
+        else:
+            blocks = [_FakeBlock() for _ in range(4)]
+            x = _FakeTensor([1.0] * 8)
+
         cache = AdaptiveResidualCache(num_steps=8, fn_probe_blocks=1, warmup_steps=2, tail_steps=1, rel_l1_thresh=0.5)
-        x = torch.ones(1, 8)
         for s in range(8):
             x = cache.step(s, x, len(blocks), lambda r, t: self._run(blocks, r, t))
         self.assertGreater(cache.report.cached_steps, 0)
         self.assertEqual(cache.report.executed_steps + cache.report.cached_steps, 8)
 
     @staticmethod
-    def _run(blocks: nn.ModuleList, r: range, t: torch.Tensor) -> torch.Tensor:
+    def _run(blocks: list, r: range, t):
         for i in r:
             t = blocks[i](t)
         return t

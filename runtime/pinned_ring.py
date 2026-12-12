@@ -14,8 +14,12 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Callable, Iterable, List, Optional
 
-import torch
-import torch.nn as nn
+try:
+    import torch
+    import torch.nn as nn
+except ImportError:  # pragma: no cover - CPU-only hosts still run HostBudget logic
+    torch = None  # type: ignore[assignment]
+    nn = None  # type: ignore[assignment]
 
 
 def read_mem_available_bytes() -> Optional[int]:
@@ -76,6 +80,8 @@ class _BlockHostMirror:
     """Packs a block's parameters + buffers into one flat pinned CPU tensor."""
 
     def __init__(self, block: nn.Module, budget: HostBudget) -> None:
+        if torch is None:
+            raise RuntimeError("PyTorch is required for _BlockHostMirror")
         tensors = [p.data for p in block.parameters()] + [b.data for b in block.buffers()]
         self.shapes = [t.shape for t in tensors]
         self.dtypes = [t.dtype for t in tensors]
@@ -121,6 +127,8 @@ class PinnedBlockRing:
         device: str | torch.device = "cuda",
         budget: Optional[HostBudget] = None,
     ) -> None:
+        if torch is None:
+            raise RuntimeError("PyTorch is required for PinnedBlockRing")
         self.blocks = blocks
         self.device = torch.device(device)
         self.total_blocks = len(blocks)
