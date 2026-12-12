@@ -16,8 +16,13 @@ $topics = @(
   "cuda", "sm86", "vram-offloading", "inference-benchmark"
 )
 
-$cred = @("protocol=https", "host=github.com", "") | git credential fill
-$token = ($cred | Where-Object { $_ -like "password=*" }).Substring(9)
+$pyCred = @'
+import subprocess
+print(subprocess.check_output(["git", "credential", "fill"], input=b"protocol=https\nhost=github.com\n\n").decode(), end="")
+'@
+$cred = ($pyCred | & python -) -split "`r?`n"
+$token = ($cred | Where-Object { $_ -like "password=*" } | Select-Object -First 1)
+if ($token) { $token = $token.Substring(9) }
 if (-not $token) { throw "GitHub token not found in git credential manager" }
 
 $headers = @{
