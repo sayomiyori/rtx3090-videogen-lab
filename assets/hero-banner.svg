@@ -26,13 +26,13 @@
     <text x="162" y="11" class="m" font-size="13" font-weight="500" fill="#8D887E">RTX 3090 sm_86 video &amp; image lab</text>
   </g>
   <text x="48" y="110" class="m" font-size="38" font-weight="600" letter-spacing="-1" fill="#F4F1EC">rtx3090-videogen-lab</text>
-  <text x="48" y="144" class="s" font-size="15.5" font-weight="400" fill="#C7C2BA">Bare-metal C++/CUDA, ComfyUI, LightX2V &amp; pinned-RAM offload benchmarks on 1x RTX 3090</text>
-  <text x="48" y="170" class="m" font-size="11.5" font-weight="400" fill="#8D887E">GPU 1 (24 GiB, sm_86) · EPYC 7543 · 503 GiB RAM · 35 logged runs · Dec 2026</text>
+  <text x="48" y="144" class="s" font-size="15.5" font-weight="400" fill="#C7C2BA">Bare-metal C++/CUDA, ComfyUI, LightX2V &amp; pinned-RAM offload benchmarks + runtime on 1x RTX 3090</text>
+  <text x="48" y="170" class="m" font-size="11.5" font-weight="400" fill="#8D887E">GPU 1 (24 GiB, sm_86) · EPYC 7543 · 503 GiB RAM · 41 logged runs + serve · Dec 2026</text>
   <rect x="48" y="202" width="162" height="88" rx="6" fill="#13151C" stroke="#7C3D12" stroke-width="1"/>
   <rect x="48" y="202" width="162" height="2" rx="1" fill="#F97316"/>
   <text x="62" y="226" class="m" font-size="10.2" font-weight="500" fill="#8D887E">MINIMAX-H3 SPEEDUP</text>
-  <text x="62" y="256" class="m" font-size="22.5" font-weight="600" fill="#F4F1EC">4.56x<tspan font-size="11" font-weight="400" dx="5" fill="#8D887E">(51.3s)</tspan></text>
-  <text x="62" y="276" class="m" font-size="9.6" fill="#646058">tela vs 233.9s ComfyUI</text>
+  <text x="62" y="256" class="m" font-size="22.5" font-weight="600" fill="#F4F1EC">5.83x<tspan font-size="11" font-weight="400" dx="5" fill="#8D887E">(40.1s)</tspan></text>
+  <text x="62" y="276" class="m" font-size="9.6" fill="#646058">tela serve (47.1s CLI)</text>
   <rect x="218" y="202" width="162" height="88" rx="6" fill="#13151C" stroke="#115E59" stroke-width="1"/>
   <rect x="218" y="202" width="162" height="2" rx="1" fill="#14B8A6"/>
   <text x="232" y="226" class="m" font-size="10.2" font-weight="500" fill="#8D887E">LOW-VRAM STREAMING</text>
@@ -43,9 +43,9 @@
   <text x="402" y="256" class="m" font-size="22.5" font-weight="600" fill="#F4F1EC">7.78x<tspan font-size="11" font-weight="400" dx="5" fill="#8D887E">(44.7s)</tspan></text>
   <text x="402" y="276" class="m" font-size="9.6" fill="#646058">LightX2V 4-step vs 347.5s</text>
   <rect x="558" y="202" width="162" height="88" rx="6" fill="#13151C" stroke="#2B3040" stroke-width="1"/>
-  <text x="572" y="226" class="m" font-size="10.2" font-weight="500" fill="#8D887E">1024px WARM IMAGE</text>
-  <text x="572" y="256" class="m" font-size="22.5" font-weight="600" fill="#F4F1EC">2.51<tspan font-size="11" font-weight="400" dx="5" fill="#8D887E">sec</tspan></text>
-  <text x="572" y="276" class="m" font-size="9.6" fill="#646058">SageAttn (2.64s ed-server)</text>
+  <text x="572" y="226" class="m" font-size="10.2" font-weight="500" fill="#8D887E">PINNED RING + CACHE</text>
+  <text x="572" y="256" class="m" font-size="22.5" font-weight="600" fill="#F4F1EC">7.72<tspan font-size="11" font-weight="400" dx="5" fill="#8D887E">sec</tspan></text>
+  <text x="572" y="276" class="m" font-size="9.6" fill="#646058">2.26x vs mmgp @ 4.21 GiB</text>
   <text x="48" y="316" class="m" font-size="10.8" fill="#646058">CUDA_VISIBLE_DEVICES=1 isolated · ffprobe / PyAV / PNG validated · github.com/sayomiyori</text>
   <g transform="translate(776, 34)">
     <text x="0" y="14" class="m" font-size="10" font-weight="500" fill="#8D887E">PCIe 4.0 ×16 · AMD EPYC 7543 · 503 GiB</text>
@@ -66,7 +66,7 @@
     <circle cx="48" cy="124" r="3.5" fill="#FB923C"/>
     <text x="60" y="128" class="m" font-size="11.5" font-weight="600" fill="#F4F1EC">GPU 1</text>
     <text x="370" y="128" text-anchor="end" class="m" font-size="10.5" font-weight="500" fill="#FB923C">24 GiB · MEDIA LAB</text>
-    <text x="48" y="148" class="m" font-size="9.8" fill="#C7C2BA">sm_86 · tela / Comfy+LightX2V / edge-dit</text>
+    <text x="48" y="148" class="m" font-size="9.8" fill="#C7C2BA">sm_86 · tela v0.5.20 / Comfy+LightX2V / runtime</text>
     <line x1="14" y1="204" x2="32" y2="204" stroke="#2B3040" stroke-width="1.5"/>
     <circle cx="14" cy="204" r="3" fill="#46443F"/>
     <rect x="32" y="176" width="352" height="58" rx="6" fill="#111319" stroke="#2B3040" stroke-width="1.2"/>

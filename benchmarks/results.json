@@ -121,6 +121,104 @@
       "log": "benchmarks/raw/logs/tela_h3_73f_6gb.log"
     },
     {
+      "id": "tela-v0520-h3-73f-25step-dense",
+      "group": "minimax_h3",
+      "engine": "tela v0.5.20 Dense (--spark off)",
+      "model": "minimax_h3_fl2va_int8_convrot",
+      "workload": "832x480 · 73f + audio · 25 steps · 50/50 resident",
+      "wall_s": 72.624,
+      "enc_s": 5.21,
+      "dit_s": 61.31,
+      "vae_s": 2.17,
+      "peak_vram_gib": 22.59,
+      "host_ram_delta_gib": 15.151,
+      "out_bytes": 2044992,
+      "verified": true,
+      "log": "benchmarks/raw/logs/tela_v0520_h3_dense.log"
+    },
+    {
+      "id": "tela-v0520-h3-73f-25step-spark-tea",
+      "group": "minimax_h3",
+      "engine": "tela v0.5.20 Spark + Tea + Prompt BlobStore",
+      "model": "minimax_h3_fl2va_int8_convrot",
+      "workload": "832x480 · 73f + audio · 25 steps · disk blob hit",
+      "wall_s": 47.13,
+      "enc_s": 0.0,
+      "dit_s": 42.18,
+      "vae_s": 2.17,
+      "peak_vram_gib": 22.59,
+      "host_ram_delta_gib": 3.292,
+      "out_bytes": 2057238,
+      "verified": true,
+      "log": "benchmarks/raw/logs/tela_v0520_h3_spark_tea.log"
+    },
+    {
+      "id": "tela-v0520-h3-73f-25step-spark-tea-reblock",
+      "group": "minimax_h3",
+      "engine": "tela v0.5.20 Spark + Tea + Reblock Reuse",
+      "model": "minimax_h3_fl2va_int8_convrot",
+      "workload": "832x480 · 73f + audio · --spark-reblock-reuse on",
+      "wall_s": 47.195,
+      "enc_s": 0.0,
+      "dit_s": 42.21,
+      "vae_s": 2.17,
+      "peak_vram_gib": 22.59,
+      "host_ram_delta_gib": 3.481,
+      "out_bytes": 2057238,
+      "verified": true,
+      "log": "benchmarks/raw/logs/tela_v0520_h3_spark_tea_reblock.log"
+    },
+    {
+      "id": "tela-v0520-h3-73f-25step-6gb-stream",
+      "group": "minimax_h3",
+      "engine": "tela v0.5.20 --vram-budget 6gb + Spark + Tea",
+      "model": "minimax_h3_fl2va_int8_convrot",
+      "workload": "832x480 · 73f + audio · 40/50 PCIe · lower host delta",
+      "wall_s": 52.205,
+      "enc_s": 0.35,
+      "dit_s": 42.28,
+      "vae_s": 2.18,
+      "peak_vram_gib": 5.43,
+      "host_ram_delta_gib": 20.914,
+      "out_bytes": 2057238,
+      "verified": true,
+      "log": "benchmarks/raw/logs/tela_v0520_h3_6gb_stream.log"
+    },
+    {
+      "id": "tela-v0520-h3-serve-tea-cold",
+      "group": "minimax_h3",
+      "engine": "tela serve v0.5.20 (--spark on --step-cache tea, req 1)",
+      "model": "minimax_h3_fl2va_int8_convrot",
+      "workload": "832x480 · 73f + audio · HTTP seed=42 · blob hit",
+      "wall_s": 45.13,
+      "internal_s": 44.2,
+      "enc_s": 0.0,
+      "dit_s": 41.99,
+      "vae_s": 2.16,
+      "peak_vram_gib": 22.76,
+      "host_ram_delta_gib": null,
+      "out_bytes": 2057238,
+      "verified": true,
+      "log": "benchmarks/raw/logs/tela_v0520_serve_tea.log"
+    },
+    {
+      "id": "tela-v0520-h3-serve-tea-warm",
+      "group": "minimax_h3",
+      "engine": "tela serve v0.5.20 (--spark on --step-cache tea, req 2)",
+      "model": "minimax_h3_fl2va_int8_convrot",
+      "workload": "832x480 · 73f + audio · HTTP seed=43 · full cache hit",
+      "wall_s": 40.11,
+      "internal_s": 39.22,
+      "enc_s": 0.0,
+      "dit_s": 37.14,
+      "vae_s": 2.02,
+      "peak_vram_gib": 22.76,
+      "host_ram_delta_gib": null,
+      "out_bytes": 1879082,
+      "verified": true,
+      "log": "benchmarks/raw/logs/tela_v0520_serve_tea.log"
+    },
+    {
       "id": "comfy-wan22-5b-480p-49f-20step",
       "group": "wan22",
       "engine": "ComfyUI (SDPA)",
@@ -397,6 +495,32 @@
       "host_ram_delta_gib": 9.974,
       "verified": true,
       "log": "benchmarks/raw/logs/wan5b_dit_mmgp_pageable.log"
+    },
+    {
+      "id": "wan5b-dit-runtime-pinned_ring",
+      "group": "dit_microbench",
+      "engine": "runtime/PinnedRingRunner (8 persistent blocks)",
+      "model": "wan2.2_ti2v_5B_fp16",
+      "workload": "DiT only · pinned host slabs + overlap copy stream · 20 steps",
+      "wall_s": 13.475,
+      "total_wall_s": 31.724,
+      "peak_vram_gib": 4.21,
+      "host_ram_delta_gib": 17.443,
+      "verified": true,
+      "log": "benchmarks/raw/logs/wan5b_dit_runtime_pinned_ring.log"
+    },
+    {
+      "id": "wan5b-dit-runtime-pinned_ring_cache",
+      "group": "dit_microbench",
+      "engine": "runtime/PinnedRingRunner + ResidualCache",
+      "model": "wan2.2_ti2v_5B_fp16",
+      "workload": "DiT only · 8 persistent blocks + L1 residual cache (10/20 skipped)",
+      "wall_s": 7.72,
+      "total_wall_s": 25.236,
+      "peak_vram_gib": 4.21,
+      "host_ram_delta_gib": 19.177,
+      "verified": true,
+      "log": "benchmarks/raw/logs/wan5b_dit_runtime_pinned_ring_cache.log"
     }
   ],
   "dashboard": {
@@ -404,14 +528,14 @@
       "title": "rtx3090-videogen-lab — Video & Image Generation Benchmarks on RTX 3090",
       "aria": "Hardware-verified video and image generation benchmarks on RTX 3090 24 GiB sm_86 with 503 GiB EPYC host RAM",
       "headline": "rtx3090-videogen-lab",
-      "subhead": "Bare-metal C++/CUDA, ComfyUI, LightX2V & pinned-RAM offload benchmarks on 1x RTX 3090",
-      "meta": "GPU 1 (24 GiB, sm_86) · EPYC 7543 · 503 GiB RAM · 35 logged runs · Dec 2026",
+      "subhead": "Bare-metal C++/CUDA, ComfyUI, LightX2V & pinned-RAM offload benchmarks + runtime on 1x RTX 3090",
+      "meta": "GPU 1 (24 GiB, sm_86) · EPYC 7543 · 503 GiB RAM · 41 logged runs + serve · Dec 2026",
       "kpis": [
         {
           "label": "MINIMAX-H3 SPEEDUP",
-          "value": "4.56x",
-          "unit": "(51.3s)",
-          "note": "tela vs 233.9s ComfyUI"
+          "value": "5.83x",
+          "unit": "(40.1s)",
+          "note": "tela serve (47.1s CLI)"
         },
         {
           "label": "LOW-VRAM STREAMING",
@@ -427,10 +551,10 @@
           "note": "LightX2V 4-step vs 347.5s"
         },
         {
-          "label": "1024px WARM IMAGE",
-          "value": "2.51",
+          "label": "PINNED RING + CACHE",
+          "value": "7.72",
           "unit": "sec",
-          "note": "SageAttn (2.64s ed-server)"
+          "note": "2.26x vs mmgp @ 4.21 GiB"
         }
       ],
       "footer": "CUDA_VISIBLE_DEVICES=1 isolated · ffprobe / PyAV / PNG validated · github.com/sayomiyori",
@@ -444,7 +568,7 @@
         {
           "slot": "GPU 1",
           "headline": "24 GiB · MEDIA LAB",
-          "detail": "sm_86 · tela / Comfy+LightX2V / edge-dit",
+          "detail": "sm_86 · tela v0.5.20 / Comfy+LightX2V / runtime",
           "active": true
         },
         {
@@ -459,12 +583,12 @@
       {
         "filename": "badge-minimax-speedup.svg",
         "tone": "accent",
-        "value": "4.56x",
-        "unit": "(51.33s)",
+        "value": "5.83x",
+        "unit": "(40.11s)",
         "title": "MiniMax-H3 vs ComfyUI",
-        "line1": "tela Spark+TeaCache · 832x480 73f+audio",
-        "line2": "233.89s ComfyUI -> 51.33s tela",
-        "aria": "4.56x faster MiniMax-H3 on tela vs ComfyUI"
+        "line1": "tela v0.5.20 serve+Tea · 832x480 73f",
+        "line2": "233.89s Comfy -> 47.13s CLI / 40.11s HTTP",
+        "aria": "5.83x faster MiniMax-H3 on tela v0.5.20 serve vs ComfyUI"
       },
       {
         "filename": "badge-vram-streaming.svg",
@@ -473,7 +597,7 @@
         "unit": "GiB",
         "title": "Zero-penalty block stream",
         "line1": "tela --vram-budget 6gb · 40/50 PCIe blocks",
-        "line2": "51.24s vs 51.33s resident (23.22 GiB)",
+        "line2": "51.24s v0.5.18 / 52.21s v0.5.20 (-10.7G RAM)",
         "aria": "5.43 GiB peak VRAM streaming with zero speed penalty"
       },
       {
@@ -499,55 +623,63 @@
       {
         "filename": "badge-warm-encode.svg",
         "tone": "teal",
-        "value": "0.62",
+        "value": "0.00",
         "unit": "sec",
-        "title": "Pinned 32B text encode",
-        "line1": "tela serve keeps Qwen3-VL in EPYC RAM",
-        "line2": "21.05s cold NVFP4 -> 0.62s (0.00s hit)",
-        "aria": "0.62 second warm 32B prompt encoding in tela serve"
+        "title": "Prompt BlobStore + Pinned TE",
+        "line1": "tela v0.5.20 skips 32B encode across CLI",
+        "line2": "21.05s cold -> 0.62s pin -> 0.00s blob hit",
+        "aria": "0.00 second warm prompt encode via tela v0.5.20 disk BlobStore"
       },
       {
         "filename": "badge-engines-tested.svg",
         "tone": "neutral",
-        "value": "35",
+        "value": "41",
         "unit": "runs",
-        "title": "6 engines · 10 repos audited",
-        "line1": "tela · Comfy+Sage/LightX2V · ed-cli · sd-cli",
-        "line2": "cache-dit 1.86x · mmgp pinned 1.28x DiT",
-        "aria": "35 measured runs across 6 engines and 10 audited repositories"
+        "title": "6 engines · 4 runtime modules",
+        "line1": "tela v0.5.20 · Comfy+LightX2V · ed/sd-cli",
+        "line2": "runtime/ pinned+cache 7.72s DiT @ 4.21 GiB",
+        "aria": "41 measured runs across 6 engines and 4 runtime modules"
       }
     ],
     "minimax_h3": [
       {
-        "label": "tela --vram-budget 6gb",
-        "detail": "Spark+Tea · 40/50 blocks streamed PCIe",
+        "label": "tela v0.5.20 serve + Tea (warm)",
+        "detail": "Spark+Tea in serve · HTTP seed=43 cache hit",
+        "wall_s": 40.11,
+        "vram_gib": 22.76,
+        "speedup": "5.83x",
+        "tone": "accent"
+      },
+      {
+        "label": "tela v0.5.20 Spark+Tea (CLI)",
+        "detail": "topk=0.15 · thresh=0.30 · 0.00s BlobStore",
+        "wall_s": 47.13,
+        "vram_gib": 22.59,
+        "speedup": "4.96x",
+        "tone": "accent"
+      },
+      {
+        "label": "tela --vram-budget 6gb (v0.5.18)",
+        "detail": "Spark+Tea · 40/50 blocks · 52.21s in v0.5.20",
         "wall_s": 51.238,
         "vram_gib": 5.43,
         "speedup": "4.56x · 0% loss",
         "tone": "teal"
       },
       {
-        "label": "tela Spark + TeaCache",
-        "detail": "topk=0.15 · thresh=0.30 · 50/50 resident",
+        "label": "tela v0.5.18 Spark + TeaCache",
+        "detail": "topk=0.15 · thresh=0.30 · 4.16s CLI encode",
         "wall_s": 51.33,
         "vram_gib": 22.59,
         "speedup": "4.56x",
-        "tone": "accent"
-      },
-      {
-        "label": "tela serve warm daemon",
-        "detail": "Spark only · 0.62s pinned 32B encode",
-        "wall_s": 63.50,
-        "vram_gib": 22.76,
-        "speedup": "3.68x",
         "tone": "neutral"
       },
       {
-        "label": "tela Dense baseline",
-        "detail": "--spark off · no step cache · 50/50 res.",
-        "wall_s": 73.426,
-        "vram_gib": 23.22,
-        "speedup": "3.19x",
+        "label": "tela v0.5.20 Dense (--spark off)",
+        "detail": "50/50 resident · 73.43s in v0.5.18",
+        "wall_s": 72.624,
+        "vram_gib": 22.59,
+        "speedup": "3.22x",
         "tone": "neutral"
       },
       {
@@ -706,24 +838,32 @@
         "vram_gib": 21.85,
         "wall_s": 33.58,
         "tone": "neutral",
-        "dx": -16,
+        "dx": -24,
         "dy": 2
+      },
+      {
+        "label": "tela v0.5.20 Spark+Tea (CLI)",
+        "vram_gib": 22.59,
+        "wall_s": 47.13,
+        "tone": "accent",
+        "dx": -34,
+        "dy": -58
       },
       {
         "label": "Comfy+LightX2V 4-step (A14B)",
         "vram_gib": 23.03,
         "wall_s": 44.66,
         "tone": "accent",
-        "dx": -16,
-        "dy": -34
+        "dx": -34,
+        "dy": -26
       },
       {
-        "label": "tela Dense (H3 73f)",
-        "vram_gib": 23.22,
-        "wall_s": 73.43,
+        "label": "tela v0.5.20 Dense (H3 73f)",
+        "vram_gib": 22.59,
+        "wall_s": 72.62,
         "tone": "neutral",
-        "dx": -16,
-        "dy": -54
+        "dx": -34,
+        "dy": -82
       },
       {
         "label": "ComfyUI Baseline (H3 73f)",

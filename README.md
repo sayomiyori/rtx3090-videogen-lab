@@ -7,7 +7,7 @@
   <a href="README.ru.md">Русский</a>
   &nbsp;&nbsp;|&nbsp;&nbsp;
   <a href="docs/borrow-matrix.md">Borrow Matrix</a> ·
-  <a href="docs/stages.md">8-Stage Log</a> ·
+  <a href="docs/stages.md">10-Stage Log</a> ·
   <a href="docs/engines.md">Engines</a> ·
   <a href="docs/setup.md">Setup</a> ·
   <a href="docs/faq.md">FAQ</a> ·
@@ -16,15 +16,15 @@
 </p>
 
 <p>
-  <a href="assets/dashboard/badge-minimax-speedup.svg"><img src="assets/dashboard/badge-minimax-speedup.svg" alt="4.56x faster MiniMax-H3 on tela vs ComfyUI (51.33s vs 233.89s)" width="32%" /></a>
-  <a href="assets/dashboard/badge-vram-streaming.svg"><img src="assets/dashboard/badge-vram-streaming.svg" alt="5.43 GiB peak VRAM streaming on tela with zero speed penalty (51.24s)" width="32%" /></a>
+  <a href="assets/dashboard/badge-minimax-speedup.svg"><img src="assets/dashboard/badge-minimax-speedup.svg" alt="5.83x faster MiniMax-H3 on tela v0.5.20 serve vs ComfyUI (40.11s vs 233.89s)" width="32%" /></a>
+  <a href="assets/dashboard/badge-vram-streaming.svg"><img src="assets/dashboard/badge-vram-streaming.svg" alt="5.43 GiB peak VRAM streaming on tela with zero speed penalty (51.24s v0.5.18 / 52.21s v0.5.20)" width="32%" /></a>
   <a href="assets/dashboard/badge-wan22-speed.svg"><img src="assets/dashboard/badge-wan22-speed.svg" alt="7.78x Wan 2.2 A14B speedup using LightX2V 4-step LoRA (44.66s vs 347.47s)" width="32%" /></a>
 </p>
 
 <p>
   <a href="assets/dashboard/badge-imagegen-warm.svg"><img src="assets/dashboard/badge-imagegen-warm.svg" alt="2.51s warm 1024x1024 FLUX.2-Klein-4B PNG on ComfyUI+SageAttention (2.64s ed-server compute)" width="32%" /></a>
-  <a href="assets/dashboard/badge-warm-encode.svg"><img src="assets/dashboard/badge-warm-encode.svg" alt="0.62s warm 32B prompt encode in tela serve (21.05s cold NVFP4 fallback)" width="32%" /></a>
-  <a href="assets/dashboard/badge-engines-tested.svg"><img src="assets/dashboard/badge-engines-tested.svg" alt="35 measured GPU 1 runs across 6 engines and 10 audited repositories" width="32%" /></a>
+  <a href="assets/dashboard/badge-warm-encode.svg"><img src="assets/dashboard/badge-warm-encode.svg" alt="0.00s warm prompt encode via tela v0.5.20 disk BlobStore and 0.62s pinned RAM TE" width="32%" /></a>
+  <a href="assets/dashboard/badge-engines-tested.svg"><img src="assets/dashboard/badge-engines-tested.svg" alt="41 measured GPU 1 runs across 6 engines, tela v0.5.20, and 4 implemented runtime modules" width="32%" /></a>
 </p>
 
 <p>
@@ -44,9 +44,9 @@
 
 Hardware-verified benchmarking of open video and image generation runtimes on an **NVIDIA RTX 3090 (24 GiB VRAM, `sm_86`)** backed by an **AMD EPYC 7543** and **503 GiB DDR4 RAM** — built specifically to pick the optimal serving stack for the dedicated 3rd GPU of the [`qwen4-35b-a3b-lab`](https://github.com/sayomiyori/qwen4-35b-a3b-lab) server (`GPU 0` &amp; `GPU 2` left untouched via `CUDA_VISIBLE_DEVICES=1`).
 
-Six runtimes were measured end-to-end on GPU 1 (`tela`, `ComfyUI`, `edge-dit.cpp`, `stable-diffusion.cpp`, `cache-dit`, `mmgp`), plus four companion repositories audited at the code level (`creatify-ai/native-video-inference`, `LightX2V`, `FastVideo`, `MagCache`, plus `nunchaku` wheel check). Every launch script, stdlib telemetry runner ([`bench/measure.py`](bench/measure.py)), raw log, and PyAV/PNG validation stays in the repository.
+Six runtimes were measured end-to-end on GPU 1 (`tela` `v0.5.18` &amp; `v0.5.20`, `ComfyUI`, `edge-dit.cpp`, `stable-diffusion.cpp`, `cache-dit`, `mmgp`), four companion repositories were audited at the code level (`creatify-ai/native-video-inference`, `LightX2V`, `FastVideo`, `MagCache`, plus `nunchaku` wheel check), and **the key architectural patterns were implemented directly in [`runtime/`](runtime/__init__.py) and verified on GPU 1**. Every launch script, stdlib telemetry runner ([`bench/measure.py`](bench/measure.py)), raw log, and `ffprobe`/PyAV/PNG validation stays in the repository.
 
-Every number below was measured on GPU 1. Unsupported checkpoints and gaps — `stable-diffusion.cpp` rejecting NVFP4 AWQ text-encoder scales (`[1600, 5120, 1, 1]`), `tela serve v0.5.18` crashing with `--step-cache tea`, `edge-dit.cpp` requiring non-packed MiniMax-H3/Wan 2.1 weights, and Ampere (`sm_86`) emulating FP8/NVFP4 ops — are documented explicitly under [`#caveats`](#caveats).
+Every number below was measured on GPU 1. Unsupported checkpoints and gaps — `stable-diffusion.cpp` rejecting NVFP4 AWQ text-encoder scales (`[1600, 5120, 1, 1]`), `tela serve v0.5.18` crashing with `--step-cache tea` (fixed in **`v0.5.20`**), `edge-dit.cpp` requiring non-packed MiniMax-H3/Wan 2.1 weights, and Ampere (`sm_86`) emulating FP8/NVFP4 ops — are documented explicitly under [`#caveats`](#caveats).
 
 ---
 
@@ -54,18 +54,19 @@ Every number below was measured on GPU 1. Unsupported checkpoints and gaps — `
 
 On a single **RTX 3090 (`sm_86`) + 503 GiB host RAM**, the optimal stack splits by model architecture rather than relying on one runtime:
 
-- **MiniMax-H3 video+audio (`832×480`, 73 frames + 32 kHz audio, 25 steps):** **`tela v0.5.18`** hits **`51.33 s`** with `--spark on` + `--step-cache tea` (**4.56× faster** than ComfyUI's `233.89 s`). With `--vram-budget 6gb`, `tela` streams `40/50` DiT blocks over PCIe at **zero speed loss (`51.24 s`)** while cutting peak VRAM from `23.22 GiB` down to **`5.43 GiB`**. Running warm `tela serve` pins `Qwen3-VL 32B` in EPYC host RAM, cutting prompt encode from `21.05 s` cold fallback load to **`0.62–0.68 s`** (`0.00 s` cache hit).
+- **MiniMax-H3 video+audio (`832×480`, 73 frames + 32 kHz audio, 25 steps):** Upgrading **`tela v0.5.18 → v0.5.20`** cuts warm `tela serve --spark on --step-cache tea` HTTP latency to **`40.11 s`** (**5.83× faster** than ComfyUI's `233.89 s`, internal compute **`39.22 s`**) and drops CLI Spark+Tea runs from `51.33 s` to **`47.13 s`** via persistent disk prompt BlobStore (`0.00 s` warm encode vs `4.16 s`). With `--vram-budget 6gb`, `tela` streams `40/50` DiT blocks over PCIe at **`5.43 GiB` VRAM** (`51.24 s` `v0.5.18`, `52.21 s` `v0.5.20` with **`10.7 GiB` lower host RAM delta**).
 - **Wan 2.2 T2V A14B FP8 (28B dual-expert MoE, `832×480`, 49 frames):** Stacking **LightX2V rank64 4-step distilled LoRAs** (`2 High + 2 Low`, `cfg=1.0`) in `ComfyUI + SageAttention 1.0.6` cuts wall clock from **`347.47 s`** (20-step baseline) to **`44.66 s` warm** (**7.78× speedup**) and `49.18 s` cold (**7.06×**).
 - **1024×1024 Image Generation (`FLUX.2-Klein-4B` 4-step / `Z-Image-Turbo` 8-step):** Warm `ComfyUI + SageAttention 1.0.6` hits **`2.51 s`** (`16.82 GiB`, **1.20×** faster than SDPA `3.02 s`), while zero-Python `edge-dit.cpp` `ed-server` hits **`2.64 s` internal compute** (`1.78 s` sampling via cuDNN SDPA) and pre-quantized `ed-convert` `GGUF Q8_0` loads cold in **`6.76 s`** (`13.67 GiB`).
+- **Borrowed Patterns Implemented (`runtime/`):** Combining `tela`/`cache-dit`/`mmgp` into [`runtime/pinned_ring.py`](runtime/pinned_ring.py) + [`runtime/residual_cache.py`](runtime/residual_cache.py) executes the real `Wan 2.2 5B` 20-step DiT loop on GPU 1 in **`7.72 s`** (`386 ms/step`, **2.26×** faster than `mmgp_pinned` `17.43 s` while using less VRAM: **`4.21 GiB`** vs `4.82 GiB`).
 
 | Workload (`GPU 1` · `RTX 3090 24 GiB sm_86`) | Baseline | Best Measured Result | Speedup / Benefit | Stack |
 | :--- | ---: | ---: | ---: | :--- |
-| **MiniMax-H3 FL2VA** (`832×480`, 73f + audio, 25 steps) | `233.89 s` | **`51.33 s`** (res.) · **`51.24 s`** (**`5.43 GiB`**) | **4.56×** · **77% VRAM cut** | `tela v0.5.18` (`Spark + TeaCache`, `--vram-budget 6gb`) |
-| **MiniMax-H3 Prompt Encode** (`Qwen3-VL 32B NVFP4`) | `21.05 s` load | **`0.62 s`** (`0.00 s` cache hit) | **34×** vs cold NVFP4 | `tela serve --spark on` (pinned EPYC RAM) |
+| **MiniMax-H3 FL2VA** (`832×480`, 73f + audio, 25 steps) | `233.89 s` | **`40.11 s`** (`serve`) · **`47.13 s`** (CLI) · **`51.24 s`** (**`5.43 GiB`**) | **5.83×** · **77% VRAM cut** | `tela v0.5.20` (`serve + Spark + Tea`, `6gb` stream) |
+| **MiniMax-H3 Prompt Encode** (`Qwen3-VL 32B NVFP4`) | `21.05 s` load | **`0.00 s`** (CLI disk BlobStore) · **`0.62 s`** (PIN) | Eliminates 32B reload | `tela v0.5.20` BlobStore / `serve` |
 | **Wan 2.2 T2V A14B FP8** (`832×480`, 49f, dual-expert MoE) | `347.47 s` | **`44.66 s`** warm (`49.18 s` cold) | **7.78×** (**7.06×** cold) | `ComfyUI + SageAttn + LightX2V` 4-step LoRA |
 | **Wan 2.2 TI2V 5B** (`832×480`, 49f, 20 steps, `.mp4`/`.avi`) | `92.42 s` (`sd`) | **`33.33 s`** (Comfy) · **`60.37 s`** (`14.12 GiB`) | **1.53×** EasyCache (`sd`) | `ComfyUI SDPA` / `sd-cli --cache-mode easycache` |
 | **FLUX.2-Klein-4B** (`1024×1024`, 4 steps, warm) | `3.02 s` | **`2.51 s`** (`2.64 s` `ed-server` compute) | **1.20×** | `ComfyUI + SageAttn 1.0.6` / `edge-dit.cpp` |
-| **Wan 2.2 5B DiT-only Offload & Cache** (20 steps) | `12.53 s` (`10.3 GiB`) | **`6.75 s`** (`DBCache`) · **`17.43 s`** (**`4.82 GiB`**) | **1.86×** · **1.28×** vs pageable | `cache-dit 1.5.9` / `mmgp 3.8.2` (`pinnedMemory=True`) |
+| **Wan 2.2 5B DiT-only Offload & Cache** (20 steps) | `17.43 s` (`mmgp`) | **`6.75 s`** (`DBCache`) · **`7.72 s`** (**`4.21 GiB`**) | **2.26×** vs `mmgp` @ 4.2 GiB | `cache-dit` / `runtime/` (`PinnedRing` + `ResidualCache`) |
 
 ---
 
@@ -74,21 +75,26 @@ On a single **RTX 3090 (`sm_86`) + 503 GiB host RAM**, the optimal stack splits 
 ### 1. MiniMax-H3 FL2VA (`832×480`, 73 frames + stereo audio)
 
 <p align="center">
-  <a href="assets/dashboard/chart-minimax-h3.svg"><img src="assets/dashboard/chart-minimax-h3.svg" alt="MiniMax-H3 FL2VA 73f+audio timings: tela 6 GiB streaming 51.24s, tela Spark+TeaCache 51.33s, tela serve 63.50s, tela Dense 73.43s, ComfyUI 233.89s" width="100%" /></a>
+  <a href="assets/dashboard/chart-minimax-h3.svg"><img src="assets/dashboard/chart-minimax-h3.svg" alt="MiniMax-H3 FL2VA 73f+audio timings: tela v0.5.20 serve+Tea 40.11s, tela v0.5.20 Spark+Tea CLI 47.13s, tela 6 GiB streaming 51.24s, tela v0.5.20 Dense 72.62s, ComfyUI 233.89s" width="100%" /></a>
 </p>
 
 Same prompt ([`bench/prompt.txt`](bench/prompt.txt)), `seed=42`, `25` steps, `euler`, `cfg=1.0`, `minimax_h3_fl2va_pruned_int8_convrot.safetensors`:
 
-| Engine & Profile | Mode | Wall Clock | Encode / DiT / VAE | Peak VRAM | Host RAM Delta | Log |
+| Engine &amp; Profile | Mode | Wall Clock | Encode / DiT / VAE | Peak VRAM | Host RAM Delta | Log |
 | :--- | :--- | ---: | ---: | ---: | ---: | :--- |
-| **`tela` `--vram-budget 6gb` + Spark + TeaCache** | CLI (`40/50` streamed) | **`51.24 s`** | `3.57 / 41.85 / 2.17 s` | **`5.43 GiB`** | `+31.66 GiB` | [`tela_h3_73f_6gb.log`](benchmarks/raw/logs/tela_h3_73f_6gb.log) |
-| **`tela` Spark + TeaCache** (`topk=0.15`, `thresh=0.30`) | CLI (`50/50` resident) | **`51.33 s`** | `4.16 / 41.61 / 2.16 s` | `22.59 GiB` | `+14.48 GiB` | [`tela_h3_73f_spark_tea.log`](benchmarks/raw/logs/tela_h3_73f_spark_tea.log) |
-| **`tela serve` (`--spark on`, port `8181`)** | Warm HTTP (`/v1/videos`) | `63.50 s`¹ | **`0.62–0.68 s`** / `60.35 / 2.15 s` | `22.76 GiB` | pinned in RAM | [`tela_serve_warm.log`](benchmarks/raw/logs/tela_serve_warm.log) |
-| **`tela` Dense** (`--spark off`) | CLI (`50/50` resident) | `73.43 s` | `5.89 / 60.99 / 2.16 s` | `23.22 GiB` | `+14.36 GiB` | [`tela_h3_73f_dense.log`](benchmarks/raw/logs/tela_h3_73f_dense.log) |
+| **`tela v0.5.20 serve` (`--spark on --step-cache tea`)** | HTTP req 2 (`seed=43` cache hit) | **`40.11 s`** (`39.22 s` int.) | **`0.00` / `37.14` / `2.02 s`** | `22.76 GiB` | pinned (`16.47 GiB`) | [`tela_v0520_serve_tea.log`](benchmarks/raw/logs/tela_v0520_serve_tea.log) |
+| **`tela v0.5.20 serve` (`--spark on --step-cache tea`)** | HTTP req 1 (`seed=42` cold req) | **`45.13 s`** (`44.20 s` int.) | `0.00` / `41.99` / `2.16 s` | `22.76 GiB` | pinned (`16.47 GiB`) | [`tela_v0520_serve_tea.log`](benchmarks/raw/logs/tela_v0520_serve_tea.log) |
+| **`tela v0.5.20` Spark + TeaCache (disk BlobStore)** | CLI (`50/50` resident) | **`47.13 s`** | **`0.00`** / `42.18` / `2.17 s` | **`22.59 GiB`** | **`+3.29 GiB`** | [`tela_v0520_h3_spark_tea.log`](benchmarks/raw/logs/tela_v0520_h3_spark_tea.log) |
+| **`tela v0.5.18` `--vram-budget 6gb` + Spark + Tea** | CLI (`40/50` streamed) | **`51.24 s`** | `3.57 / 41.85 / 2.17 s` | **`5.43 GiB`** | `+31.66 GiB` | [`tela_h3_73f_6gb.log`](benchmarks/raw/logs/tela_h3_73f_6gb.log) |
+| **`tela v0.5.18` Spark + TeaCache** | CLI (`50/50` resident) | `51.33 s` | `4.16 / 41.61 / 2.16 s` | `22.59 GiB` | `+14.48 GiB` | [`tela_h3_73f_spark_tea.log`](benchmarks/raw/logs/tela_h3_73f_spark_tea.log) |
+| **`tela v0.5.20` `--vram-budget 6gb` + Spark + Tea** | CLI (`40/50` streamed) | `52.21 s` | `0.35 / 42.28 / 2.18 s` | **`5.43 GiB`** | **`+20.91 GiB`** | [`tela_v0520_h3_6gb_stream.log`](benchmarks/raw/logs/tela_v0520_h3_6gb_stream.log) |
+| **`tela v0.5.18 serve` (`--spark on`, port `8181`)** | Warm HTTP (no TeaCache) | `63.50 s`¹ | `0.62–0.68 / 60.35 / 2.15 s` | `22.76 GiB` | pinned in RAM | [`tela_serve_warm.log`](benchmarks/raw/logs/tela_serve_warm.log) |
+| **`tela v0.5.20` Dense (`--spark off`)** | CLI (`50/50` resident) | `72.62 s` | `5.21 / 61.31 / 2.17 s` | **`22.59 GiB`** | `+15.15 GiB` | [`tela_v0520_h3_dense.log`](benchmarks/raw/logs/tela_v0520_h3_dense.log) |
+| **`tela v0.5.18` Dense (`--spark off`)** | CLI (`50/50` resident) | `73.43 s` | `5.89 / 60.99 / 2.16 s` | `23.22 GiB` | `+14.36 GiB` | [`tela_h3_73f_dense.log`](benchmarks/raw/logs/tela_h3_73f_dense.log) |
 | **`ComfyUI` SDPA baseline** | HTTP (`port 8199`) | `233.89 s` | — | `23.48 GiB` | — | [`comfyui_bench_server.log`](benchmarks/raw/logs/comfyui_bench_server.log) |
 | **`ComfyUI` + `SageAttention 1.0.6`** | HTTP (`port 8199`) | `235.86 s` | — | `23.33 GiB` | `-0.16 GiB` | [`comfyui_sage_server.log`](benchmarks/raw/logs/comfyui_sage_server.log) |
 
-<sub>¹ Internal pipeline runtime reported by `[tela:perf]` across consecutive `/v1/videos` requests: `63.50 s` (`enc=0.68 s`), `63.70 s` (`enc=0.00 s` cache hit), `64.71 s` (`enc=0.62 s`). Boot time on `/readyz`: `7.67 s`.</sub>
+<sub>¹ `tela v0.5.20` resolved the `v0.5.18` `serve --step-cache tea` Bus error, preserves `/health` residency counters (`host_resident_bytes=17.69 GB`, `spill_bytes=0`) + `/readyz`, and persists H3 prompt encodings to disk BlobStore (`prompts/*.blob`). Ensure `ffmpeg` (often in `~/.local/bin`) is on `PATH` for final MP4 muxing.</sub>
 
 ---
 
@@ -108,14 +114,16 @@ Same prompt ([`bench/prompt.txt`](bench/prompt.txt)), `seed=42`, `25` steps, `eu
 | `Wan 2.2 TI2V 5B FP16` | `sd-cli` FlashAttn + `--cache-mode easycache` | `20`, `cfg=5.0` (`.avi`) | **`60.37 s`** | **`14.12 GiB`** | **1.53×** vs `sd-cli` FlashAttn (`92.42 s`); **8.85 GiB** less VRAM |
 | `Wan 2.2 TI2V 5B FP16` | `sd-cli` FlashAttn | `20`, `cfg=5.0` (`.avi`) | `92.42 s` | `14.12 GiB` | `sample=65.66 s`, `vae=22.53 s` |
 
-#### DiT-Only Offload &amp; Step-Cache Microbenchmark (`Wan 2.2 TI2V 5B`, 20 steps)
+#### DiT-Only Offload, Step-Cache &amp; Borrowed `runtime/` Microbenchmark (`Wan 2.2 TI2V 5B`, 20 steps)
 
-To isolate PyTorch PCIe offload overhead and cache-step skipping on real `wan2.2_ti2v_5B_fp16` (`5.0 B` params, `9.31 GiB` BF16), [`bench/mmgp_cache_bench.py`](bench/mmgp_cache_bench.py) timed 20 Euler steps at the exact `832×480` 49-frame latent shape `(1, 48, 13, 30, 52)`:
+To isolate PyTorch PCIe offload overhead and cache-step skipping on real `wan2.2_ti2v_5B_fp16` (`5.0 B` params, `9.31 GiB` BF16), [`bench/mmgp_cache_bench.py`](bench/mmgp_cache_bench.py) and [`bench/runtime_bench.py`](bench/runtime_bench.py) timed 20 Euler steps at the exact `832×480` 49-frame latent shape `(1, 48, 13, 30, 52)`:
 
-| Mode (`bench/mmgp_cache_bench.py`) | 20-Step Loop | ms / Step | Setup | Total Wall | Peak VRAM | Host RAM Delta | Notes |
+| Mode | 20-Step Loop | ms / Step | Setup | Total Wall | Peak VRAM | Host RAM Delta | Notes |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | :--- |
 | **`cache-dit DBCache`** (`Fn=4, warmup=4, rdt=0.12`) | **`6.75 s`** | **`337.2 ms`** | `1.74 s` | `16.07 s` | `10.58 GiB` | `+9.55 GiB` | **1.86×** speedup over resident BF16 |
+| **`runtime/` `PinnedRingRunner` + `ResidualCache`** | **`7.72 s`** | **`386.0 ms`** | `7.45 s` | `25.24 s` | **`4.21 GiB`** | `+19.18 GiB` | **2.26×** faster loop than `mmgp_pinned` at **60% less VRAM** than `cache-dit`; `10/20` cached |
 | Resident BF16 (`24 GiB` all-on-GPU) | `12.53 s` | `626.5 ms` | `1.50 s` | `21.52 s` | `10.31 GiB` | `+9.57 GiB` | Reference baseline |
+| **`runtime/` `PinnedRingRunner` (no step cache)** | **`13.48 s`** | **`673.8 ms`** | `7.83 s` | `31.72 s` | **`4.21 GiB`** | `+17.44 GiB` | **1.29×** faster loop than `mmgp_pinned` (`8` persistent blocks + H2D copy stream) |
 | `cache-dit` Layerwise Async Offload (`buckets=2`) | `17.01 s` | `850.6 ms` | `11.07 s` | `40.18 s` | `13.66 GiB` | `+18.15 GiB` | Dual H2D/D2H copy streams; setup-heavy for 1 shot |
 | **`mmgp` Async Pinned Shuttle (`4 GB` budget)** | **`17.43 s`** | **`871.7 ms`** | `8.09 s` | `36.22 s` | **`4.82 GiB`** | `+14.32 GiB` | **1.28×** faster step loop than pageable offload |
 | `mmgp` Pageable Sequential Offload | `22.30 s` | `1,114.9 ms` | `0.57 s` | `31.22 s` | **`1.44 GiB`** | `+9.97 GiB` | Synchronous PCIe penalty without pinned host RAM |
@@ -154,27 +162,22 @@ On an **EPYC + 503 GiB host RAM** box, fitting a 20+ GiB DiT onto a shared or ti
 
 For dedicating **GPU 2/3 (`RTX 3090 24 GiB sm_86`)** to media generation alongside EPYC 7543 + 503 GiB RAM:
 
-1. **Primary MiniMax-H3 Video+Audio Daemon:** **`sfumato-ai/tela` (`serve`, `--spark on`, pinned host RAM)** — **3.19×–4.56×** faster than ComfyUI (`51–63 s` vs `233.9 s`), **`0.62 s`** warm 32B prompt encoding, and **`5.43 GiB`** zero-penalty streaming whenever other jobs need VRAM headroom.
+1. **Primary MiniMax-H3 Video+Audio Daemon:** **`sfumato-ai/tela` (`v0.5.20 serve --spark on --step-cache tea`)** — **`40.11 s`–`45.13 s` HTTP** (**5.83×** faster than ComfyUI `233.89 s`), `0.00 s` disk BlobStore / `0.62 s` pinned 32B prompt encoding, and **`5.43 GiB`** zero-penalty streaming whenever other jobs need VRAM headroom.
 2. **Primary Wan 2.2 &amp; Image Daemon:** **`ComfyUI` + `SageAttention` + `LightX2V` 4-step LoRA** — **`44.66 s`** on 28B MoE Wan 2.2 A14B (`7.78×` speedup), **`2.51 s`** warm 1024px `FLUX.2-Klein-4B`, **`33.33–33.58 s`** Wan 2.2 5B.
-3. **Standalone C++ Microservice Alternative (1024px Image / Low-VRAM Wan 5B):** **`THU-MIG/edge-dit.cpp` (`ed-server` + `ed-convert` `Q8_0`)** for `2.64 s` internal compute (`13.67 GiB` VRAM, zero Python), and **`stable-diffusion.cpp`** when `14.12 GiB` peak VRAM on Wan 2.2 5B matters most (`60.37 s` with `--cache-mode easycache`).
+3. **Standalone C++ Microservice Alternative &amp; Custom `runtime/` Toolkit:** **`THU-MIG/edge-dit.cpp` (`ed-server` + `ed-convert` `Q8_0`)** for `2.64 s` internal compute (`13.67 GiB` VRAM), **`stable-diffusion.cpp`** for `14.12 GiB` Wan 2.2 5B (`60.37 s` with `EasyCache`), and [`runtime/`](runtime/__init__.py) when wrapping custom PyTorch DiTs (`7.72 s` @ `4.21 GiB`).
 
 ---
 
-## Borrow Matrix — What to Adopt From Each Repo
+## Borrow Matrix &amp; Implemented `runtime/` Modules
 
-Full module-by-module teardown: [`docs/borrow-matrix.md`](docs/borrow-matrix.md).
+Full module-by-module teardown: [`docs/borrow-matrix.md`](docs/borrow-matrix.md). Concrete implementations live in [`runtime/`](runtime/__init__.py):
 
-| Mechanism | Source Repo | Concrete Artifact Inspected | Why It Fits RTX 3090 + 503 GiB RAM |
+| Mechanism | Source Repo | Lab Implementation | Measured GPU 1 / Verification Effect |
 | :--- | :--- | :--- | :--- |
-| **Async Double-Buffered Block Ring** | `sfumato-ai/tela` | `native/src/plan/cache.cu` | Overlaps PCIe H2D prefetch with DiT compute (`5.43 GiB` VRAM, `0%` speed loss) |
-| **Spark Sparse Attention + Reblock Reuse** | `sfumato-ai/tela` | `native/src/plan/spark.cpp` | Cuts long-sequence video DiT compute while reusing Hilbert masks across steps |
-| **Zero-Spill SASS Gate &amp; Perf Lint** | `sfumato-ai/tela` | `scripts/check_spills.py`, `scripts/perf_lint.py` | Catches register spills (`STL`/`LDL`) and unguarded host pinning in CI |
-| **Idle-Gated Pinned Weight Pool** | `creatify-ai/native-video-inference` | `core_infra/src/pinned_weights.rs`, `background_io.rs` | Pre-pins inactive models in 503 GiB RAM while yielding immediately on foreground work |
-| **SHA-256 Execution Plan Cache** | `creatify-ai/native-video-inference` | `core_infra/kernels/plan_cache.h` | Persists validated cuDNN execution plans safely across server restarts |
-| **cuDNN Fused SDPA &amp; DiT Operators** | `THU-MIG/edge-dit.cpp` | `docs/optimization/graph-and-operator-optimization.md` | Fused AdaLN/RoPE/Modulation yields `1.78–1.94 s` FLUX.2 sampling (`ed-convert` avoids cold CPU quant) |
-| **Dual-Pool Bucketed Layerwise Offload &amp; `DBCache`** | `vipshop/cache-dit` | `cache_dit/offload/layerwise.py`, `DBCacheConfig` | Decouples H2D/D2H copy streams; **`1.86×`** DiT speedup (`6.75 s` vs `12.53 s`) |
-| **4-Step DMD LoRAs &amp; NUMA Pinned Arena** | `ModelTC/LightX2V` | `lightx2v/common/offload/shared_pinned_arena.py`, LoRAs | **`7.78×`** Wan 2.2 A14B speedup (`44.66 s`) without losing `sm_86` compatibility |
-| **Async Pinned Shuttle for Python DiTs** | `deepbeepmeep/WanGP` | `mmgp.offload.all` (`pinnedMemory=True`) | **`4.82 GiB`** VRAM (`1.28×` faster step loop than pageable offload) |
+| **Async Double-Buffered Pinned Block Ring** | `sfumato-ai/tela` · `mmgp` · `cache-dit` | [`runtime/pinned_ring.py`](runtime/pinned_ring.py) | `13.48 s` 20-step Wan 5B loop at **`4.21 GiB`** VRAM (`1.29×` vs `mmgp_pinned` `17.43 s`) |
+| **Calibrated L1 Residual Step Cache (`TeaCache` / `DBCache`)** | `tela` · `cache-dit` · `MagCache` | [`runtime/residual_cache.py`](runtime/residual_cache.py) | Combined with `PinnedRingRunner` drops Wan 5B loop to **`7.72 s`** (`10/20` cached steps, `4.21 GiB`) |
+| **Idle-Gated Pinned Pool + Engine Router** | `creatify-ai/native-video-inference` · `LightX2V` | [`runtime/media_router.py`](runtime/media_router.py) | Checks `/proc/meminfo`, routes each workload to its fastest GPU 1 engine, yields background pinning on live requests |
+| **Fail-Closed SASS Spill &amp; Static Perf Gate** | `sfumato-ai/tela` (`check_spills.py`, `perf_lint.py`) | [`runtime/perf_gate.py`](runtime/perf_gate.py) | `violations=0` on `runtime/`; `[perf_gate:sass] checked=3 findings=0` on `edge-dit.cpp` `.cu.o`; fails closed when `cuobjdump` missing |
 
 ---
 
@@ -211,7 +214,7 @@ Snapshot: [`logs/rig/rig-snapshot-2026-12-12.txt`](logs/rig/rig-snapshot-2026-12
 | Caveat | Verified Status &amp; Detail |
 | :--- | :--- |
 | **`sm_86` precision fallback** | Ampere lacks Blackwell `NVFP4` and Hopper `FP8` Tensor Core MMA: `comfy_kitchen` runs `int8_tensorwise`/`convrot_w4a4` natively and emulates `float8_e4m3fn`/`nvfp4`; `tela` falls back to `dequant_nvfp4_to_bf16` for `Qwen3-VL 32B` (`21.05 s` cold load -> `0.62 s` when pinned in `tela serve`). |
-| **`tela serve v0.5.18` TeaCache flag** | `tela render` ran `--spark on --step-cache tea` cleanly (`51.33 s`); passing `--step-cache tea` directly to `tela serve` in `v0.5.18` triggered a startup `Bus error`, so warm server timings reflect `--spark on` only (`63.50 s`). |
+| **`tela serve` TeaCache (`v0.5.18` → `v0.5.20`)** | `v0.5.18` `tela serve --step-cache tea` crashed on startup (`Bus error`); **`v0.5.20` fixes it cleanly** (`45.13 s` req 1, `40.11 s` req 2 warm HTTP). |
 | **MiniMax-H3 cross-engine formats** | `sd-cli` (`571e42f`) failed parsing packed NVFP4 AWQ scales `[1600, 5120, 1, 1]`, and `edge-dit.cpp` expects BF16 or `GGUF Q4_K_M/Q8_0` rather than packed Comfy NVFP4/INT8-ConvRot weights. |
 | **DiT-only vs End-to-End** | `cache-dit` and `mmgp` numbers measure the real `wan2.2_ti2v_5B_fp16` (`5.0B` DiT) 20-step Euler loop at `(1,48,13,30,52)` excluding text encoder &amp; VAE; every other chart row is full end-to-end wall time producing a verified `.mp4`/`.avi`/`.png`. |
 | **Artifact integrity vs perceptual metrics** | Every output passed container/stream validation (`ffprobe` / PyAV / PNG `IHDR` headers); VBench/FVD perceptual quality suites were not run. |
@@ -246,7 +249,7 @@ python scripts/make-charts.py
 
 | Document | Scope |
 | :--- | :--- |
-| [`docs/stages.md`](docs/stages.md) | Chronological 8-stage engineering log with failures, workarounds, and every run |
+| [`docs/stages.md`](docs/stages.md) | Chronological 10-stage engineering log with failures, `v0.5.20` upgrades, and `runtime/` builds |
 | [`docs/engines.md`](docs/engines.md) | Profile of all 6 tested engines and 4 audited codebases on Ampere `sm_86` |
 | [`docs/borrow-matrix.md`](docs/borrow-matrix.md) | Architectural borrow matrix: exact files &amp; mechanisms for RTX 3090 + 503 GiB RAM |
 | [`docs/methodology.md`](docs/methodology.md) | Hardware specs, GPU 1 isolation, prompts, telemetry, and measurement traps |

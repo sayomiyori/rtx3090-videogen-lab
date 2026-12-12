@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="340" height="140" viewBox="0 0 340 140" role="img" aria-label="0.62 second warm 32B prompt encoding in tela serve">
-  <title>Pinned 32B text encode</title>
-  <desc>tela serve keeps Qwen3-VL in EPYC RAM · 21.05s cold NVFP4 -&gt; 0.62s (0.00s hit)</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="340" height="140" viewBox="0 0 340 140" role="img" aria-label="0.00 second warm prompt encode via tela v0.5.20 disk BlobStore">
+  <title>Prompt BlobStore + Pinned TE</title>
+  <desc>tela v0.5.20 skips 32B encode across CLI · 21.05s cold -&gt; 0.62s pin -&gt; 0.00s blob hit</desc>
   <style>
     .s { font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
     .m { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
@@ -8,8 +8,8 @@
   <rect width="340" height="140" rx="8" fill="#0C0D12"/>
   <rect x="0.5" y="0.5" width="339" height="139" rx="7.5" fill="none" stroke="#115E59" stroke-width="1"/>
   <rect x="18" y="20" width="3" height="100" rx="1.5" fill="#14B8A6"/>
-  <text x="36" y="62" class="m" font-size="36" font-weight="600" letter-spacing="-1" fill="#F4F1EC">0.62<tspan class="m" font-size="13.5" font-weight="400" letter-spacing="0" dx="7" fill="#8D887E">sec</tspan></text>
-  <text x="36" y="88" class="s" font-size="13" font-weight="600" fill="#F4F1EC">Pinned 32B text encode</text>
-  <text x="36" y="109" class="m" font-size="10" fill="#C7C2BA">tela serve keeps Qwen3-VL in EPYC RAM</text>
-  <text x="36" y="124" class="m" font-size="9.4" fill="#646058">21.05s cold NVFP4 -&gt; 0.62s (0.00s hit)</text>
+  <text x="36" y="62" class="m" font-size="36" font-weight="600" letter-spacing="-1" fill="#F4F1EC">0.00<tspan class="m" font-size="13.5" font-weight="400" letter-spacing="0" dx="7" fill="#8D887E">sec</tspan></text>
+  <text x="36" y="88" class="s" font-size="13" font-weight="600" fill="#F4F1EC">Prompt BlobStore + Pinned TE</text>
+  <text x="36" y="109" class="m" font-size="10" fill="#C7C2BA">tela v0.5.20 skips 32B encode across CLI</text>
+  <text x="36" y="124" class="m" font-size="9.4" fill="#646058">21.05s cold -&gt; 0.62s pin -&gt; 0.00s blob hit</text>
 </svg>

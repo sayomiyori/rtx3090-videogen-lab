@@ -12,9 +12,24 @@ This matrix distills **exact modules, kernels, and runtime mechanisms** inspecte
 
 | Workload on Dedicated GPU | Recommended Engine / Stack | Why |
 |---|---|---|
-| **MiniMax-H3** (480p video + audio) | `sfumato-ai/tela` (`serve` warm daemon, `--spark on`) | **3.19×** dense (`73.43 s`) and **4.56×** sparse+TeaCache (`51.33 s`) vs ComfyUI (`233.89 s`); warm host-pinned 32B text encoder drops encode from `21.9 s` to `0.62 s`; `--vram-budget 6gb` streams 40/50 blocks with zero speed loss (`51.24 s`, `5.43 GiB` VRAM). |
+| **MiniMax-H3** (480p video + audio) | `sfumato-ai/tela` **`v0.5.20`** (`serve --spark on --step-cache tea`) | **5.83×** HTTP (`40.11 s` req 2, `45.13 s` req 1 vs `233.89 s` ComfyUI) and **4.96×** CLI (`47.13 s`) via persistent disk BlobStore (`0.00 s` warm encode); `--vram-budget 6gb` streams 40/50 blocks in **`5.43 GiB` VRAM** (`51.24 s` `v0.5.18`, `52.21 s` `v0.5.20` with `10.7 GiB` lower host RAM delta). |
 | **Image Gen (1024px DiT: FLUX.2-Klein-4B)** | `ComfyUI` + `SageAttention` or `THU-MIG/edge-dit.cpp` (`ed-server`) | `ComfyUI + SageAttention 1.0.6` warm hits **2.51 s** (`16.82 GiB`); `ed-server` C++ hits **2.83 s** (`2.64 s` pure compute, zero Python, GGUF `Q8_0` optional quantization). |
 | **Wan 2.2 (5B & A14B MoE) & Comfy Pipelines** | `ComfyUI` + `LightX2V` 4-step LoRA + `SageAttention` / `cache-dit` | Natively runs Wan 2.2 TI2V 5B (`33.33 s`) and A14B FP8 dual-expert MoE + 4-step LightX2V distillation; `sd.cpp` is useful mainly when ultra-low VRAM (`14.12 GiB` on Wan 5B) matters more than raw throughput (`60.37 s` with EasyCache). |
+
+---
+
+## Implemented `runtime/` Borrow Modules (`GPU 1` Verified)
+
+Rather than keeping the borrow matrix purely theoretical, four dependency-light runtime modules + unit tests + benchmark harness now live in [`runtime/`](../runtime/__init__.py):
+
+| Module | Borrowed From | What It Implements &amp; Verified Result |
+| :--- | :--- | :--- |
+| **[`runtime/pinned_ring.py`](../runtime/pinned_ring.py)** | `sfumato-ai/tela` + `mmgp` + `cache-dit` | Budgets `/proc/meminfo` `MemAvailable`, pins non-persistent DiT blocks in host RAM, and overlaps next-block H2D copies on a dedicated copy stream. On `wan2.2_ti2v_5B_fp16` (`8` persistent blocks, GPU 1): **`13.48 s`** loop (**`4.21 GiB`** VRAM, **1.29×** faster than `mmgp_pinned` `17.43 s`). |
+| **[`runtime/residual_cache.py`](../runtime/residual_cache.py)** | `tela` (`step_cache`) + `cache-dit` (`DBCache`) + `MagCache` | Computes L1 delta between consecutive transformer first-block residuals and skips interior denoising steps safely with warmup + consecutive-skip caps. Combined with `PinnedRingRunner`: **`7.72 s`** loop (`386 ms/step`, `10/20` cached steps, **`4.21 GiB`** VRAM — **2.26×** faster than `mmgp_pinned`). |
+| **[`runtime/media_router.py`](../runtime/media_router.py)** | `creatify-ai/native-video-inference` + `LightX2V` | `IdleGatedPinnedPool` reads `/proc/meminfo`, respects headroom margins, yields background pinning immediately via `threading.Event` when foreground work enters, and routes workloads (`minimax-h3`, `wan2.2-a14b`, `flux2-klein-4b`, `z-image-turbo`) to their fastest verified engine. |
+| **[`runtime/perf_gate.py`](../runtime/perf_gate.py)** | `sfumato-ai/tela` (`check_spills.py`, `perf_lint.py`) | AST/regex static linter (`violations=0` on `runtime/`) + fail-closed `cuobjdump` SASS register-spill checker (`--cuobjdump` verified `[perf_gate:sass] checked=3 findings=0` on `edge-dit.cpp` `.cu.o` objects; exits non-zero when `cuobjdump` is missing). |
+
+Test suite: [`runtime/tests/test_runtime.py`](../runtime/tests/test_runtime.py) (`5/5` pass on GPU 1 PyTorch venv; `3 pass, 2 torch-skipped` cleanly on CPU-only Python) + [`bench/runtime_bench.py`](../bench/runtime_bench.py).
 
 ---
 

@@ -4,7 +4,7 @@ $ErrorActionPreference = "Stop"
 $repo = "sayomiyori/rtx3090-videogen-lab"
 
 $description = @"
-RTX 3090 (sm_86, 24 GiB) + EPYC 503 GiB RAM video & image generation lab: 4.56x MiniMax-H3 (51.3s vs 233.9s ComfyUI) and zero-penalty 5.43 GiB streaming on tela, 7.78x Wan 2.2 A14B FP8 (44.7s) via LightX2V 4-step LoRA, 2.51s ComfyUI+SageAttention & 2.83s edge-dit.cpp warm 1024px PNG, plus raw logs and borrow matrix.
+RTX 3090 (sm_86, 24 GiB) + EPYC 503 GiB RAM video & image generation lab: 5.83x MiniMax-H3 (40.1s tela v0.5.20 serve, 5.43 GiB stream), 7.78x Wan 2.2 A14B (44.7s LightX2V), 2.51s SageAttn & 2.64s ed-server 1024px PNG, plus implemented 4.21 GiB pinned-ring runtime/ and raw logs.
 "@
 $description = ($description -replace "\s+", " ").Trim()
 

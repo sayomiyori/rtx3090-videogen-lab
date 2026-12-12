@@ -20,28 +20,29 @@ Ensure `CUDA_HOME`, `CUDACXX`, `cublas_LIBRARY`, `cublasLt_LIBRARY`, `nvrtc.h`, 
 
 ---
 
-## 2. `sfumato-ai/tela` (`v0.5.18`, MiniMax-H3 Leader)
+## 2. `sfumato-ai/tela` (`v0.5.20`, MiniMax-H3 Leader)
 
-Required weight files inside `--models /srv/models/videogen-3090-lab/models/tela` (use read-only symlinks for shared base weights + fetch `minimax_h3_video_vae_int8_convrot.safetensors` into `vae/`):
+Required weight files inside `TELA_MODELS=/srv/models/videogen-3090-lab/models/tela` (use read-only symlinks for shared base weights + fetch `minimax_h3_video_vae_int8_convrot.safetensors` into `vae/`). Ensure `ffmpeg`/`ffprobe` (e.g. `~/.local/bin`) are on `PATH` for `v0.5.20` muxing:
 
 ```bash
 export CUDA_DEVICE_ORDER=PCI_BUS_ID
 export CUDA_VISIBLE_DEVICES=1
+export PATH="$HOME/.local/bin:$PATH"
+export TELA_MODELS=/srv/models/videogen-3090-lab/models/tela
+export TELA_CACHE=/srv/models/videogen-3090-lab/cache_v0520
 
-# Peak speed (51.33 s, 4.56x vs ComfyUI): Spark top-k sparse attention + TeaCache
+# Peak CLI speed in v0.5.20 (47.13 s with warm persistent disk prompt BlobStore):
 tela render \
-  --models /srv/models/videogen-3090-lab/models/tela \
   --checkpoint minimax_h3_fl2va_pruned_int8_convrot.safetensors \
   --quant dit=int8 --quant vae-video-dec=int8 \
   --spark on --spark-topk 0.15 --spark-warmup 0.12 \
   --step-cache tea --step-cache-thresh 0.30 \
   --lora none --sampler euler --cfg 1.0 --steps 25 --shift 6/3 \
   --size 832x480 --frames 73 --audio generate --seed 42 \
-  --prompt @bench/prompt.txt -o outputs/tela_h3_73f_spark_tea.mp4
+  --prompt @bench/prompt.txt -o outputs/tela_v0520_h3_spark_tea.mp4
 
-# Low-VRAM zero-penalty streaming (51.24 s, 5.43 GiB peak VRAM, 40/50 blocks streamed)
+# Low-VRAM zero-penalty streaming (5.43 GiB peak VRAM, 40/50 blocks streamed: 51.24 s v0.5.18 / 52.21 s v0.5.20):
 tela render \
-  --models /srv/models/videogen-3090-lab/models/tela \
   --checkpoint minimax_h3_fl2va_pruned_int8_convrot.safetensors \
   --quant dit=int8 --quant vae-video-dec=int8 \
   --vram-budget 6gb \
@@ -49,15 +50,14 @@ tela render \
   --step-cache tea --step-cache-thresh 0.30 \
   --lora none --sampler euler --cfg 1.0 --steps 25 --shift 6/3 \
   --size 832x480 --frames 73 --audio generate --seed 42 \
-  --prompt @bench/prompt.txt -o outputs/tela_h3_73f_6gb.mp4
+  --prompt @bench/prompt.txt -o outputs/tela_v0520_h3_6gb_stream.mp4
 
-# Warm HTTP daemon (pins 32B Qwen3-VL in RAM -> 0.62-0.68 s encode; poll /readyz before POST /v1/videos)
-# Note: omit --step-cache tea on tela serve v0.5.18 (triggers startup Bus error in v0.5.18)
+# Warm HTTP daemon in v0.5.20 (TeaCache fixed! 45.13 s req 1 -> 40.11 s req 2; poll /readyz, check /health):
 tela serve \
-  --models /srv/models/videogen-3090-lab/models/tela \
   --checkpoint minimax_h3_fl2va_pruned_int8_convrot.safetensors \
-  --quant dit=int8 --quant vae-video-dec=int8 \
-  --spark on --port 8181
+  --quant dit=int8 --quant vae-video-dec=int8 --lora none \
+  --spark on --spark-topk 0.15 --spark-warmup 0.12 \
+  --step-cache tea --step-cache-thresh 0.30 --port 8181
 ```
 
 ---
@@ -114,4 +114,20 @@ CUDA_VISIBLE_DEVICES=1 /srv/models/videogen-3090-lab/venvs/accel/bin/python \
   --listen 127.0.0.1 --port 8199 \
   --extra-model-paths-config /srv/models/videogen-3090-lab/bench/extra_paths.yaml \
   --use-sage-attention --disable-auto-launch
+```
+
+---
+
+## 6. Borrowed `runtime/` Verification & Benchmark
+
+```bash
+# 1. Unit tests (5/5 pass with PyTorch; CUDA-optional tests cleanly skip on CPU-only Python)
+python runtime/tests/test_runtime.py
+
+# 2. Static perf lint + fail-closed SASS spill check via cuobjdump
+python runtime/perf_gate.py --lint runtime
+python runtime/perf_gate.py --cuobjdump build/*.cu.o
+
+# 3. GPU 1 PinnedRing + ResidualCache microbenchmark on Wan 2.2 5B (7.72 s @ 4.21 GiB VRAM)
+CUDA_VISIBLE_DEVICES=1 python bench/runtime_bench.py --mode pinned_ring_cache --persistent-blocks 8 --steps 20
 ```

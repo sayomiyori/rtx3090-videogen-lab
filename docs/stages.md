@@ -14,6 +14,8 @@ Chronological engineering log of all test tracks executed on `hardpro-llm` **GPU
 | 6 | Track C — `ComfyUI` + `SageAttention 1.0.6` (`torch==2.9.1+cu128`) | `FLUX.2-Klein-4B` warm drops `3.02 s` -> **`2.51 s`** (**1.20×**); Wan 2.2 5B saves `1.12 GiB` VRAM (`21.85 GiB`) |
 | 7 | Track C — `Wan 2.2 T2V A14B FP8` (28B MoE) + `LightX2V` 4-step LoRA | **`347.47 s`** (20-step baseline) -> **`44.66 s`** warm (4-step distilled LoRA, **7.78× speedup**) |
 | 8 | Track C — `mmgp` & `cache-dit` Wan 2.2 5B DiT microbench + wheel checks | `cache-dit DBCache` **`1.86×`** (`6.75 s` vs `12.53 s`); `mmgp` pinned shuttle **`4.82 GiB`** (`17.43 s` vs `22.30 s` pageable); `nunchaku` wheel imported |
+| 9 | Upstream re-test — `sfumato-ai/tela` **`v0.5.19` → `v0.5.20`** | Fixed `serve --step-cache tea` (**`40.11 s`** HTTP req 2, **5.83×** vs ComfyUI); disk prompt BlobStore drops CLI Spark+Tea to **`47.13 s`** (`0.00 s` encode); `6gb` RAM delta `-10.7 GiB` |
+| 10 | Borrow implementation — [`runtime/`](../runtime/__init__.py) modules & GPU 1 verification | `PinnedRingRunner` + `ResidualCache`: **`7.72 s`** Wan 5B 20-step DiT loop @ **`4.21 GiB`** (**2.26×** vs `mmgp_pinned`); `perf_gate.py --lint` `0` violations; `--cuobjdump` `0` SASS spills |
 
 ---
 
@@ -99,3 +101,25 @@ Chronological engineering log of all test tracks executed on `hardpro-llm` **GPU
   - `mmgp` Pinned-RAM Shuttle (`4 GB` budget, `pinnedMemory=True`): **`17.43 s`** loop (`871.7 ms/step`, **`4.82 GiB`** VRAM — **1.28× faster** than pageable offload).
   - `mmgp` Pageable Offload (`pinnedMemory=False`): `22.30 s` loop (`1,114.9 ms/step`, `1.44 GiB` VRAM).
 - Verified `nunchaku-1.2.1+cu12.8torch2.9-cp312-cp312-linux_x86_64.whl` installs and imports cleanly; verified host runs `vllm 0.34.0` without `vllm_omni`.
+
+---
+
+## Stage 9 · `sfumato-ai/tela` `v0.5.20` Upstream Update Re-Benchmark
+
+- Audited `v0.5.19` and `v0.5.20` changes (`2026-12-12T12:42:08Z`, `cu134`): persistent disk BlobStore for H3 prompt encodings (`#215`), dynamic byte-based host residency planning + `/health` telemetry (`#252`, `#277`), Spark dynamic SMEM + `--spark-reblock-reuse` (`#218`, `#286`), and `--swiglu-quant` / fail-closed `check_spills.py` (`#225`, `#258`).
+- Initial `v0.5.20` GPU 1 probe hit `ffmpeg: posix_spawnp failed` at `progress=99` when invoked over non-interactive SSH because `ffmpeg` lives in `~/.local/bin/ffmpeg`. Prepending `~/.local/bin` to `PATH` and isolating `TELA_CACHE=/srv/models/videogen-3090-lab/cache_v0520` (after clearing `prompts/*.blob` before Run 1) resolved muxing cleanly and produced `ffprobe`-verified `832×480` `24fps` `73f` + `aac` `.mp4` outputs:
+  - `tela v0.5.20 Dense` (`--spark off`): **`72.62 s`** (`enc=5.21 s, dit=61.31 s, vae=2.17 s`, `22.59 GiB` VRAM — down `-0.63 GiB` vs `v0.5.18` `23.22 GiB`).
+  - `tela v0.5.20 Spark+Tea` (warm disk BlobStore): **`47.13 s`** (`enc=0.00 s` `prompt_cache=hit`, `dit=42.18 s, vae=2.17 s`, `22.59 GiB`, `+3.29 GiB` RAM — **`-4.20 s` / `-8.2%`** faster CLI than `v0.5.18` `51.33 s`). Explicit `--spark-reblock-reuse on` measured `47.20 s` (neutral on 73f H3).
+  - `tela v0.5.20 --vram-budget 6gb` + Spark+Tea: **`52.21 s`** (`5.43 GiB` VRAM, `+20.91 GiB` host RAM delta vs `+31.66 GiB` in `v0.5.18`).
+  - `tela v0.5.20 serve --spark on --step-cache tea`: **Bus error fixed**; `/health` reports `host_resident_bytes=17689599744` (`aux_tier=host_pinned`, `spill_bytes=0`). HTTP `/v1/videos` finished `seed=42` in **`45.13 s`** (`44.20 s` int.) and `seed=43` (warm in-memory cache hit) in **`40.11 s`** (**`39.22 s`** int., `dit=37.14 s` — **5.83× faster than ComfyUI**).
+
+---
+
+## Stage 10 · Borrowed Patterns Implemented in `runtime/` & GPU 1 Verification
+
+- Translated top borrowable patterns from the borrow matrix into runnable stdlib/PyTorch modules under [`runtime/`](../runtime/__init__.py):
+  - [`runtime/pinned_ring.py`](../runtime/pinned_ring.py): `PinnedBlockRing` + `PinnedRingRunner` with `/proc/meminfo` headroom checks and overlapped H2D CUDA copy stream (`wan5b-dit-runtime-pinned_ring`: **`13.48 s`** 20-step loop, `673.8 ms/step`, **`4.21 GiB`** peak VRAM — **1.29× faster** loop than `mmgp_pinned` `17.43 s`).
+  - [`runtime/residual_cache.py`](../runtime/residual_cache.py): `ResidualStepCache` L1 first-block delta cache with warmup + max consecutive skip caps (`wan5b-dit-runtime-pinned_ring_cache`: **`7.72 s`** 20-step loop, `386.0 ms/step`, `10/20` cached steps, **`4.21 GiB`** VRAM — **2.26× faster** than `mmgp_pinned` at **60% lower VRAM** than `cache-dit DBCache`).
+  - [`runtime/media_router.py`](../runtime/media_router.py): `IdleGatedPinnedPool` + `MediaRouter` (`minimax-h3`, `wan2.2-a14b`, `wan2.2-5b`, `flux2-klein-4b`, `z-image-turbo`).
+  - [`runtime/perf_gate.py`](../runtime/perf_gate.py): AST/regex perf-linter (`violations=0` on `runtime/`) + fail-closed `cuobjdump` SASS spill checker (`[perf_gate:sass] checked=3 findings=0` on compiled `edge-dit.cpp` `.cu.o` objects; exits non-zero when `cuobjdump` is unavailable).
+  - Unit tests [`runtime/tests/test_runtime.py`](../runtime/tests/test_runtime.py): **`5/5` pass** on GPU 1 venv (`torch 2.9.1+cu128`).

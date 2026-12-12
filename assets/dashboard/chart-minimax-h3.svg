@@ -1,53 +1,58 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="540" viewBox="0 0 1060 540" role="img" aria-label="End-to-end wall clock seconds for MiniMax-H3 video+audio across ComfyUI and tela configurations">
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="602" viewBox="0 0 1060 602" role="img" aria-label="End-to-end wall clock seconds for MiniMax-H3 video+audio across ComfyUI and tela configurations">
   <title>MiniMax-H3 FL2VA (832x480, 73 frames + audio) on 1x RTX 3090</title>
   <desc>End-to-end wall clock seconds for MiniMax-H3 video+audio across ComfyUI and tela configurations</desc>
   <style>
     .s { font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
     .m { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
   </style>
-  <rect width="1060" height="540" rx="8" fill="#0C0D12"/>
-  <rect x="0.5" y="0.5" width="1059" height="539" rx="7.5" fill="none" stroke="#2B3040" stroke-width="1"/>
+  <rect width="1060" height="602" rx="8" fill="#0C0D12"/>
+  <rect x="0.5" y="0.5" width="1059" height="601" rx="7.5" fill="none" stroke="#2B3040" stroke-width="1"/>
   <rect x="40" y="0" width="160" height="2" fill="#F97316"/>
   <text x="40" y="42" class="s" font-size="20" font-weight="600" fill="#F4F1EC">MiniMax-H3 FL2VA (832×480, 73 frames + stereo audio)</text>
   <text x="40" y="64" class="m" font-size="11.2" fill="#8D887E">wall clock seconds on GPU 1 (lower is better) · 25 steps · euler · cfg=1.0 · INT8-ConvRot · amber = fastest, teal = 5.43 GiB streaming</text>
-  <line x1="330.0" y1="102" x2="330.0" y2="486" stroke="#1F2330" stroke-width="1"/>
-  <text x="330.0" y="508" text-anchor="middle" class="m" font-size="10.5" fill="#646058">0s</text>
-  <line x1="427.7" y1="102" x2="427.7" y2="486" stroke="#1F2330" stroke-width="1"/>
-  <text x="427.7" y="508" text-anchor="middle" class="m" font-size="10.5" fill="#646058">50s</text>
-  <line x1="525.3" y1="102" x2="525.3" y2="486" stroke="#1F2330" stroke-width="1"/>
-  <text x="525.3" y="508" text-anchor="middle" class="m" font-size="10.5" fill="#646058">100s</text>
-  <line x1="623.0" y1="102" x2="623.0" y2="486" stroke="#1F2330" stroke-width="1"/>
-  <text x="623.0" y="508" text-anchor="middle" class="m" font-size="10.5" fill="#646058">150s</text>
-  <line x1="720.7" y1="102" x2="720.7" y2="486" stroke="#1F2330" stroke-width="1"/>
-  <text x="720.7" y="508" text-anchor="middle" class="m" font-size="10.5" fill="#646058">200s</text>
-  <line x1="818.3" y1="102" x2="818.3" y2="486" stroke="#1F2330" stroke-width="1"/>
-  <text x="818.3" y="508" text-anchor="middle" class="m" font-size="10.5" fill="#646058">250s</text>
-  <line x1="916.0" y1="102" x2="916.0" y2="486" stroke="#1F2330" stroke-width="1"/>
-  <text x="916.0" y="508" text-anchor="middle" class="m" font-size="10.5" fill="#646058">300s</text>
-  <rect x="24" y="112" width="1012" height="54" rx="6" fill="#13151C" stroke="#115E59" stroke-width="1"/>
-  <text x="314" y="135" text-anchor="end" class="s" font-size="13" font-weight="600" fill="#F4F1EC">tela --vram-budget 6gb</text>
-  <text x="314" y="152" text-anchor="end" class="m" font-size="9.8" fill="#8D887E">Spark+Tea · 40/50 blocks streamed PCIe</text>
-  <rect x="330" y="127" width="100.1" height="24" rx="4" fill="#14B8A6"/>
-  <text x="440.1" y="143" class="m" font-size="11.2" font-weight="600" fill="#F4F1EC">51.24 s  (4.56x · 0% loss · 5.43 GiB)</text>
+  <line x1="330.0" y1="102" x2="330.0" y2="548" stroke="#1F2330" stroke-width="1"/>
+  <text x="330.0" y="570" text-anchor="middle" class="m" font-size="10.5" fill="#646058">0s</text>
+  <line x1="427.7" y1="102" x2="427.7" y2="548" stroke="#1F2330" stroke-width="1"/>
+  <text x="427.7" y="570" text-anchor="middle" class="m" font-size="10.5" fill="#646058">50s</text>
+  <line x1="525.3" y1="102" x2="525.3" y2="548" stroke="#1F2330" stroke-width="1"/>
+  <text x="525.3" y="570" text-anchor="middle" class="m" font-size="10.5" fill="#646058">100s</text>
+  <line x1="623.0" y1="102" x2="623.0" y2="548" stroke="#1F2330" stroke-width="1"/>
+  <text x="623.0" y="570" text-anchor="middle" class="m" font-size="10.5" fill="#646058">150s</text>
+  <line x1="720.7" y1="102" x2="720.7" y2="548" stroke="#1F2330" stroke-width="1"/>
+  <text x="720.7" y="570" text-anchor="middle" class="m" font-size="10.5" fill="#646058">200s</text>
+  <line x1="818.3" y1="102" x2="818.3" y2="548" stroke="#1F2330" stroke-width="1"/>
+  <text x="818.3" y="570" text-anchor="middle" class="m" font-size="10.5" fill="#646058">250s</text>
+  <line x1="916.0" y1="102" x2="916.0" y2="548" stroke="#1F2330" stroke-width="1"/>
+  <text x="916.0" y="570" text-anchor="middle" class="m" font-size="10.5" fill="#646058">300s</text>
+  <rect x="24" y="112" width="1012" height="54" rx="6" fill="#13151C" stroke="#7C3D12" stroke-width="1"/>
+  <text x="314" y="135" text-anchor="end" class="s" font-size="13" font-weight="600" fill="#F4F1EC">tela v0.5.20 serve + Tea (warm)</text>
+  <text x="314" y="152" text-anchor="end" class="m" font-size="9.8" fill="#8D887E">Spark+Tea in serve · HTTP seed=43 cache hit</text>
+  <rect x="330" y="127" width="78.3" height="24" rx="4" fill="#F97316"/>
+  <text x="418.3" y="143" class="m" font-size="11.2" font-weight="600" fill="#F4F1EC">40.11 s  (5.83x · 22.76 GiB)</text>
   <rect x="24" y="174" width="1012" height="54" rx="6" fill="#13151C" stroke="#7C3D12" stroke-width="1"/>
-  <text x="314" y="197" text-anchor="end" class="s" font-size="13" font-weight="600" fill="#F4F1EC">tela Spark + TeaCache</text>
-  <text x="314" y="214" text-anchor="end" class="m" font-size="9.8" fill="#8D887E">topk=0.15 · thresh=0.30 · 50/50 resident</text>
-  <rect x="330" y="189" width="100.3" height="24" rx="4" fill="#F97316"/>
-  <text x="440.3" y="205" class="m" font-size="11.2" font-weight="600" fill="#F4F1EC">51.33 s  (4.56x · 22.59 GiB)</text>
-  <text x="314" y="259" text-anchor="end" class="s" font-size="13" font-weight="500" fill="#F4F1EC">tela serve warm daemon</text>
-  <text x="314" y="276" text-anchor="end" class="m" font-size="9.8" fill="#646058">Spark only · 0.62s pinned 32B encode</text>
-  <rect x="330" y="251" width="124.0" height="24" rx="4" fill="#878279"/>
-  <text x="464.0" y="267" class="m" font-size="11.2" font-weight="500" fill="#C7C2BA">63.50 s  (3.68x · 22.76 GiB)</text>
-  <text x="314" y="321" text-anchor="end" class="s" font-size="13" font-weight="500" fill="#F4F1EC">tela Dense baseline</text>
-  <text x="314" y="338" text-anchor="end" class="m" font-size="9.8" fill="#646058">--spark off · no step cache · 50/50 res.</text>
-  <rect x="330" y="313" width="143.4" height="24" rx="4" fill="#878279"/>
-  <text x="483.4" y="329" class="m" font-size="11.2" font-weight="500" fill="#C7C2BA">73.43 s  (3.19x · 23.22 GiB)</text>
-  <text x="314" y="383" text-anchor="end" class="s" font-size="13" font-weight="500" fill="#F4F1EC">ComfyUI (SDPA baseline)</text>
-  <text x="314" y="400" text-anchor="end" class="m" font-size="9.8" fill="#646058">PyTorch native ops · INT8-ConvRot</text>
-  <rect x="330" y="375" width="456.9" height="24" rx="4" fill="#878279"/>
-  <text x="796.9" y="391" class="m" font-size="11.2" font-weight="500" fill="#C7C2BA">233.89 s  (1.00x · 23.48 GiB)</text>
-  <text x="314" y="445" text-anchor="end" class="s" font-size="13" font-weight="500" fill="#F4F1EC">ComfyUI + SageAttn 1.0.6</text>
-  <text x="314" y="462" text-anchor="end" class="m" font-size="9.8" fill="#646058">Pure Triton INT8 QK · INT8-ConvRot</text>
-  <rect x="330" y="437" width="460.7" height="24" rx="4" fill="#878279"/>
-  <text x="800.7" y="453" class="m" font-size="11.2" font-weight="500" fill="#C7C2BA">235.86 s  (0.99x · 23.33 GiB)</text>
+  <text x="314" y="197" text-anchor="end" class="s" font-size="13" font-weight="600" fill="#F4F1EC">tela v0.5.20 Spark+Tea (CLI)</text>
+  <text x="314" y="214" text-anchor="end" class="m" font-size="9.8" fill="#8D887E">topk=0.15 · thresh=0.30 · 0.00s BlobStore</text>
+  <rect x="330" y="189" width="92.1" height="24" rx="4" fill="#F97316"/>
+  <text x="432.1" y="205" class="m" font-size="11.2" font-weight="600" fill="#F4F1EC">47.13 s  (4.96x · 22.59 GiB)</text>
+  <rect x="24" y="236" width="1012" height="54" rx="6" fill="#13151C" stroke="#115E59" stroke-width="1"/>
+  <text x="314" y="259" text-anchor="end" class="s" font-size="13" font-weight="600" fill="#F4F1EC">tela --vram-budget 6gb (v0.5.18)</text>
+  <text x="314" y="276" text-anchor="end" class="m" font-size="9.8" fill="#8D887E">Spark+Tea · 40/50 blocks · 52.21s in v0.5.20</text>
+  <rect x="330" y="251" width="100.1" height="24" rx="4" fill="#14B8A6"/>
+  <text x="440.1" y="267" class="m" font-size="11.2" font-weight="600" fill="#F4F1EC">51.24 s  (4.56x · 0% loss · 5.43 GiB)</text>
+  <text x="314" y="321" text-anchor="end" class="s" font-size="13" font-weight="500" fill="#F4F1EC">tela v0.5.18 Spark + TeaCache</text>
+  <text x="314" y="338" text-anchor="end" class="m" font-size="9.8" fill="#646058">topk=0.15 · thresh=0.30 · 4.16s CLI encode</text>
+  <rect x="330" y="313" width="100.3" height="24" rx="4" fill="#878279"/>
+  <text x="440.3" y="329" class="m" font-size="11.2" font-weight="500" fill="#C7C2BA">51.33 s  (4.56x · 22.59 GiB)</text>
+  <text x="314" y="383" text-anchor="end" class="s" font-size="13" font-weight="500" fill="#F4F1EC">tela v0.5.20 Dense (--spark off)</text>
+  <text x="314" y="400" text-anchor="end" class="m" font-size="9.8" fill="#646058">50/50 resident · 73.43s in v0.5.18</text>
+  <rect x="330" y="375" width="141.9" height="24" rx="4" fill="#878279"/>
+  <text x="481.9" y="391" class="m" font-size="11.2" font-weight="500" fill="#C7C2BA">72.62 s  (3.22x · 22.59 GiB)</text>
+  <text x="314" y="445" text-anchor="end" class="s" font-size="13" font-weight="500" fill="#F4F1EC">ComfyUI (SDPA baseline)</text>
+  <text x="314" y="462" text-anchor="end" class="m" font-size="9.8" fill="#646058">PyTorch native ops · INT8-ConvRot</text>
+  <rect x="330" y="437" width="456.9" height="24" rx="4" fill="#878279"/>
+  <text x="796.9" y="453" class="m" font-size="11.2" font-weight="500" fill="#C7C2BA">233.89 s  (1.00x · 23.48 GiB)</text>
+  <text x="314" y="507" text-anchor="end" class="s" font-size="13" font-weight="500" fill="#F4F1EC">ComfyUI + SageAttn 1.0.6</text>
+  <text x="314" y="524" text-anchor="end" class="m" font-size="9.8" fill="#646058">Pure Triton INT8 QK · INT8-ConvRot</text>
+  <rect x="330" y="499" width="460.7" height="24" rx="4" fill="#878279"/>
+  <text x="800.7" y="515" class="m" font-size="11.2" font-weight="500" fill="#C7C2BA">235.86 s  (0.99x · 23.33 GiB)</text>
 </svg>

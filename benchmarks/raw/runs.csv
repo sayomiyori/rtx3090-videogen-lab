@@ -34,3 +34,9 @@ wan5b-dit-cache_dit_dbcache,cache_dit_dbcache,wan2.2_ti2v_5B_fp16,dit_20step_480
 wan5b-dit-cache_dit_layerwise_async,cache_dit_layerwise_async,wan2.2_ti2v_5B_fp16,dit_20step_480p_49f,1,0,40.178,13991.0,13.66,18.149,211.9,46.7,71.0,,,,,,
 wan5b-dit-mmgp_pinned,mmgp_pinned,wan2.2_ti2v_5B_fp16,dit_20step_480p_49f,1,0,36.223,4931.0,4.82,14.318,209.0,51.0,65.0,,,,,,
 wan5b-dit-mmgp_pageable,mmgp_pageable,wan2.2_ti2v_5B_fp16,dit_20step_480p_49f,1,0,31.218,1477.0,1.44,9.974,249.1,65.1,69.0,,,,,,
+wan5b-dit-runtime-pinned_ring,runtime-pinned_ring,wan2.2_ti2v_5B_fp16,dit_20step_480p_49f,1,0,31.724,4311.0,4.21,17.443,211.3,46.8,75.0,,,,,,
+wan5b-dit-runtime-pinned_ring_cache,runtime-pinned_ring_cache,wan2.2_ti2v_5B_fp16,dit_20step_480p_49f,1,0,25.236,4311.0,4.21,19.177,198.7,33.6,69.0,,,,,,
+tela-v0520-h3-73f-25step-dense,tela-v0.5.20-dense,minimax_h3_fl2va_int8,t2va_480p_73f_25step,1,0,72.624,23133.0,22.59,15.151,319.7,90.1,76.0,2044992,True,832,480,73,True
+tela-v0520-h3-73f-25step-spark-tea,tela-v0.5.20-spark-tea,minimax_h3_fl2va_int8,t2va_480p_73f_25step,1,0,47.13,23133.0,22.59,3.292,335.6,96.2,76.0,2057238,True,832,480,73,True
+tela-v0520-h3-73f-25step-spark-tea-reblock,tela-v0.5.20-spark-tea-reblock,minimax_h3_fl2va_int8,t2va_480p_73f_25step,1,0,47.195,23133.0,22.59,3.481,335.4,96.3,76.0,2057238,True,832,480,73,True
+tela-v0520-h3-73f-25step-6gb-stream,tela-v0.5.20-6gb-stream,minimax_h3_fl2va_int8,t2va_480p_73f_25step,1,0,52.205,5561.0,5.43,20.914,317.4,85.7,76.0,2057238,True,832,480,73,True

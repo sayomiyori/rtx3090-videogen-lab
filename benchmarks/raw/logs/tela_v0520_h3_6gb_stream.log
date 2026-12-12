@@ -1,0 +1,49 @@
+# id=tela-v0520-h3-73f-25step-6gb-stream engine=tela-v0.5.20-6gb-stream model=minimax_h3_fl2va_int8 gpu=1
+# cmd=/srv/models/videogen-3090-lab/engines/tela-v0.5.20/bin/tela render --checkpoint minimax_h3_fl2va_pruned_int8_convrot.safetensors --quant dit=int8 --quant vae-video-dec=int8 --lora none --sampler euler --cfg 1.0 --steps 25 --shift 6/3 --size 832x480 --frames 73 --audio generate --seed 42 --vram-budget 6gb --spark on --spark-topk 0.15 --spark-warmup 0.12 --step-cache tea --step-cache-thresh 0.30 --prompt @/srv/models/videogen-3090-lab/bench/prompt.txt -o /srv/models/videogen-3090-lab/outputs/tela_v0520_h3_6gb_stream.mp4
+model checkpoint=/srv/models/videogen-3090-lab/models/tela/diffusion_models/minimax_h3_fl2va_pruned_int8_convrot.safetensors [path]
+model text_encoder=/srv/models/videogen-3090-lab/models/tela/text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors [path]
+model video_vae=/srv/models/videogen-3090-lab/models/tela/vae/minimax_h3_video_vae_fp16.safetensors [tela]
+model video_vae_decode=/srv/models/videogen-3090-lab/models/tela/vae/minimax_h3_video_vae_int8_convrot.safetensors [tela]
+model audio_vae=/srv/models/videogen-3090-lab/models/tela/vae/minimax_h3_audio_vae_fp32.safetensors [tela]
+dit_load budget_mib=5338 refiner=pinned resident=12/50 heap_mapped_mib=4444.0 heap_used_mib=18504.0 checkpoint_tail_bytes=0
+schedule source=--steps + --shift steps=25 shift=6/3 s0=(1.0000,1.0000) s1=(0.9931,0.9863)
+  . : = +###   sfumato - tela v0.5.20  ready in 2.9 s
+   : = +####   gpu        RTX 3090 (sm_86, 25.3 GB) | int8.base.mma_int8.mma_int8
+  . : = +###   weights    minimax_h3_fl2va_pruned_int8_convrot | 19.4 GB streamed (12/50)
+   : = +####   LoRAs      none
+  . : = +###   attention  Spark fidelity | top-k 15 % | 3 dense steps
+               memory     4.7 GB of 25.3 GB in use | arena 0.0 GB
+               license    BUSL-1.1 (free < $1M) | enterprise@scrapegraphai.com
+text_encoder prompt_cache=hit
+cache prompt=miss sheet=miss guide=miss sound=miss
+dit_stream resident=10/50 streamed=40 ring=block ring_mib=739.2 arena_mib=1553.2 heap_mib=3704.0 branch_mib=0.0
+step_cache step=1/25 mode=tea action=compute v_l1=0.7579 a_l1=0.5126 thresh=0.3000 ms=2472.3
+step_cache step=2/25 mode=tea action=compute v_l1=0.6676 a_l1=0.2894 thresh=0.3000 ms=2470.5
+step_cache step=3/25 mode=tea action=compute v_l1=0.4952 a_l1=0.3382 thresh=0.3000 ms=2473.3
+step_cache step=4/25 mode=tea action=compute v_l1=0.3353 a_l1=0.3054 thresh=0.3000 ms=2473.9
+step_cache step=5/25 mode=tea action=compute v_l1=0.2775 a_l1=0.3183 thresh=0.3000 ms=2474.6
+step_cache step=6/25 mode=tea action=compute v_l1=0.2423 a_l1=0.2378 thresh=0.3000 ms=2475.7
+step_cache step=7/25 mode=tea action=skip rel_l1=0.2423 thresh=0.3000 ms=0.02
+step_cache step=8/25 mode=tea action=skip rel_l1=0.2423 thresh=0.3000 ms=0.02
+step_cache step=9/25 mode=tea action=compute v_l1=0.2799 a_l1=0.3257 thresh=0.3000 ms=2475.2
+step_cache step=10/25 mode=tea action=compute v_l1=0.1252 a_l1=0.1523 thresh=0.3000 ms=2473.9
+step_cache step=11/25 mode=tea action=skip rel_l1=0.1252 thresh=0.3000 ms=0.02
+step_cache step=12/25 mode=tea action=skip rel_l1=0.1252 thresh=0.3000 ms=0.02
+step_cache step=13/25 mode=tea action=compute v_l1=0.1461 a_l1=0.4252 thresh=0.3000 ms=2474.1
+step_cache step=14/25 mode=tea action=compute v_l1=0.0726 a_l1=0.1189 thresh=0.3000 ms=2474.5
+step_cache step=15/25 mode=tea action=skip rel_l1=0.0726 thresh=0.3000 ms=0.02
+step_cache step=16/25 mode=tea action=skip rel_l1=0.0726 thresh=0.3000 ms=0.02
+step_cache step=17/25 mode=tea action=compute v_l1=0.0971 a_l1=0.2203 thresh=0.3000 ms=2475.2
+step_cache step=18/25 mode=tea action=skip rel_l1=0.0971 thresh=0.3000 ms=0.02
+step_cache step=19/25 mode=tea action=skip rel_l1=0.0971 thresh=0.3000 ms=0.02
+step_cache step=20/25 mode=tea action=compute v_l1=0.0805 a_l1=0.2314 thresh=0.3000 ms=2474.5
+step_cache step=21/25 mode=tea action=compute v_l1=0.0414 a_l1=0.0923 thresh=0.3000 ms=2475.9
+step_cache step=22/25 mode=tea action=compute v_l1=0.0413 a_l1=0.0911 thresh=0.3000 ms=2474.2
+step_cache step=23/25 mode=tea action=compute v_l1=0.0404 a_l1=0.0850 thresh=0.3000 ms=2474.3
+video_vae loaded ViT3DDecoder file=minimax_h3_video_vae_int8_convrot.safetensors prec=int8
+decode video_vae: minimax_h3_video_vae_int8_convrot.safetensors (ViT3DDecoder int8)
+stages prompt_ms=0.3 sheet_ms=0.0 keyframe_ms=0.0 guide_ms=0.0 sound_ms=0.0 pack_ms=14.1 restore_ms=1583.8 sample_ms=42302.1 decode_ms=2180.3
+render · render · 3.0 s at 0.38 MP · 48.2 s (DiT 42.3 · encode 0.4 · decode 2.2 · other 3.4) · 15.9 s per output second · vae minimax_h3_video_vae_int8_convrot.safetensors (ViT3DDecoder int8)
+[tela:perf] qkv_chunk=OFF(rows<=32k) quant_norm=ON attn_gate=ON swiglu_quant=ON mlp_gate=ON cuda_graph=OFF(disabled) ref_cache=OFF text_evictions=0 heap_parks=1 streamed_blocks=40/50 overlap_encode=OFF enc=0.35s dit=42.28s vae=2.18s total=48.24s vram_plan=resident=10/50,ring=block,qkv_chunk=0,head_groups=1,branch_stream=off,peak_mib=5707
+[tela:perf:warn] heap_parks=1 (ensure_vram)
+clip i=1/1 guide=none out=/srv/models/videogen-3090-lab/outputs/tela_v0520_h3_6gb_stream.mp4 hit=0 encode_ms=350.342688 sample_ms=42302.139738 decode_ms=2180.307124 s=48.828358
