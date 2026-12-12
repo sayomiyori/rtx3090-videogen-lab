@@ -145,3 +145,18 @@ Chronological engineering log of all test tracks executed on `hardpro-llm` **GPU
   - `edge-dit.cpp` `GGUF Q8_0` vs `BF16` (`FLUX.2-Klein-4B`): **`SSIM = 0.9822`, `PSNR = 31.30 dB`, `LPIPS = 0.0139`**.
   - `nunchaku` `INT4 r32` warm: `CLIP = 33.18`, `laplacian_var = 179.66` (sharper than ComfyUI BF16 `120.64`).
 - Filed upstream bug/enhancement issue [`sfumato-ai/tela#309`](https://github.com/sfumato-ai/tela/issues/309) requesting a pre-flight `ffmpeg` check before denoising and optional `~/.local/bin` / `TELA_FFMPEG` fallback.
+
+---
+
+## Stage 13 · Video &amp; 2D Upscaler Benchmarks + `STUDIO-ARTEGRA v6` Halo Audit
+
+- Ran `/last30days` research (`Nov 12 – Dec 12, 2026`, `v4.10.0`) across Reddit, HN, GitHub &amp; HuggingFace (`RelayVSR`, `SeedVR2 3B INT8`, `Kandinsky ImageSR 2.0 W4A8-ConvRot`, `STUDIO-ARTEGRA v6.0.0b1`, `Z-Image-Turbo` creative upscale, `4xRealWebPhoto_v4_dat2`, `4xNomosWebPhoto_RealPLKSR`, `2x_pulse`, `FlashVSR v1.1`), summarized in [`docs/upscalers.md`](upscalers.md).
+- Audited `STUDIO-ARTEGRA/artegra-enhancer` v6.0.0b1 source: multi-pass ArchViz restyler (~14.5 GiB models) pairing Stage-0 `4xRealWebPhoto_v4_dat2` with 2-pass `Juggernaut XL Ragnarok` + ControlNets (`TTPlanet Tile v2`, `MistoLine`) + `SAM 3.1` + `Hyper-SDXL 8-step LoRA`, finished with [`v4finish_halo.py`](upscalers.md) (`edge3f` Halo Reduction).
+- Executed **30 isolated GPU 1 runs** (`bench/upscale_bench.py`, `bench/artegra_v6_bench.py`) and evaluated perceptual fidelity (`bench/upscale_quality_eval.py`) across `VMAF`, `PSNR`, `SSIM`, `LPIPS`, `OpenCLIP`, temporal stability, and `halo_p99_vs_lanczos`:
+  - **`tela v0.5.20 --upscaler relayvsr:x2`**: **`4.38 s`** (`2.20 GiB` with `--vram-budget 3gb`), **`4.60 s`** (`auto`, `5.56 GiB`) vs `25.77 s` in ComfyUI (**5.9× faster**), and **`50.37 s`** end-to-end chained from MiniMax-H3 `832×480` generation → `1664×960`.
+  - **`tela` `SeedVR2 3B INT8`**: **`57.47 s`** video (`19.95 GiB`) vs **`158.57 s`** in ComfyUI `SeedVR2TemporalChunk` (`2.76×` faster); **`4.39 s`** on `1024→2048px` image vs `8.13 s` ComfyUI.
+  - **`4xRealWebPhoto_v4_dat2` Ampere precision discovery**: running DAT-2 in `FP16` overflows silently to a black `12 KB` PNG; native **`BF16`** yields **best 2D `LPIPS 0.09234 FR`** and **lowest `halo_p99 18.67`** (`16.64 s` warm `1024→2048px`).
+  - **Artegra v6 `edge3f` Halo Reduction (`dat2_artegra_dehalo`)**: maintains `PSNR 31.25 dB` / `SSIM 0.9006 FR` and boosts sharpness (`laplacian_var 287.11 → 440.55`) with `+35.86 s` SciPy CPU overhead (`52.50 s` warm total).
+  - **`Kandinsky ImageSR 2.0 W4A8-ConvRot`**: **`9.10 s` warm** (`17.01 s` cold, `7.43 GiB` proc / `5.75 GiB` torch), best 2D diffusion structural accuracy (`LPIPS 0.1812 FR`, `SSIM 0.8321`).
+  - **`PULSE 2x FP16` &amp; `RealPLKSR`**: `PULSE 2x` finishes `1024→2048px` in **`0.10 s` warm** (`0.56 GiB`) and 73f video in **`7.10 s`** (`2.61 s` GPU, `0.85 GiB`, `VMAF 87.26`, best video **`LPIPS 0.1125 FR`**); `RealPLKSR` achieves highest **`VMAF 89.15 FR`** (`SSIM 0.9434`).
+  - **`ComfyUI Z-Image-Turbo Creative`**: `37.78 s` cold (`22.00 GiB`), creative re-texturing (`laplacian_var 433.32`, `PSNR 19.93 dB FR`, `LPIPS 0.3971 FR`).

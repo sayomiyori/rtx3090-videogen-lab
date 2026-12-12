@@ -1,0 +1,5 @@
+# id=tela-relayvsr-img-3gb engine=tela v0.5.20 RelayVSR (2D 3gb) model=relayvsr_x2_int8_convrot gpu=1
+# cmd=/srv/models/videogen-3090-lab/engines/tela-v0.5.20/bin/tela render -i /srv/models/videogen-3090-lab/outputs/upscale/input_klein_1024.png --upscaler relayvsr:x2 --vram-budget 3gb -o /srv/models/videogen-3090-lab/outputs/upscale/tela_img_relayvsr_2048_3gb.png
+model upscaler=/srv/models/videogen-3090-lab/models/tela/diffusion_models/relayvsr_x2_lightx2v_int8_convrot.safetensors [alias:relayvsr]
+[tela:perf] qkv_chunk=N/A quant_norm=N/A attn_gate=N/A swiglu_quant=N/A mlp_gate=N/A cuda_graph=N/A ref_cache=OFF text_evictions=0 heap_parks=0 streamed_blocks=24/30 overlap_encode=OFF enc=0.00s dit=0.90s vae=0.16s total=1.06s
+clip i=1/1 guide=none out=/srv/models/videogen-3090-lab/outputs/upscale/tela_img_relayvsr_2048_3gb.png hit=0 encode_ms=1.972951 sample_ms=898.918355 decode_ms=158.279260 s=1.089247

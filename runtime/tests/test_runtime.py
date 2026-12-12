@@ -101,6 +101,11 @@ class RuntimeUnitTests(unittest.TestCase):
         self.assertEqual(resolve_route("MiniMax-H3").base_url, "http://127.0.0.1:8181")
         self.assertEqual(resolve_route("flux2-klein-4b").path, "/ed/v1/images/generations")
         self.assertEqual(resolve_route("wan2.2-a14b").kind, "comfy")
+        self.assertEqual(resolve_route("relayvsr-x2").kind, "upscale_video_fast")
+        self.assertEqual(resolve_route("seedvr2-7b").kind, "upscale_video_hq")
+        self.assertEqual(resolve_route("kandinsky-sr-2.0").kind, "upscale_image_faithful")
+        self.assertEqual(resolve_route("artegra-v6-turbo").kind, "upscale_image_creative")
+        self.assertEqual(resolve_route("realplksr-4x").kind, "upscale_realtime")
         self.assertIsNone(resolve_route("unknown-model"))
 
         lease = GpuLeaseManager()

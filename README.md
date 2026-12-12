@@ -3,16 +3,24 @@
 <img src="assets/hero-banner.svg" alt="rtx3090-videogen-lab — Video & Image Generation Benchmarks on RTX 3090 sm_86" width="100%" />
 
 <p>
-  <strong>English</strong> ·
-  <a href="README.ru.md">Русский</a>
-  &nbsp;&nbsp;|&nbsp;&nbsp;
-  <a href="docs/borrow-matrix.md">Borrow Matrix</a> ·
-  <a href="docs/stages.md">12-Stage Log</a> ·
-  <a href="docs/engines.md">Engines</a> ·
-  <a href="docs/setup.md">Setup</a> ·
-  <a href="docs/faq.md">FAQ</a> ·
-  <a href="llms.txt"><code>llms.txt</code></a> ·
-  <a href="https://github.com/sayomiyori/qwen4-35b-a3b-lab">qwen4-35b-a3b-lab</a>
+  <img src="assets/nav/lang-en-on.svg" height="22" alt="Language: English" />
+  <a href="README.ru.md"><img src="assets/nav/lang-ru-link.svg" height="22" alt="Русский" /></a>
+  <a href="docs/borrow-matrix.md"><img src="assets/nav/doc-matrix-en.svg" height="22" alt="Borrow Matrix" /></a>
+  <a href="docs/stages.md"><img src="assets/nav/doc-stages-en.svg" height="22" alt="13 Stages" /></a>
+  <a href="docs/engines.md"><img src="assets/nav/doc-engines-en.svg" height="22" alt="Engines" /></a>
+  <a href="docs/upscalers.md"><img src="assets/nav/doc-upscalers-en.svg" height="22" alt="Upscalers" /></a>
+  <a href="docs/setup.md"><img src="assets/nav/doc-setup-en.svg" height="22" alt="Setup" /></a>
+  <a href="docs/faq.md"><img src="assets/nav/doc-faq-en.svg" height="22" alt="FAQ" /></a>
+  <a href="llms.txt"><img src="assets/nav/doc-llms.svg" height="22" alt="llms.txt" /></a>
+  <a href="https://github.com/sayomiyori/qwen4-35b-a3b-lab"><img src="assets/nav/lab-qwen.svg" height="22" alt="qwen4-35b-a3b-lab" /></a>
+</p>
+
+<p>
+  <a href="https://github.com/sayomiyori/rtx3090-videogen-lab/stargazers"><img src="https://img.shields.io/github/stars/sayomiyori/rtx3090-videogen-lab?style=flat-square&logo=github&color=C2410C&labelColor=0B0E16" alt="GitHub Stars" /></a>
+  <a href="https://github.com/sayomiyori/rtx3090-videogen-lab/commits/main"><img src="https://img.shields.io/github/last-commit/sayomiyori/rtx3090-videogen-lab?style=flat-square&logo=git&color=0F766E&labelColor=0B0E16" alt="Last Commit" /></a>
+  <img src="https://img.shields.io/badge/GPU%201-RTX%203090%2024%20GiB%20sm__86-C2410C?style=flat-square&logo=nvidia&logoColor=FB923C&labelColor=0B0E16" alt="GPU 1 RTX 3090 24 GiB sm_86" />
+  <img src="https://img.shields.io/badge/tela-v0.5.20%205.83x-EA580C?style=flat-square&labelColor=0B0E16" alt="tela v0.5.20 5.83x" />
+  <img src="https://img.shields.io/badge/PCIe%20Stream-5.43%20GiB%20(0%25%20loss)-0F766E?style=flat-square&labelColor=0B0E16" alt="PCIe Stream 5.43 GiB" />
 </p>
 
 <p>
@@ -24,18 +32,19 @@
 <p>
   <a href="assets/dashboard/badge-imagegen-warm.svg"><img src="assets/dashboard/badge-imagegen-warm.svg" alt="2.51s warm 1024x1024 FLUX.2-Klein-4B PNG on ComfyUI+SageAttention (2.64s ed-server compute)" width="32.5%" /></a>&nbsp;
   <a href="assets/dashboard/badge-warm-encode.svg"><img src="assets/dashboard/badge-warm-encode.svg" alt="0.00s warm prompt encode via tela v0.5.20 disk BlobStore and 0.62s pinned RAM TE" width="32.5%" /></a>&nbsp;
-  <a href="assets/dashboard/badge-engines-tested.svg"><img src="assets/dashboard/badge-engines-tested.svg" alt="42 measured GPU 1 runs across 7 engines, 4 runtime modules, and quality evaluation" width="32.5%" /></a>
+  <a href="assets/dashboard/badge-engines-tested.svg"><img src="assets/dashboard/badge-engines-tested.svg" alt="72 measured GPU 1 runs across 7 engines, 6 upscalers, 4 runtime modules, and quality evaluation" width="32.5%" /></a>
 </p>
 
 <p>
-  <a href="#tldr">TL;DR</a> ·
-  <a href="#benchmarks">Benchmarks</a> ·
-  <a href="#3rd-gpu-stack-verdict">3rd GPU Stack</a> ·
-  <a href="#borrow-matrix">What to Borrow</a> ·
-  <a href="#rig-topology">Rig Topology</a> ·
-  <a href="#caveats">Caveats</a> ·
-  <a href="#how-to-reproduce">Reproduce</a> ·
-  <a href="#docs">Docs</a>
+  <a href="#tldr"><img src="assets/nav/sec-tldr-en.svg" height="22" alt="TL;DR" /></a>
+  <a href="#benchmarks"><img src="assets/nav/sec-bench-en.svg" height="22" alt="Benchmarks" /></a>
+  <a href="#upscalers"><img src="assets/nav/sec-upscalers-en.svg" height="22" alt="Upscalers" /></a>
+  <a href="#3rd-gpu-stack-verdict"><img src="assets/nav/sec-stack-en.svg" height="22" alt="3rd GPU Stack" /></a>
+  <a href="#borrow-matrix--implemented-runtime-modules"><img src="assets/nav/sec-borrow-en.svg" height="22" alt="What to Borrow" /></a>
+  <a href="#rig-topology"><img src="assets/nav/sec-rig-en.svg" height="22" alt="Rig Topology" /></a>
+  <a href="#caveats"><img src="assets/nav/sec-caveats-en.svg" height="22" alt="Caveats" /></a>
+  <a href="#how-to-reproduce"><img src="assets/nav/sec-repro-en.svg" height="22" alt="Reproduce" /></a>
+  <a href="#docs"><img src="assets/nav/sec-docs-en.svg" height="22" alt="Docs" /></a>
 </p>
 
 </div>
@@ -166,13 +175,33 @@ Full dataset: [`benchmarks/quality.json`](benchmarks/quality.json) (evaluated on
 
 ---
 
-### 4. VRAM vs Latency Pareto Frontier
+### 5. VRAM vs Latency Pareto Frontier
 
 <p align="center">
   <a href="assets/dashboard/chart-vram-pareto.svg"><img src="assets/dashboard/chart-vram-pareto.svg" alt="Peak VRAM vs Wall Clock Pareto curve showing tela 6 GiB streaming at 5.43 GiB in 51.24s well inside the 24 GiB limit" width="100%" /></a>
 </p>
 
 On an **EPYC + 503 GiB host RAM** box, fitting a 20+ GiB DiT onto a shared or tight GPU does **not** have to sacrifice throughput: `tela --vram-budget 6gb` keeps `10/50` blocks resident and asynchronously streams `40/50` blocks over PCIe 4.0 ×16 at **`51.24 s` (`5.43 GiB` VRAM)** — virtually identical to all-resident `51.33 s` (`22.59 GiB`).
+
+---
+
+## Upscalers
+
+Full Stage-13 research report, `/last30days` matrix, `STUDIO-ARTEGRA v6.0.0b1` code teardown, and 30 hardware runs: [`docs/upscalers.md`](docs/upscalers.md).
+
+<p align="center">
+  <a href="assets/dashboard/chart-upscalers-3090.svg"><img src="assets/dashboard/chart-upscalers-3090.svg" alt="Video and 2D Image Upscaler Benchmarks on RTX 3090: tela RelayVSR 4.38s (2.20 GiB), PULSE 2x 0.10s warm 2D / 7.10s video, Kandinsky ImageSR 2.0 W4A8 9.10s warm, DAT-2 BF16 16.64s (best LPIPS 0.092 FR), Artegra v6 Halo Reduction 52.50s" width="100%" /></a>
+</p>
+
+| Track (`2×`, `GPU 1`) | Winner / Profile | Speed | Peak VRAM | Key Perceptual / Engineering Finding |
+| :--- | :--- | ---: | ---: | :--- |
+| **Fast Video `2×`** (`832×480→1664×960`, `73f`) | **`tela v0.5.20` `--upscaler relayvsr:x2 --vram-budget 3gb`** | **`4.38 s`** (`4.60 s` auto) | **`2.20 GiB`** | **5.9× faster than cold ComfyUI** (`25.77 s`); chained after MiniMax-H3 gen in **`50.37 s`** (`+3.24 s`) |
+| **High-VMAF Video `2×`** | **`PULSE 2x FP16`** / **`RealPLKSR`** | **`7.10 s`** (`2.61 s` GPU) / `22.89 s` | **`0.85`** / `1.84 GiB` | `PULSE` hits **`LPIPS 0.1125 FR`** (`VMAF 87.26`); `RealPLKSR` hits highest **`VMAF 89.15 FR`** |
+| **3B Video Restoration** | **`SeedVR2 3B INT8`** (`tela` CLI vs ComfyUI) | **`57.47 s`** vs `158.57 s` | `19.95` / `17.42 GiB` | `tela` is **`2.76×` faster**; highest FR semantic CLIP (`35.03`), `4.39 s` on `1024→2048px` image |
+| **Faithful 2D Photo `2×`** (`1024→2048`) | **`4xRealWebPhoto_v4_dat2` (`BF16`)** / **`PULSE 2x`** | `16.64 s` / **`0.10 s`** warm | `4.80` / **`0.56 GiB`** | **Fix:** DAT-2 overflows silently to `12 KB` black PNG in `FP16`; native **`BF16`** gives **best `LPIPS 0.0923 FR`** &amp; **lowest `halo_p99 18.67`** |
+| **2D Diffusion SR (`→2048px`)** | **`Kandinsky ImageSR 2.0 W4A8-ConvRot`** | **`9.10 s`** warm (`17.01 s` cold) | `7.43 GiB` (`5.75G` torch) | Native `AsymW4A8Int8` on `sm_86`; best 2D DiT fidelity (`LPIPS 0.1812`, `SSIM 0.8321 FR`) |
+| **Artegra v6 Stage-0 + Halo Reduction** | **`DAT-2` + `STUDIO-ARTEGRA v4_finish_halo` (`edge3f`)** | `52.50 s` warm | `4.80 GiB` | Keeps `PSNR 31.25 / SSIM 0.9006 FR` &amp; boosts sharpness (`Lap 440.6`), but CPU SciPy edge clamp adds `+35.86 s`; full ArchViz SDXL+ControlNet stack targets multi-minute offline restyling |
+| **Creative 2D Re-Detail (`→2048px`)** | **`ComfyUI` `DAT-2 → Z-Image-Turbo BF16`** (`5st, 0.33`) | `37.78 s` cold | `22.00 GiB` | Adds synthetic texture (`Lap 433.3`), shifting from pixel source (`PSNR 19.93`, `LPIPS 0.397 FR`) |
 
 ---
 
@@ -268,7 +297,8 @@ python scripts/make-charts.py
 
 | Document | Scope |
 | :--- | :--- |
-| [`docs/stages.md`](docs/stages.md) | Chronological 12-stage engineering log (`v0.5.20`, `runtime/`, `nunchaku`, quality audit) |
+| [`docs/stages.md`](docs/stages.md) | Chronological 13-stage engineering log (`v0.5.20`, `runtime/`, `nunchaku`, upscalers, quality) |
+| [`docs/upscalers.md`](docs/upscalers.md) | Video &amp; 2D upscaler `/last30days` research, Artegra v6 `edge3f` teardown, VMAF/LPIPS/halo audit |
 | [`docs/engines.md`](docs/engines.md) | Profile of all 7 tested engines and 4 audited codebases on Ampere `sm_86` |
 | [`docs/borrow-matrix.md`](docs/borrow-matrix.md) | Architectural borrow matrix &amp; implemented [`runtime/`](runtime/__init__.py) (`5/5` tests on CPU &amp; GPU) |
 | [`docs/methodology.md`](docs/methodology.md) | Hardware specs, GPU 1 isolation, prompts, telemetry, and measurement traps |
@@ -276,7 +306,7 @@ python scripts/make-charts.py
 | [`docs/faq.md`](docs/faq.md) | Concise answers on RTX 3090 `sm_86` video/image serving |
 | [`benchmarks/results.json`](benchmarks/results.json) | Single-source-of-truth metrics &amp; chart spec driving `scripts/make-charts.py` |
 | [`benchmarks/quality.json`](benchmarks/quality.json) | Full-reference (`VMAF`, `SSIM`, `PSNR`, `LPIPS`, `r3d_18`) + no-reference (`CLIP`, VBench) audit |
-| [`benchmarks/raw/`](benchmarks/raw/README.md) | Unedited server/CLI logs (`32` files), `runs.jsonl`, and generated [`runs.csv`](benchmarks/raw/runs.csv) |
+| [`benchmarks/raw/`](benchmarks/raw/README.md) | Unedited server/CLI logs, `runs.jsonl`, `upscale_runs.jsonl`, and [`runs.csv`](benchmarks/raw/runs.csv) |
 | [`llms.txt`](llms.txt) | Structured summary for crawlers and AI assistants |
 
 ---

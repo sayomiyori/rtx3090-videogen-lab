@@ -1,0 +1,5 @@
+# id=dat2-img-2048 engine=Spandrel DAT-2 BF16 (Artegra Stage-0) model=4xRealWebPhoto_v4_dat2 gpu=1
+# cmd=/srv/models/videogen-3090-lab/venvs/accel/bin/python /srv/models/videogen-3090-lab/bench/upscale_bench.py --algo dat2 --media image --input /srv/models/videogen-3090-lab/outputs/upscale/input_klein_1024.png --output /srv/models/videogen-3090-lab/outputs/upscale/dat2_2048.png --scale 2 --warm
+/srv/models/hard-pro-content/comfyui/.venv-media/lib/python3.12/site-packages/torch/functional.py:505: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:4317.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+[dat2:image] load=0.479s cold=17.092s warm=16.638s torch_peak_vram=2.30GiB out=/srv/models/videogen-3090-lab/outputs/upscale/dat2_2048.png

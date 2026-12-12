@@ -1,0 +1,3 @@
+# id=comfy-seedvr2-3b-vid engine=ComfyUI+Sage SeedVR2 3B model=seedvr2_3b_int8_convrot gpu=1
+# cmd=/srv/models/videogen-3090-lab/venvs/accel/bin/python bench/artegra_v6_bench.py --task comfy_seedvr2_3b --media video --input outputs/upscale/input_h3_832x480_73f.mp4 --output outputs/upscale/comfy_seedvr2_3b_x2.mp4 --scale 2
+[comfy_seedvr2_3b:video] wall_s=158.474s saved=comfy_seedvr2_video_input_h3_832x480_73f_00001_.mp4 -> outputs/upscale/comfy_seedvr2_3b_x2.mp4

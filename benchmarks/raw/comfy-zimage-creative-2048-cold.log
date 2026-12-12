@@ -1,0 +1,3 @@
+# id=comfy-zimage-creative-2048-cold engine=ComfyUI+Sage Z-Image-Turbo Creative (Cold) model=4xRealWebPhoto_v4_dat2.safetensors + z_image_turbo_bf16 gpu=1
+# cmd=/srv/models/videogen-3090-lab/venvs/accel/bin/python bench/artegra_v6_bench.py --task comfy_zimage_creative --media image --input outputs/upscale/input_klein_1024.png --output outputs/upscale/comfy_zimage_creative_2048_cold.png --scale 2 --stage1-model 4xRealWebPhoto_v4_dat2.safetensors
+[comfy_zimage_creative:image] wall_s=37.475s saved=comfy_zimage_upscale_input_klein_1024_00001_.png -> outputs/upscale/comfy_zimage_creative_2048_cold.png

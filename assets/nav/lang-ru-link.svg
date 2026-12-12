@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="106" height="22" viewBox="0 0 106 22" role="img" aria-label="LANG: Русский">
+  <style>
+    .s { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'IBM Plex Sans', Helvetica, Arial, sans-serif; }
+    .m { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
+  </style>
+  <clipPath id="cp"><rect width="106" height="22" rx="4"/></clipPath>
+  <g clip-path="url(#cp)">
+    <rect width="40" height="22" fill="#0B0E16"/>
+    <rect x="40" width="66" height="22" fill="#131722"/>
+    <line x1="40" y1="0" x2="40" y2="22" stroke="#262D40" stroke-opacity="0.6" stroke-width="1"/>
+  </g>
+  <rect x="0.5" y="0.5" width="105" height="21" rx="3.5" fill="none" stroke="#262D40" stroke-opacity="0.75" stroke-width="1"/>
+  <text x="20.0" y="14.5" text-anchor="middle" class="m" font-size="9.5" font-weight="600" fill="#CBC6BE">LANG</text>
+  <text x="73.0" y="14.5" text-anchor="middle" class="s" font-size="10.5" font-weight="600" fill="#CBC6BE">Русский</text>
+</svg>

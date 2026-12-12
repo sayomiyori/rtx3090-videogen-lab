@@ -1,0 +1,5 @@
+# id=artegra-v6-dehalo-fr engine=Artegra v6 Stage-0 + Halo Reduction (FR) model=4xRealWebPhoto_v4_dat2 + v4_finish_halo(edge3f) gpu=1
+# cmd=/srv/models/videogen-3090-lab/venvs/accel/bin/python bench/upscale_bench.py --algo dat2_artegra_dehalo --media image --input outputs/upscale/input_klein_512.png --output outputs/upscale/artegra_v6_dehalo_fr_1024.png --scale 2
+/srv/models/hard-pro-content/comfyui/.venv-media/lib/python3.12/site-packages/torch/functional.py:505: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:4317.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+[dat2_artegra_dehalo] load=0.568s cold=10.833s warm=10.833s torch_peak_vram=2.10GiB out=outputs/upscale/artegra_v6_dehalo_fr_1024.png

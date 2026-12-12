@@ -1,0 +1,3 @@
+# id=realplksr-vid-fr engine=Spandrel RealPLKSR (Vid FR) model=4xNomosWebPhoto_RealPLKSR gpu=1
+# cmd=/srv/models/videogen-3090-lab/venvs/accel/bin/python /srv/models/videogen-3090-lab/bench/upscale_bench.py --algo realplksr --media video --input /srv/models/videogen-3090-lab/outputs/upscale/input_h3_416x240_73f.mp4 --output /srv/models/videogen-3090-lab/outputs/upscale/realplksr_fr_832x480.mp4 --scale 2
+[realplksr:video] load=0.158s cold=3.977s warm=3.977s torch_peak_vram=0.37GiB out=/srv/models/videogen-3090-lab/outputs/upscale/realplksr_fr_832x480.mp4

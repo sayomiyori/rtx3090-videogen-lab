@@ -79,124 +79,124 @@
   <text x="892" y="114" text-anchor="end" class="m" font-size="8.8" font-weight="600" letter-spacing="0.5" fill="#635F57">LATENCY</text>
   <text x="980" y="114" text-anchor="middle" class="m" font-size="8.8" font-weight="600" letter-spacing="0.5" fill="#635F57">PEAK VRAM</text>
   <line x1="354.0" y1="124" x2="354.0" y2="632" stroke="#1E2434" stroke-width="1" stroke-dasharray="2 3"/>
-  <text x="354.0" y="654" text-anchor="middle" class="m" font-size="10" fill="#635F57">0s</text>
+  <text x="354.0" y="651" text-anchor="middle" class="m" font-size="10" fill="#635F57">0s</text>
   <line x1="468.0" y1="124" x2="468.0" y2="632" stroke="#1E2434" stroke-width="1" stroke-dasharray="2 3"/>
-  <text x="468.0" y="654" text-anchor="middle" class="m" font-size="10" fill="#635F57">5s</text>
+  <text x="468.0" y="651" text-anchor="middle" class="m" font-size="10" fill="#635F57">5s</text>
   <line x1="582.0" y1="124" x2="582.0" y2="632" stroke="#1E2434" stroke-width="1" stroke-dasharray="2 3"/>
-  <text x="582.0" y="654" text-anchor="middle" class="m" font-size="10" fill="#635F57">10s</text>
+  <text x="582.0" y="651" text-anchor="middle" class="m" font-size="10" fill="#635F57">10s</text>
   <line x1="696.0" y1="124" x2="696.0" y2="632" stroke="#1E2434" stroke-width="1" stroke-dasharray="2 3"/>
-  <text x="696.0" y="654" text-anchor="middle" class="m" font-size="10" fill="#635F57">15s</text>
+  <text x="696.0" y="651" text-anchor="middle" class="m" font-size="10" fill="#635F57">15s</text>
   <line x1="810.0" y1="124" x2="810.0" y2="632" stroke="#1E2434" stroke-width="1" stroke-dasharray="2 3"/>
-  <text x="810.0" y="654" text-anchor="middle" class="m" font-size="10" fill="#635F57">20s</text>
+  <text x="810.0" y="651" text-anchor="middle" class="m" font-size="10" fill="#635F57">20s</text>
   <line x1="354" y1="632" x2="810" y2="632" stroke="#262D40" stroke-width="1"/>
   <rect x="24" y="131" width="1032" height="50" rx="7" fill="#17110E" fill-opacity="0.72"/>
-  <rect x="32.0" y="145.0" width="24.0" height="20.0" rx="10.0" fill="#24160D" stroke="#7C3D12" stroke-width="1"/>
-  <text x="44.0" y="158.2" text-anchor="middle" class="m" font-size="9.0" font-weight="600" fill="#FB923C">01</text>
-  <text x="66" y="151" class="s" font-size="12.8" font-weight="600" fill="#F5F2EC">FLUX.2-Klein-4B · Comfy+Sage (warm)</text>
-  <text x="66" y="168" class="m" font-size="9.6" fill="#8E8980">4 steps · PyTorch + SageAttention 1.0.6</text>
-  <rect x="354" y="153" width="456" height="6" rx="3" fill="#181C28"/>
-  <rect x="354" y="153" width="456" height="6" rx="3" fill="url(#c3-hatch-neutral)" fill-opacity="0.7"/>
-  <rect x="354" y="151" width="57.3" height="10" rx="5" fill="url(#c3-bar-amber)"/>
-  <circle cx="411.3" cy="156" r="6.5" fill="#F97316" fill-opacity="0.22"/>
-  <circle cx="411.3" cy="156" r="3.8" fill="#0B0D13" stroke="#FDBA74" stroke-width="2"/>
-  <text x="892" y="160" text-anchor="end" class="m" font-size="12.6" font-weight="700" fill="#F5F2EC">2.51 s</text>
-  <rect x="906.0" y="144.0" width="148.0" height="23.0" rx="11.5" fill="#21150D" stroke="#7C3D12" stroke-width="1"/>
-  <text x="980.0" y="158.7" text-anchor="middle" class="m" font-size="9.2" font-weight="600" fill="#FB923C">16.82 GiB peak</text>
+  <rect x="32.0" y="146.0" width="24.0" height="20.0" rx="10.0" fill="#24160D" stroke="#7C3D12" stroke-width="1"/>
+  <text x="44.0" y="159.2" text-anchor="middle" class="m" font-size="9.0" font-weight="600" fill="#FB923C">01</text>
+  <text x="66" y="150" class="s" font-size="12.4" font-weight="600" fill="#F5F2EC">FLUX.2-Klein-4B · Comfy+Sage (warm)</text>
+  <text x="66" y="166.5" class="m" font-size="9.4" fill="#8E8980">4 steps · PyTorch + SageAttention 1.0.6</text>
+  <rect x="354" y="153.0" width="456" height="6" rx="3" fill="#181C28"/>
+  <rect x="354" y="153.0" width="456" height="6" rx="3" fill="url(#c3-hatch-neutral)" fill-opacity="0.7"/>
+  <rect x="354" y="151.0" width="57.3" height="10" rx="5" fill="url(#c3-bar-amber)"/>
+  <circle cx="411.3" cy="156.0" r="6.5" fill="#F97316" fill-opacity="0.22"/>
+  <circle cx="411.3" cy="156.0" r="3.8" fill="#0B0D13" stroke="#FDBA74" stroke-width="2"/>
+  <text x="892" y="159" text-anchor="end" class="m" font-size="12.4" font-weight="700" fill="#F5F2EC">2.51 s</text>
+  <rect x="906.0" y="144.5" width="148.0" height="23.0" rx="11.5" fill="#21150D" stroke="#7C3D12" stroke-width="1"/>
+  <text x="980.0" y="159.2" text-anchor="middle" class="m" font-size="9.2" font-weight="600" fill="#FB923C">16.82 GiB peak</text>
   <line x1="28" y1="184" x2="1052" y2="184" stroke="#1E2434" stroke-width="0.9"/>
   <rect x="24" y="187" width="1032" height="50" rx="7" fill="#0C1719" fill-opacity="0.72"/>
-  <rect x="32.0" y="201.0" width="24.0" height="20.0" rx="10.0" fill="#0D1B1D" stroke="#115E59" stroke-width="1"/>
-  <text x="44.0" y="214.2" text-anchor="middle" class="m" font-size="9.0" font-weight="600" fill="#2DD4BF">02</text>
-  <text x="66" y="207" class="s" font-size="12.8" font-weight="600" fill="#F5F2EC">FLUX.2-Klein-4B · ed-server (compute)</text>
-  <text x="66" y="224" class="m" font-size="9.6" fill="#8E8980">4 steps · Q8_0 GGUF · cuDNN SDPA</text>
-  <rect x="354" y="209" width="456" height="6" rx="3" fill="#181C28"/>
-  <rect x="354" y="209" width="456" height="6" rx="3" fill="url(#c3-hatch-neutral)" fill-opacity="0.7"/>
-  <rect x="354" y="207" width="60.2" height="10" rx="5" fill="url(#c3-bar-teal)"/>
-  <circle cx="414.2" cy="212" r="6.5" fill="#14B8A6" fill-opacity="0.22"/>
-  <circle cx="414.2" cy="212" r="3.8" fill="#0B0D13" stroke="#5EEAD4" stroke-width="2"/>
-  <text x="892" y="216" text-anchor="end" class="m" font-size="12.6" font-weight="700" fill="#F5F2EC">2.64 s</text>
-  <rect x="906.0" y="200.0" width="148.0" height="23.0" rx="11.5" fill="#0D1C1E" stroke="#115E59" stroke-width="1"/>
-  <text x="980.0" y="214.7" text-anchor="middle" class="m" font-size="9.2" font-weight="600" fill="#2DD4BF">13.67 GiB peak</text>
+  <rect x="32.0" y="202.0" width="24.0" height="20.0" rx="10.0" fill="#0D1B1D" stroke="#115E59" stroke-width="1"/>
+  <text x="44.0" y="215.2" text-anchor="middle" class="m" font-size="9.0" font-weight="600" fill="#2DD4BF">02</text>
+  <text x="66" y="206" class="s" font-size="12.4" font-weight="600" fill="#F5F2EC">FLUX.2-Klein-4B · ed-server (compute)</text>
+  <text x="66" y="222.5" class="m" font-size="9.4" fill="#8E8980">4 steps · Q8_0 GGUF · cuDNN SDPA</text>
+  <rect x="354" y="209.0" width="456" height="6" rx="3" fill="#181C28"/>
+  <rect x="354" y="209.0" width="456" height="6" rx="3" fill="url(#c3-hatch-neutral)" fill-opacity="0.7"/>
+  <rect x="354" y="207.0" width="60.2" height="10" rx="5" fill="url(#c3-bar-teal)"/>
+  <circle cx="414.2" cy="212.0" r="6.5" fill="#14B8A6" fill-opacity="0.22"/>
+  <circle cx="414.2" cy="212.0" r="3.8" fill="#0B0D13" stroke="#5EEAD4" stroke-width="2"/>
+  <text x="892" y="215" text-anchor="end" class="m" font-size="12.4" font-weight="700" fill="#F5F2EC">2.64 s</text>
+  <rect x="906.0" y="200.5" width="148.0" height="23.0" rx="11.5" fill="#0D1C1E" stroke="#115E59" stroke-width="1"/>
+  <text x="980.0" y="215.2" text-anchor="middle" class="m" font-size="9.2" font-weight="600" fill="#2DD4BF">13.67 GiB peak</text>
   <line x1="28" y1="240" x2="1052" y2="240" stroke="#1E2434" stroke-width="0.9"/>
-  <rect x="32.0" y="257.0" width="24.0" height="20.0" rx="10.0" fill="#141824" stroke="#262D40" stroke-width="1"/>
-  <text x="44.0" y="270.1" text-anchor="middle" class="m" font-size="9.0" font-weight="600" fill="#8E8980">03</text>
-  <text x="66" y="263" class="s" font-size="12.8" font-weight="500" fill="#F5F2EC">FLUX.2-Klein-4B · ComfyUI SDPA (warm)</text>
-  <text x="66" y="280" class="m" font-size="9.6" fill="#635F57">4 steps · PyTorch native</text>
-  <rect x="354" y="265" width="456" height="6" rx="3" fill="#181C28"/>
-  <rect x="354" y="263" width="68.8" height="10" rx="5" fill="url(#c3-bar-slate)"/>
-  <circle cx="422.8" cy="268" r="3.8" fill="#0B0D13" stroke="#7A8091" stroke-width="2"/>
-  <text x="892" y="272" text-anchor="end" class="m" font-size="12.6" font-weight="500" fill="#CBC6BE">3.02 s</text>
-  <rect x="906.0" y="256.0" width="148.0" height="23.0" rx="11.5" fill="#141824" stroke="#262D40" stroke-width="1"/>
-  <text x="980.0" y="270.7" text-anchor="middle" class="m" font-size="9.2" font-weight="600" fill="#CBC6BE">15.88 GiB peak</text>
+  <rect x="32.0" y="258.0" width="24.0" height="20.0" rx="10.0" fill="#141824" stroke="#262D40" stroke-width="1"/>
+  <text x="44.0" y="271.1" text-anchor="middle" class="m" font-size="9.0" font-weight="600" fill="#8E8980">03</text>
+  <text x="66" y="262" class="s" font-size="12.4" font-weight="500" fill="#F5F2EC">FLUX.2-Klein-4B · ComfyUI SDPA (warm)</text>
+  <text x="66" y="278.5" class="m" font-size="9.4" fill="#635F57">4 steps · PyTorch native</text>
+  <rect x="354" y="265.0" width="456" height="6" rx="3" fill="#181C28"/>
+  <rect x="354" y="263.0" width="68.8" height="10" rx="5" fill="url(#c3-bar-slate)"/>
+  <circle cx="422.8" cy="268.0" r="3.8" fill="#0B0D13" stroke="#7A8091" stroke-width="2"/>
+  <text x="892" y="271" text-anchor="end" class="m" font-size="12.4" font-weight="500" fill="#CBC6BE">3.02 s</text>
+  <rect x="906.0" y="256.5" width="148.0" height="23.0" rx="11.5" fill="#141824" stroke="#262D40" stroke-width="1"/>
+  <text x="980.0" y="271.2" text-anchor="middle" class="m" font-size="9.2" font-weight="600" fill="#CBC6BE">15.88 GiB peak</text>
   <line x1="28" y1="296" x2="1052" y2="296" stroke="#1E2434" stroke-width="0.9"/>
   <rect x="24" y="299" width="1032" height="50" rx="7" fill="#0C1719" fill-opacity="0.72"/>
-  <rect x="32.0" y="313.0" width="24.0" height="20.0" rx="10.0" fill="#0D1B1D" stroke="#115E59" stroke-width="1"/>
-  <text x="44.0" y="326.1" text-anchor="middle" class="m" font-size="9.0" font-weight="600" fill="#2DD4BF">04</text>
-  <text x="66" y="319" class="s" font-size="12.8" font-weight="600" fill="#F5F2EC">Z-Image-Turbo · Nunchaku INT4 (warm)</text>
-  <text x="66" y="336" class="m" font-size="9.6" fill="#8E8980">8 steps · SVDQ W4A4 r32 · -6.0 GiB vs BF16</text>
-  <rect x="354" y="321" width="456" height="6" rx="3" fill="#181C28"/>
-  <rect x="354" y="321" width="456" height="6" rx="3" fill="url(#c3-hatch-neutral)" fill-opacity="0.7"/>
-  <rect x="354" y="319" width="75.0" height="10" rx="5" fill="url(#c3-bar-teal)"/>
-  <circle cx="429.0" cy="324" r="6.5" fill="#14B8A6" fill-opacity="0.22"/>
-  <circle cx="429.0" cy="324" r="3.8" fill="#0B0D13" stroke="#5EEAD4" stroke-width="2"/>
-  <text x="892" y="328" text-anchor="end" class="m" font-size="12.6" font-weight="700" fill="#F5F2EC">3.29 s</text>
-  <rect x="906.0" y="312.0" width="148.0" height="23.0" rx="11.5" fill="#0D1C1E" stroke="#115E59" stroke-width="1"/>
-  <text x="980.0" y="326.7" text-anchor="middle" class="m" font-size="9.2" font-weight="600" fill="#2DD4BF">16.10 GiB peak</text>
+  <rect x="32.0" y="314.0" width="24.0" height="20.0" rx="10.0" fill="#0D1B1D" stroke="#115E59" stroke-width="1"/>
+  <text x="44.0" y="327.1" text-anchor="middle" class="m" font-size="9.0" font-weight="600" fill="#2DD4BF">04</text>
+  <text x="66" y="318" class="s" font-size="12.4" font-weight="600" fill="#F5F2EC">Z-Image-Turbo · Nunchaku INT4 (warm)</text>
+  <text x="66" y="334.5" class="m" font-size="9.4" fill="#8E8980">8 steps · SVDQ W4A4 r32 · -6.0 GiB vs BF16</text>
+  <rect x="354" y="321.0" width="456" height="6" rx="3" fill="#181C28"/>
+  <rect x="354" y="321.0" width="456" height="6" rx="3" fill="url(#c3-hatch-neutral)" fill-opacity="0.7"/>
+  <rect x="354" y="319.0" width="75.0" height="10" rx="5" fill="url(#c3-bar-teal)"/>
+  <circle cx="429.0" cy="324.0" r="6.5" fill="#14B8A6" fill-opacity="0.22"/>
+  <circle cx="429.0" cy="324.0" r="3.8" fill="#0B0D13" stroke="#5EEAD4" stroke-width="2"/>
+  <text x="892" y="327" text-anchor="end" class="m" font-size="12.4" font-weight="700" fill="#F5F2EC">3.29 s</text>
+  <rect x="906.0" y="312.5" width="148.0" height="23.0" rx="11.5" fill="#0D1C1E" stroke="#115E59" stroke-width="1"/>
+  <text x="980.0" y="327.2" text-anchor="middle" class="m" font-size="9.2" font-weight="600" fill="#2DD4BF">16.10 GiB peak</text>
   <line x1="28" y1="352" x2="1052" y2="352" stroke="#1E2434" stroke-width="0.9"/>
-  <rect x="32.0" y="369.0" width="24.0" height="20.0" rx="10.0" fill="#141824" stroke="#262D40" stroke-width="1"/>
-  <text x="44.0" y="382.1" text-anchor="middle" class="m" font-size="9.0" font-weight="600" fill="#8E8980">05</text>
-  <text x="66" y="375" class="s" font-size="12.8" font-weight="500" fill="#F5F2EC">Z-Image-Turbo · ComfyUI (warm)</text>
-  <text x="66" y="392" class="m" font-size="9.6" fill="#635F57">8 steps · BF16 · SDPA / Sage parity</text>
-  <rect x="354" y="377" width="456" height="6" rx="3" fill="#181C28"/>
-  <rect x="354" y="375" width="125.8" height="10" rx="5" fill="url(#c3-bar-slate)"/>
-  <circle cx="479.8" cy="380" r="3.8" fill="#0B0D13" stroke="#7A8091" stroke-width="2"/>
-  <text x="892" y="384" text-anchor="end" class="m" font-size="12.6" font-weight="500" fill="#CBC6BE">5.52 s</text>
-  <rect x="906.0" y="368.0" width="148.0" height="23.0" rx="11.5" fill="#141824" stroke="#262D40" stroke-width="1"/>
-  <text x="980.0" y="382.7" text-anchor="middle" class="m" font-size="9.2" font-weight="600" fill="#CBC6BE">22.09 GiB peak</text>
+  <rect x="32.0" y="370.0" width="24.0" height="20.0" rx="10.0" fill="#141824" stroke="#262D40" stroke-width="1"/>
+  <text x="44.0" y="383.1" text-anchor="middle" class="m" font-size="9.0" font-weight="600" fill="#8E8980">05</text>
+  <text x="66" y="374" class="s" font-size="12.4" font-weight="500" fill="#F5F2EC">Z-Image-Turbo · ComfyUI (warm)</text>
+  <text x="66" y="390.5" class="m" font-size="9.4" fill="#635F57">8 steps · BF16 · SDPA / Sage parity</text>
+  <rect x="354" y="377.0" width="456" height="6" rx="3" fill="#181C28"/>
+  <rect x="354" y="375.0" width="125.8" height="10" rx="5" fill="url(#c3-bar-slate)"/>
+  <circle cx="479.8" cy="380.0" r="3.8" fill="#0B0D13" stroke="#7A8091" stroke-width="2"/>
+  <text x="892" y="383" text-anchor="end" class="m" font-size="12.4" font-weight="500" fill="#CBC6BE">5.52 s</text>
+  <rect x="906.0" y="368.5" width="148.0" height="23.0" rx="11.5" fill="#141824" stroke="#262D40" stroke-width="1"/>
+  <text x="980.0" y="383.2" text-anchor="middle" class="m" font-size="9.2" font-weight="600" fill="#CBC6BE">22.09 GiB peak</text>
   <line x1="28" y1="408" x2="1052" y2="408" stroke="#1E2434" stroke-width="0.9"/>
   <rect x="24" y="411" width="1032" height="50" rx="7" fill="#0C1719" fill-opacity="0.72"/>
-  <rect x="32.0" y="425.0" width="24.0" height="20.0" rx="10.0" fill="#0D1B1D" stroke="#115E59" stroke-width="1"/>
-  <text x="44.0" y="438.1" text-anchor="middle" class="m" font-size="9.0" font-weight="600" fill="#2DD4BF">06</text>
-  <text x="66" y="431" class="s" font-size="12.8" font-weight="600" fill="#F5F2EC">FLUX.2-Klein-4B · ed-cli GGUF Q8_0</text>
-  <text x="66" y="448" class="m" font-size="9.6" fill="#8E8980">Cold CLI incl. 2.93s GGUF load</text>
-  <rect x="354" y="433" width="456" height="6" rx="3" fill="#181C28"/>
-  <rect x="354" y="433" width="456" height="6" rx="3" fill="url(#c3-hatch-neutral)" fill-opacity="0.7"/>
-  <rect x="354" y="431" width="154.2" height="10" rx="5" fill="url(#c3-bar-teal)"/>
-  <circle cx="508.2" cy="436" r="6.5" fill="#14B8A6" fill-opacity="0.22"/>
-  <circle cx="508.2" cy="436" r="3.8" fill="#0B0D13" stroke="#5EEAD4" stroke-width="2"/>
-  <text x="892" y="440" text-anchor="end" class="m" font-size="12.6" font-weight="700" fill="#F5F2EC">6.76 s</text>
-  <rect x="906.0" y="424.0" width="148.0" height="23.0" rx="11.5" fill="#0D1C1E" stroke="#115E59" stroke-width="1"/>
-  <text x="980.0" y="438.7" text-anchor="middle" class="m" font-size="9.2" font-weight="600" fill="#2DD4BF">13.67 GiB peak</text>
+  <rect x="32.0" y="426.0" width="24.0" height="20.0" rx="10.0" fill="#0D1B1D" stroke="#115E59" stroke-width="1"/>
+  <text x="44.0" y="439.1" text-anchor="middle" class="m" font-size="9.0" font-weight="600" fill="#2DD4BF">06</text>
+  <text x="66" y="430" class="s" font-size="12.4" font-weight="600" fill="#F5F2EC">FLUX.2-Klein-4B · ed-cli GGUF Q8_0</text>
+  <text x="66" y="446.5" class="m" font-size="9.4" fill="#8E8980">Cold CLI incl. 2.93s GGUF load</text>
+  <rect x="354" y="433.0" width="456" height="6" rx="3" fill="#181C28"/>
+  <rect x="354" y="433.0" width="456" height="6" rx="3" fill="url(#c3-hatch-neutral)" fill-opacity="0.7"/>
+  <rect x="354" y="431.0" width="154.2" height="10" rx="5" fill="url(#c3-bar-teal)"/>
+  <circle cx="508.2" cy="436.0" r="6.5" fill="#14B8A6" fill-opacity="0.22"/>
+  <circle cx="508.2" cy="436.0" r="3.8" fill="#0B0D13" stroke="#5EEAD4" stroke-width="2"/>
+  <text x="892" y="439" text-anchor="end" class="m" font-size="12.4" font-weight="700" fill="#F5F2EC">6.76 s</text>
+  <rect x="906.0" y="424.5" width="148.0" height="23.0" rx="11.5" fill="#0D1C1E" stroke="#115E59" stroke-width="1"/>
+  <text x="980.0" y="439.2" text-anchor="middle" class="m" font-size="9.2" font-weight="600" fill="#2DD4BF">13.67 GiB peak</text>
   <line x1="28" y1="464" x2="1052" y2="464" stroke="#1E2434" stroke-width="0.9"/>
-  <rect x="32.0" y="481.0" width="24.0" height="20.0" rx="10.0" fill="#141824" stroke="#262D40" stroke-width="1"/>
-  <text x="44.0" y="494.1" text-anchor="middle" class="m" font-size="9.0" font-weight="600" fill="#8E8980">07</text>
-  <text x="66" y="487" class="s" font-size="12.8" font-weight="500" fill="#F5F2EC">FLUX.2-Klein-4B · ed-cli BF16</text>
-  <text x="66" y="504" class="m" font-size="9.6" fill="#635F57">Cold CLI --type preserve (1.94s sample)</text>
-  <rect x="354" y="489" width="456" height="6" rx="3" fill="#181C28"/>
-  <rect x="354" y="487" width="160.1" height="10" rx="5" fill="url(#c3-bar-slate)"/>
-  <circle cx="514.1" cy="492" r="3.8" fill="#0B0D13" stroke="#7A8091" stroke-width="2"/>
-  <text x="892" y="496" text-anchor="end" class="m" font-size="12.6" font-weight="500" fill="#CBC6BE">7.02 s</text>
-  <rect x="906.0" y="480.0" width="148.0" height="23.0" rx="11.5" fill="#141824" stroke="#262D40" stroke-width="1"/>
-  <text x="980.0" y="494.7" text-anchor="middle" class="m" font-size="9.2" font-weight="600" fill="#CBC6BE">17.21 GiB peak</text>
+  <rect x="32.0" y="482.0" width="24.0" height="20.0" rx="10.0" fill="#141824" stroke="#262D40" stroke-width="1"/>
+  <text x="44.0" y="495.1" text-anchor="middle" class="m" font-size="9.0" font-weight="600" fill="#8E8980">07</text>
+  <text x="66" y="486" class="s" font-size="12.4" font-weight="500" fill="#F5F2EC">FLUX.2-Klein-4B · ed-cli BF16</text>
+  <text x="66" y="502.5" class="m" font-size="9.4" fill="#635F57">Cold CLI --type preserve (1.94s sample)</text>
+  <rect x="354" y="489.0" width="456" height="6" rx="3" fill="#181C28"/>
+  <rect x="354" y="487.0" width="160.1" height="10" rx="5" fill="url(#c3-bar-slate)"/>
+  <circle cx="514.1" cy="492.0" r="3.8" fill="#0B0D13" stroke="#7A8091" stroke-width="2"/>
+  <text x="892" y="495" text-anchor="end" class="m" font-size="12.4" font-weight="500" fill="#CBC6BE">7.02 s</text>
+  <rect x="906.0" y="480.5" width="148.0" height="23.0" rx="11.5" fill="#141824" stroke="#262D40" stroke-width="1"/>
+  <text x="980.0" y="495.2" text-anchor="middle" class="m" font-size="9.2" font-weight="600" fill="#CBC6BE">17.21 GiB peak</text>
   <line x1="28" y1="520" x2="1052" y2="520" stroke="#1E2434" stroke-width="0.9"/>
-  <rect x="32.0" y="537.0" width="24.0" height="20.0" rx="10.0" fill="#141824" stroke="#262D40" stroke-width="1"/>
-  <text x="44.0" y="550.1" text-anchor="middle" class="m" font-size="9.0" font-weight="600" fill="#8E8980">08</text>
-  <text x="66" y="543" class="s" font-size="12.8" font-weight="500" fill="#F5F2EC">FLUX.2-Klein-4B · sd-cli FlashAttn</text>
-  <text x="66" y="560" class="m" font-size="9.6" fill="#635F57">Cold CLI (4.45s sample)</text>
-  <rect x="354" y="545" width="456" height="6" rx="3" fill="#181C28"/>
-  <rect x="354" y="543" width="168.8" height="10" rx="5" fill="url(#c3-bar-slate)"/>
-  <circle cx="522.8" cy="548" r="3.8" fill="#0B0D13" stroke="#7A8091" stroke-width="2"/>
-  <text x="892" y="552" text-anchor="end" class="m" font-size="12.6" font-weight="500" fill="#CBC6BE">7.40 s</text>
-  <rect x="906.0" y="536.0" width="148.0" height="23.0" rx="11.5" fill="#141824" stroke="#262D40" stroke-width="1"/>
-  <text x="980.0" y="550.7" text-anchor="middle" class="m" font-size="9.2" font-weight="600" fill="#CBC6BE">12.36 GiB peak</text>
+  <rect x="32.0" y="538.0" width="24.0" height="20.0" rx="10.0" fill="#141824" stroke="#262D40" stroke-width="1"/>
+  <text x="44.0" y="551.1" text-anchor="middle" class="m" font-size="9.0" font-weight="600" fill="#8E8980">08</text>
+  <text x="66" y="542" class="s" font-size="12.4" font-weight="500" fill="#F5F2EC">FLUX.2-Klein-4B · sd-cli FlashAttn</text>
+  <text x="66" y="558.5" class="m" font-size="9.4" fill="#635F57">Cold CLI (4.45s sample)</text>
+  <rect x="354" y="545.0" width="456" height="6" rx="3" fill="#181C28"/>
+  <rect x="354" y="543.0" width="168.8" height="10" rx="5" fill="url(#c3-bar-slate)"/>
+  <circle cx="522.8" cy="548.0" r="3.8" fill="#0B0D13" stroke="#7A8091" stroke-width="2"/>
+  <text x="892" y="551" text-anchor="end" class="m" font-size="12.4" font-weight="500" fill="#CBC6BE">7.40 s</text>
+  <rect x="906.0" y="536.5" width="148.0" height="23.0" rx="11.5" fill="#141824" stroke="#262D40" stroke-width="1"/>
+  <text x="980.0" y="551.2" text-anchor="middle" class="m" font-size="9.2" font-weight="600" fill="#CBC6BE">12.36 GiB peak</text>
   <line x1="28" y1="576" x2="1052" y2="576" stroke="#1E2434" stroke-width="0.9"/>
-  <rect x="32.0" y="593.0" width="24.0" height="20.0" rx="10.0" fill="#141824" stroke="#262D40" stroke-width="1"/>
-  <text x="44.0" y="606.1" text-anchor="middle" class="m" font-size="9.0" font-weight="600" fill="#8E8980">09</text>
-  <text x="66" y="599" class="s" font-size="12.8" font-weight="500" fill="#F5F2EC">Z-Image-Turbo · sd-cli FlashAttn</text>
-  <text x="66" y="616" class="m" font-size="9.6" fill="#635F57">Cold CLI (13.03s sample vs 17.04s no-FA)</text>
-  <rect x="354" y="601" width="456" height="6" rx="3" fill="#181C28"/>
-  <rect x="354" y="599" width="364.9" height="10" rx="5" fill="url(#c3-bar-slate)"/>
-  <circle cx="718.9" cy="604" r="3.8" fill="#0B0D13" stroke="#7A8091" stroke-width="2"/>
-  <text x="892" y="608" text-anchor="end" class="m" font-size="12.6" font-weight="500" fill="#CBC6BE">16.01 s</text>
-  <rect x="906.0" y="592.0" width="148.0" height="23.0" rx="11.5" fill="#141824" stroke="#262D40" stroke-width="1"/>
-  <text x="980.0" y="606.7" text-anchor="middle" class="m" font-size="9.2" font-weight="600" fill="#CBC6BE">15.76 GiB peak</text>
+  <rect x="32.0" y="594.0" width="24.0" height="20.0" rx="10.0" fill="#141824" stroke="#262D40" stroke-width="1"/>
+  <text x="44.0" y="607.1" text-anchor="middle" class="m" font-size="9.0" font-weight="600" fill="#8E8980">09</text>
+  <text x="66" y="598" class="s" font-size="12.4" font-weight="500" fill="#F5F2EC">Z-Image-Turbo · sd-cli FlashAttn</text>
+  <text x="66" y="614.5" class="m" font-size="9.4" fill="#635F57">Cold CLI (13.03s sample vs 17.04s no-FA)</text>
+  <rect x="354" y="601.0" width="456" height="6" rx="3" fill="#181C28"/>
+  <rect x="354" y="599.0" width="364.9" height="10" rx="5" fill="url(#c3-bar-slate)"/>
+  <circle cx="718.9" cy="604.0" r="3.8" fill="#0B0D13" stroke="#7A8091" stroke-width="2"/>
+  <text x="892" y="607" text-anchor="end" class="m" font-size="12.4" font-weight="500" fill="#CBC6BE">16.01 s</text>
+  <rect x="906.0" y="592.5" width="148.0" height="23.0" rx="11.5" fill="#141824" stroke="#262D40" stroke-width="1"/>
+  <text x="980.0" y="607.2" text-anchor="middle" class="m" font-size="9.2" font-weight="600" fill="#CBC6BE">15.76 GiB peak</text>
 </svg>

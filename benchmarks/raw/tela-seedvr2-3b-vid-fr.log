@@ -1,0 +1,5 @@
+# id=tela-seedvr2-3b-vid-fr engine=tela v0.5.20 SeedVR2 3B (FR) model=seedvr2_3b_int8_convrot gpu=1
+# cmd=/srv/models/videogen-3090-lab/engines/tela-v0.5.20/bin/tela render -i /srv/models/videogen-3090-lab/outputs/upscale/input_h3_416x240_73f.mp4 --upscaler seedvr2:x2 -o /srv/models/videogen-3090-lab/outputs/upscale/tela_seedvr2_3b_fr_832x480.mp4
+model upscaler=/srv/models/videogen-3090-lab/models/tela/diffusion_models/seedvr2_3b_int8_convrot.safetensors [alias:seedvr2]
+[tela:perf] qkv_chunk=N/A quant_norm=N/A attn_gate=N/A swiglu_quant=N/A mlp_gate=N/A cuda_graph=N/A ref_cache=OFF text_evictions=0 heap_parks=0 streamed_blocks=0/32 overlap_encode=OFF enc=3.78s dit=1.95s vae=9.27s total=15.08s
+clip i=1/1 guide=/srv/models/videogen-3090-lab/outputs/upscale/input_h3_416x240_73f.mp4 out=/srv/models/videogen-3090-lab/outputs/upscale/tela_seedvr2_3b_fr_832x480.mp4 hit=0 encode_ms=3777.799485 sample_ms=1945.868873 decode_ms=9271.613086 s=15.672676

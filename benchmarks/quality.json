@@ -395,5 +395,329 @@
       "clip_score": 31.99,
       "laplacian_var": 713.6
     }
-  ]
+  ],
+  "upscalers": {
+    "videos": {
+      "lanczos_1664": {
+        "frames": 73,
+        "resolution": "1664x960",
+        "laplacian_var": 25.62,
+        "temporal_flicker": 0.92886,
+        "motion_energy": 0.07114,
+        "clip_score": 35.276,
+        "subject_consistency": 0.95143,
+        "file": "lanczos_1664x960.mp4"
+      },
+      "tela_relayvsr_auto": {
+        "frames": 73,
+        "resolution": "1664x960",
+        "laplacian_var": 62.21,
+        "temporal_flicker": 0.92581,
+        "motion_energy": 0.07419,
+        "clip_score": 35.641,
+        "subject_consistency": 0.94573,
+        "file": "tela_relayvsr_x2_auto.mp4"
+      },
+      "tela_relayvsr_3gb": {
+        "frames": 73,
+        "resolution": "1664x960",
+        "laplacian_var": 69.94,
+        "temporal_flicker": 0.92516,
+        "motion_energy": 0.07484,
+        "clip_score": 35.736,
+        "subject_consistency": 0.94527,
+        "file": "tela_relayvsr_x2_3gb.mp4"
+      },
+      "comfy_relayvsr": {
+        "frames": 73,
+        "resolution": "1664x960",
+        "laplacian_var": 69.99,
+        "temporal_flicker": 0.92556,
+        "motion_energy": 0.07444,
+        "clip_score": 35.863,
+        "subject_consistency": 0.94719,
+        "file": "comfy_relayvsr_x2_cold.mp4"
+      },
+      "tela_seedvr2_3b": {
+        "frames": 73,
+        "resolution": "1664x960",
+        "laplacian_var": 156.72,
+        "temporal_flicker": 0.91793,
+        "motion_energy": 0.08207,
+        "clip_score": 35.086,
+        "subject_consistency": 0.94637,
+        "file": "tela_seedvr2_3b_x2.mp4"
+      },
+      "comfy_seedvr2_3b": {
+        "frames": 73,
+        "resolution": "1664x960",
+        "laplacian_var": 145.97,
+        "temporal_flicker": 0.92031,
+        "motion_energy": 0.07969,
+        "clip_score": 35.711,
+        "subject_consistency": 0.94824,
+        "file": "comfy_seedvr2_3b_x2.mp4"
+      },
+      "realplksr_1664": {
+        "frames": 73,
+        "resolution": "1664x960",
+        "laplacian_var": 152.78,
+        "temporal_flicker": 0.92859,
+        "motion_energy": 0.07141,
+        "clip_score": 35.528,
+        "subject_consistency": 0.95375,
+        "file": "realplksr_1664x960.mp4"
+      },
+      "pulse2x_1664": {
+        "frames": 73,
+        "resolution": "1664x960",
+        "laplacian_var": 53.7,
+        "temporal_flicker": 0.92866,
+        "motion_energy": 0.07134,
+        "clip_score": 35.887,
+        "subject_consistency": 0.95066,
+        "file": "pulse2x_1664x960.mp4"
+      },
+      "tela_chained_h3_relayvsr": {
+        "frames": 73,
+        "resolution": "1664x960",
+        "laplacian_var": 71.08,
+        "temporal_flicker": 0.92513,
+        "motion_energy": 0.07487,
+        "clip_score": 35.844,
+        "subject_consistency": 0.94451,
+        "file": "tela_chained_h3_relayvsr_1664x960.mp4"
+      },
+      "lanczos_fr_832": {
+        "frames": 73,
+        "resolution": "832x480",
+        "laplacian_var": 58.82,
+        "temporal_flicker": 0.93118,
+        "motion_energy": 0.06882,
+        "clip_score": 33.81,
+        "subject_consistency": 0.95116,
+        "ssim": 0.94612,
+        "psnr_db": 34.997,
+        "vmaf": 84.533,
+        "lpips_alex": 0.14018,
+        "file": "lanczos_fr_832x480.mp4"
+      },
+      "tela_relayvsr_fr": {
+        "frames": 73,
+        "resolution": "832x480",
+        "laplacian_var": 136.95,
+        "temporal_flicker": 0.92766,
+        "motion_energy": 0.07234,
+        "clip_score": 34.441,
+        "subject_consistency": 0.93188,
+        "ssim": 0.92531,
+        "psnr_db": 32.134,
+        "vmaf": 78.87,
+        "lpips_alex": 0.12338,
+        "file": "tela_relayvsr_fr_832x480.mp4"
+      },
+      "tela_seedvr2_3b_fr": {
+        "frames": 73,
+        "resolution": "832x480",
+        "laplacian_var": 330.61,
+        "temporal_flicker": 0.91826,
+        "motion_energy": 0.08174,
+        "clip_score": 35.033,
+        "subject_consistency": 0.93483,
+        "ssim": 0.91145,
+        "psnr_db": 29.926,
+        "vmaf": 76.058,
+        "lpips_alex": 0.14078,
+        "file": "tela_seedvr2_3b_fr_832x480.mp4"
+      },
+      "realplksr_fr_832": {
+        "frames": 73,
+        "resolution": "832x480",
+        "laplacian_var": 300.02,
+        "temporal_flicker": 0.92994,
+        "motion_energy": 0.07006,
+        "clip_score": 34.69,
+        "subject_consistency": 0.95121,
+        "ssim": 0.9434,
+        "psnr_db": 33.295,
+        "vmaf": 89.149,
+        "lpips_alex": 0.11828,
+        "file": "realplksr_fr_832x480.mp4"
+      },
+      "pulse2x_fr_832": {
+        "frames": 73,
+        "resolution": "832x480",
+        "laplacian_var": 127.08,
+        "temporal_flicker": 0.93055,
+        "motion_energy": 0.06945,
+        "clip_score": 34.673,
+        "subject_consistency": 0.94711,
+        "ssim": 0.94436,
+        "psnr_db": 34.83,
+        "vmaf": 87.256,
+        "lpips_alex": 0.11247,
+        "file": "pulse2x_fr_832x480.mp4"
+      }
+    },
+    "images": {
+      "lanczos_2048": {
+        "resolution": "2048x2048",
+        "laplacian_var": 80.8,
+        "clip_score": 33.877,
+        "halo_p99_vs_lanczos": 0.0,
+        "file": "lanczos_2048.png"
+      },
+      "tela_relayvsr_2048": {
+        "resolution": "2048x2048",
+        "laplacian_var": 221.97,
+        "clip_score": 34.806,
+        "halo_p99_vs_lanczos": 62.0,
+        "file": "tela_img_relayvsr_2048.png"
+      },
+      "tela_relayvsr_2048_3gb": {
+        "resolution": "2048x2048",
+        "laplacian_var": 232.92,
+        "clip_score": 34.593,
+        "halo_p99_vs_lanczos": 64.667,
+        "file": "tela_img_relayvsr_2048_3gb.png"
+      },
+      "tela_seedvr2_2048": {
+        "resolution": "2048x2048",
+        "laplacian_var": 259.39,
+        "clip_score": 33.806,
+        "halo_p99_vs_lanczos": 58.333,
+        "file": "tela_img_seedvr2_3b_2048.png"
+      },
+      "comfy_seedvr2_2048": {
+        "resolution": "2048x2048",
+        "laplacian_var": 317.37,
+        "clip_score": 34.013,
+        "halo_p99_vs_lanczos": 60.0,
+        "file": "comfy_seedvr2_3b_2048.png"
+      },
+      "kandinsky_w4a8_2048": {
+        "resolution": "2048x2048",
+        "laplacian_var": 451.43,
+        "clip_score": 33.969,
+        "halo_p99_vs_lanczos": 45.0,
+        "file": "kandinsky_w4a8_2048.png"
+      },
+      "dat2_bf16_2048": {
+        "resolution": "2048x2048",
+        "laplacian_var": 287.11,
+        "clip_score": 34.212,
+        "halo_p99_vs_lanczos": 18.667,
+        "file": "dat2_2048.png"
+      },
+      "artegra_v6_dehalo_2048": {
+        "resolution": "2048x2048",
+        "laplacian_var": 440.55,
+        "clip_score": 34.101,
+        "halo_p99_vs_lanczos": 32.0,
+        "file": "artegra_v6_dehalo_2048.png"
+      },
+      "realplksr_2048": {
+        "resolution": "2048x2048",
+        "laplacian_var": 654.67,
+        "clip_score": 33.977,
+        "halo_p99_vs_lanczos": 41.0,
+        "file": "realplksr_2048.png"
+      },
+      "pulse2x_2048": {
+        "resolution": "2048x2048",
+        "laplacian_var": 320.1,
+        "clip_score": 33.704,
+        "halo_p99_vs_lanczos": 27.0,
+        "file": "pulse2x_2048.png"
+      },
+      "comfy_zimage_creative_2048": {
+        "resolution": "2048x2048",
+        "laplacian_var": 433.32,
+        "clip_score": 32.497,
+        "halo_p99_vs_lanczos": 46.0,
+        "file": "comfy_zimage_creative_2048_cold.png"
+      },
+      "lanczos_fr_1024": {
+        "resolution": "1024x1024",
+        "laplacian_var": 110.7,
+        "clip_score": 33.981,
+        "psnr_db": 31.892,
+        "ssim": 0.90392,
+        "lpips_alex": 0.21958,
+        "file": "lanczos_fr_1024.png"
+      },
+      "tela_relayvsr_fr_1024": {
+        "resolution": "1024x1024",
+        "laplacian_var": 397.24,
+        "clip_score": 33.354,
+        "psnr_db": 24.061,
+        "ssim": 0.76406,
+        "lpips_alex": 0.29568,
+        "file": "tela_img_relayvsr_1024_fr.png"
+      },
+      "tela_seedvr2_fr_1024": {
+        "resolution": "1024x1024",
+        "laplacian_var": 666.98,
+        "clip_score": 34.575,
+        "psnr_db": 24.03,
+        "ssim": 0.74049,
+        "lpips_alex": 0.34606,
+        "file": "tela_img_seedvr2_3b_1024_fr.png"
+      },
+      "kandinsky_w4a8_fr_1024": {
+        "resolution": "1024x1024",
+        "laplacian_var": 733.6,
+        "clip_score": 34.697,
+        "psnr_db": 27.328,
+        "ssim": 0.83206,
+        "lpips_alex": 0.18122,
+        "file": "kandinsky_w4a8_1024_fr.png"
+      },
+      "dat2_bf16_fr_1024": {
+        "resolution": "1024x1024",
+        "laplacian_var": 400.02,
+        "clip_score": 35.024,
+        "psnr_db": 32.017,
+        "ssim": 0.90289,
+        "lpips_alex": 0.09234,
+        "file": "dat2_1024_fr.png"
+      },
+      "artegra_v6_dehalo_fr_1024": {
+        "resolution": "1024x1024",
+        "laplacian_var": 528.75,
+        "clip_score": 34.807,
+        "psnr_db": 31.248,
+        "ssim": 0.90059,
+        "lpips_alex": 0.11444,
+        "file": "artegra_v6_dehalo_fr_1024.png"
+      },
+      "realplksr_fr_1024": {
+        "resolution": "1024x1024",
+        "laplacian_var": 789.42,
+        "clip_score": 34.756,
+        "psnr_db": 29.163,
+        "ssim": 0.86992,
+        "lpips_alex": 0.22332,
+        "file": "realplksr_1024_fr.png"
+      },
+      "pulse2x_fr_1024": {
+        "resolution": "1024x1024",
+        "laplacian_var": 445.57,
+        "clip_score": 34.773,
+        "psnr_db": 33.101,
+        "ssim": 0.92068,
+        "lpips_alex": 0.12155,
+        "file": "pulse2x_1024_fr.png"
+      },
+      "comfy_zimage_creative_fr_1024": {
+        "resolution": "1024x1024",
+        "laplacian_var": 553.82,
+        "clip_score": 33.615,
+        "psnr_db": 19.932,
+        "ssim": 0.50054,
+        "lpips_alex": 0.39706,
+        "file": "comfy_zimage_creative_fr_1024.png"
+      }
+    }
+  }
 }

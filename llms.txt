@@ -1,6 +1,6 @@
 # RTX 3090 Video & Image Generation Lab (`rtx3090-videogen-lab`)
 
-> Hardware-verified 12-stage video & image generation benchmark repository + implemented `runtime/` modules + perceptual quality audit on an isolated NVIDIA RTX 3090 (`sm_86`, 24 GiB VRAM, stock clocks) backed by AMD EPYC 7543 (64 threads) and 503 GiB DDR4 RAM. Built as a companion lab to `sayomiyori/qwen4-35b-a3b-lab` to select and architect the optimal media serving stack for the 3rd RTX 3090 GPU.
+> Hardware-verified 13-stage video, image generation, and upscaler benchmark repository + implemented `runtime/` modules + perceptual quality audit on an isolated NVIDIA RTX 3090 (`sm_86`, 24 GiB VRAM, stock clocks) backed by AMD EPYC 7543 (64 threads) and 503 GiB DDR4 RAM. Built as a companion lab to `sayomiyori/qwen4-35b-a3b-lab` to select and architect the optimal media serving stack for the 3rd RTX 3090 GPU.
 
 Repository: https://github.com/sayomiyori/rtx3090-videogen-lab
 Sibling LLM Lab: https://github.com/sayomiyori/qwen4-35b-a3b-lab
@@ -34,6 +34,10 @@ License: MIT
   - `tela` `6gb` stream matches full-VRAM `Spark+Tea` bit-for-bit (`SSIM 1.000`, `LPIPS 0.000`); `Spark+Tea` vs Dense: `SSIM 0.9032`, `PSNR 26.00 dB`, `LPIPS 0.1162`, `r3d18_cos_dist 0.0137`, `CLIP 35.25` (vs `34.85`).
   - `tela` `v0.5.20` Dense vs `v0.5.18` Dense: `SSIM 1.000`, `VMAF 99.97`, `LPIPS 0.000`.
   - Upstream issue opened for missing-`ffmpeg` fail-fast on `tela`: https://github.com/sfumato-ai/tela/issues/309.
+- **Video & 2D Image Upscalers (Stage 13, 30 GPU 1 runs + quality audit):**
+  - Fast Video `2x` (`832x480->1664x960` 73f+audio): `tela v0.5.20 --upscaler relayvsr:x2 --vram-budget 3gb` **4.38 s** (`2.20 GiB`, **5.9x** faster than cold ComfyUI `25.77 s`); chained after MiniMax-H3 gen **50.37 s** (`+3.24 s`).
+  - Pixel-faithful Video `2x`: `PULSE 2x FP16` **7.10 s** (`2.61 s` GPU, `0.85 GiB`, `VMAF 87.26`, best `LPIPS 0.1125 FR`); `4xNomosWebPhoto RealPLKSR` `22.89 s` (**best `VMAF 89.15 FR`**, `SSIM 0.9434`). `SeedVR2 3B INT8` in `tela` **57.47 s** vs ComfyUI `158.57 s` (**2.76x faster**).
+  - 2D Image `2x` (`1024->2048px`): `PULSE 2x` **0.10 s warm** (`0.56 GiB`, `PSNR 33.10 dB`); `Kandinsky ImageSR 2.0 W4A8-ConvRot` **9.10 s warm** (`7.43 GiB`, best 2D DiT `LPIPS 0.1812 FR`); `4xRealWebPhoto_v4_dat2` overflows to black `12 KB` PNG in `FP16`, fixed in native **`BF16`** (`16.64 s` warm, **best `LPIPS 0.0923 FR`**, **lowest `halo_p99 18.67`**); Artegra v6 `edge3f` Halo Reduction (`52.50 s` warm, `+35.86 s` CPU SciPy, `PSNR 31.25 FR`); ComfyUI `Z-Image-Turbo Creative` (`37.78 s` cold, `22.00 GiB`, generative restyle `PSNR 19.93 FR`).
 
 ## Quick Stack Verdict & Not Claimed
 
@@ -44,7 +48,8 @@ License: MIT
 
 - [English Overview](README.md)
 - [Russian Overview](README.ru.md)
-- [12-Stage Benchmark Log](docs/stages.md)
+- [13-Stage Benchmark Log](docs/stages.md)
+- [Video & 2D Upscalers (Stage 13)](docs/upscalers.md)
 - [Engines & Audited Repos](docs/engines.md)
 - [Borrow Matrix & `runtime/` Implementation](docs/borrow-matrix.md)
 - [Methodology & Test Rig](docs/methodology.md)

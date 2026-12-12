@@ -1,0 +1,321 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1150" viewBox="0 0 1080 1150" role="img" aria-label="RelayVSR, SeedVR2 3B INT8, PULSE 2x, RealPLKSR, Kandinsky ImageSR 2.0 W4A8, DAT-2 BF16, Z-Image-Turbo and Artegra v6 edge3f">
+  <title>Video &amp; 2D Image Upscaler Benchmarks on RTX 3090</title>
+  <desc>RelayVSR, SeedVR2 3B INT8, PULSE 2x, RealPLKSR, Kandinsky ImageSR 2.0 W4A8, DAT-2 BF16, Z-Image-Turbo and Artegra v6 edge3f</desc>
+  <style>
+    .s { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'IBM Plex Sans', Helvetica, Arial, sans-serif; }
+    .m { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
+  </style>
+  <defs>
+    <linearGradient id="c5-bg-canvas" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0D1018"/>
+      <stop offset="100%" stop-color="#080A0F"/>
+    </linearGradient>
+    <linearGradient id="c5-card-surface" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#141824"/>
+      <stop offset="100%" stop-color="#0B0D13"/>
+    </linearGradient>
+    <linearGradient id="c5-amber-card" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1B130E"/>
+      <stop offset="100%" stop-color="#0E0D10"/>
+    </linearGradient>
+    <linearGradient id="c5-teal-card" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0D191B"/>
+      <stop offset="100%" stop-color="#0B0E13"/>
+    </linearGradient>
+    <linearGradient id="c5-bar-amber" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#C2410C"/>
+      <stop offset="65%" stop-color="#F97316"/>
+      <stop offset="100%" stop-color="#FDBA74"/>
+    </linearGradient>
+    <linearGradient id="c5-bar-teal" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0F766E"/>
+      <stop offset="65%" stop-color="#14B8A6"/>
+      <stop offset="100%" stop-color="#5EEAD4"/>
+    </linearGradient>
+    <linearGradient id="c5-bar-slate" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#3A4050"/>
+      <stop offset="100%" stop-color="#767C8D"/>
+    </linearGradient>
+    <radialGradient id="c5-glow-amber" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#F97316" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#F97316" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="c5-glow-teal" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#14B8A6" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#14B8A6" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="c5-hatch-neutral" width="7" height="7" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#252C3E" stroke-width="1.5"/>
+    </pattern>
+    <pattern id="c5-hatch-amber" width="6" height="6" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#F97316" stroke-opacity="0.34" stroke-width="1.5"/>
+    </pattern>
+    <pattern id="c5-hatch-teal" width="6" height="6" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#14B8A6" stroke-opacity="0.32" stroke-width="1.5"/>
+    </pattern>
+    <pattern id="c5-dot-matrix" width="14" height="14" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.9" fill="#2A3245" fill-opacity="0.65"/>
+    </pattern>
+  </defs>
+  <rect width="1080" height="1150" rx="12" fill="url(#c5-bg-canvas)"/>
+  <rect x="0.5" y="0.5" width="1079" height="1149" rx="11.5" fill="none" stroke="#262D40" stroke-width="1"/>
+  <line x1="16" y1="1" x2="1064" y2="1" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="1"/>
+  <rect x="34" y="0" width="176" height="2" fill="url(#c5-bar-teal)"/>
+  <path d="M12.0 19.0 V12.0 H19.0 M1061.0 12.0 H1068.0 V19.0 M12.0 1131.0 V1138.0 H19.0 M1061.0 1138.0 H1068.0 V1131.0" fill="none" stroke="#2C3448" stroke-width="1.25" stroke-linecap="square"/>
+  <rect x="34" y="21" width="18" height="10" rx="2" fill="url(#c5-hatch-teal)" stroke="#115E59" stroke-width="0.8"/>
+  <text x="60" y="29.5" class="m" font-size="10.0" font-weight="600" letter-spacing="0.7" fill="#8E8980">BENCHMARK 05 // VIDEO &amp; 2D IMAGE UPSCALERS (GPU 1 · 2×)</text>
+  <rect x="700.0" y="18.0" width="114.0" height="20.0" rx="10.0" fill="#1D130D" stroke="#7C3D12" stroke-width="1"/>
+  <text x="757.0" y="31.0" text-anchor="middle" class="m" font-size="8.7" font-weight="500" fill="#FB923C">Speed / BF16 Fix</text>
+  <rect x="822.0" y="18.0" width="126.0" height="20.0" rx="10.0" fill="#0D1A1C" stroke="#115E59" stroke-width="1"/>
+  <text x="885.0" y="31.0" text-anchor="middle" class="m" font-size="8.7" font-weight="500" fill="#2DD4BF">Pareto / Quality</text>
+  <rect x="956.0" y="18.0" width="96.0" height="20.0" rx="10.0" fill="#141824" stroke="#262D40" stroke-width="1"/>
+  <text x="1004.0" y="31.0" text-anchor="middle" class="m" font-size="8.7" font-weight="500" fill="#CBC6BE">Reference</text>
+  <text x="34" y="59" class="s" font-size="19.5" font-weight="700" letter-spacing="-0.3" fill="#F5F2EC">Upscalers on RTX 3090: RelayVSR (4.38s), Kandinsky W4A8 (9.1s) &amp; DAT-2 BF16</text>
+  <text x="34" y="80" class="m" font-size="10.8" fill="#8E8980">Track A: 832×480→1664×960 73f+audio · Track B: 1024→2048px PNG · VMAF/LPIPS/CLIP/halo audited on GPU 1</text>
+  <line x1="24" y1="94" x2="1056" y2="94" stroke="#1E2434" stroke-width="1"/>
+  <rect x="34.0" y="108.0" width="250.0" height="20.0" rx="10.0" fill="#0D1A1C" stroke="#115E59" stroke-width="1"/>
+  <text x="159.0" y="121.1" text-anchor="middle" class="m" font-size="8.8" font-weight="600" fill="#2DD4BF">TRACK A · VIDEO 2× (73F, 1664×960)</text>
+  <text x="374" y="121" class="m" font-size="8.8" font-weight="600" letter-spacing="0.5" fill="#635F57">WALL-CLOCK SECONDS (0–160S SCALE)</text>
+  <text x="892" y="121" text-anchor="end" class="m" font-size="8.8" font-weight="600" letter-spacing="0.5" fill="#635F57">LATENCY</text>
+  <text x="980" y="121" text-anchor="middle" class="m" font-size="8.8" font-weight="600" letter-spacing="0.5" fill="#635F57">VRAM · ROLE</text>
+  <line x1="374.0" y1="146.0" x2="374.0" y2="566.0" stroke="#1E2434" stroke-width="1" stroke-dasharray="2 3"/>
+  <text x="374.0" y="585.0" text-anchor="middle" class="m" font-size="10" fill="#635F57">0s</text>
+  <line x1="483.0" y1="146.0" x2="483.0" y2="566.0" stroke="#1E2434" stroke-width="1" stroke-dasharray="2 3"/>
+  <text x="483.0" y="585.0" text-anchor="middle" class="m" font-size="10" fill="#635F57">40s</text>
+  <line x1="592.0" y1="146.0" x2="592.0" y2="566.0" stroke="#1E2434" stroke-width="1" stroke-dasharray="2 3"/>
+  <text x="592.0" y="585.0" text-anchor="middle" class="m" font-size="10" fill="#635F57">80s</text>
+  <line x1="701.0" y1="146.0" x2="701.0" y2="566.0" stroke="#1E2434" stroke-width="1" stroke-dasharray="2 3"/>
+  <text x="701.0" y="585.0" text-anchor="middle" class="m" font-size="10" fill="#635F57">120s</text>
+  <line x1="810.0" y1="146.0" x2="810.0" y2="566.0" stroke="#1E2434" stroke-width="1" stroke-dasharray="2 3"/>
+  <text x="810.0" y="585.0" text-anchor="middle" class="m" font-size="10" fill="#635F57">160s</text>
+  <line x1="374" y1="566.0" x2="810" y2="566.0" stroke="#262D40" stroke-width="1"/>
+  <rect x="24" y="153.0" width="1032" height="46" rx="7" fill="#0C1719" fill-opacity="0.72"/>
+  <rect x="32.0" y="166.0" width="24.0" height="20.0" rx="10.0" fill="#0D1B1D" stroke="#115E59" stroke-width="1"/>
+  <text x="44.0" y="179.2" text-anchor="middle" class="m" font-size="9.0" font-weight="600" fill="#2DD4BF">01</text>
+  <text x="66" y="172.0" class="s" font-size="12.4" font-weight="600" fill="#F5F2EC">RelayVSR x2 · tela (--vram-budget 3gb)</text>
+  <text x="66" y="188.5" class="m" font-size="9.4" fill="#8E8980">832x480-&gt;1664x960 73f+audio · CLIP 35.74 · 2.20G</text>
+  <rect x="374" y="173.0" width="436" height="6" rx="3" fill="#181C28"/>
+  <rect x="374" y="173.0" width="436" height="6" rx="3" fill="url(#c5-hatch-neutral)" fill-opacity="0.7"/>
+  <rect x="374" y="171.0" width="11.9" height="10" rx="5" fill="url(#c5-bar-teal)"/>
+  <circle cx="385.9" cy="176.0" r="6.5" fill="#14B8A6" fill-opacity="0.22"/>
+  <circle cx="385.9" cy="176.0" r="3.8" fill="#0B0D13" stroke="#5EEAD4" stroke-width="2"/>
+  <text x="892" y="181.0" text-anchor="end" class="m" font-size="12.4" font-weight="700" fill="#F5F2EC">4.38 s</text>
+  <rect x="906.0" y="164.5" width="148.0" height="23.0" rx="11.5" fill="#0D1C1E" stroke="#115E59" stroke-width="1"/>
+  <text x="980.0" y="179.2" text-anchor="middle" class="m" font-size="9.2" font-weight="600" fill="#2DD4BF">2.20 GiB · VSR fast</text>
+  <line x1="28" y1="202.0" x2="1052" y2="202.0" stroke="#1E2434" stroke-width="0.9"/>
+  <rect x="24" y="205.0" width="1032" height="46" rx="7" fill="#17110E" fill-opacity="0.72"/>
+  <rect x="32.0" y="218.0" width="24.0" height="20.0" rx="10.0" fill="#24160D" stroke="#7C3D12" stroke-width="1"/>
+  <text x="44.0" y="231.2" text-anchor="middle" class="m" font-size="9.0" font-weight="600" fill="#FB923C">02</text>
+  <text x="66" y="224.0" class="s" font-size="12.4" font-weight="600" fill="#F5F2EC">RelayVSR x2 · tela (auto VRAM)</text>
+  <text x="66" y="240.5" class="m" font-size="9.4" fill="#8E8980">1-step INT8-ConvRot + FlashVAE · CLIP 35.64</text>
+  <rect x="374" y="225.0" width="436" height="6" rx="3" fill="#181C28"/>
+  <rect x="374" y="225.0" width="436" height="6" rx="3" fill="url(#c5-hatch-neutral)" fill-opacity="0.7"/>
+  <rect x="374" y="223.0" width="12.5" height="10" rx="5" fill="url(#c5-bar-amber)"/>
+  <circle cx="386.5" cy="228.0" r="6.5" fill="#F97316" fill-opacity="0.22"/>
+  <circle cx="386.5" cy="228.0" r="3.8" fill="#0B0D13" stroke="#FDBA74" stroke-width="2"/>
+  <text x="892" y="233.0" text-anchor="end" class="m" font-size="12.4" font-weight="700" fill="#F5F2EC">4.60 s</text>
+  <rect x="906.0" y="216.5" width="148.0" height="23.0" rx="11.5" fill="#21150D" stroke="#7C3D12" stroke-width="1"/>
+  <text x="980.0" y="231.2" text-anchor="middle" class="m" font-size="9.2" font-weight="600" fill="#FB923C">5.56 GiB · 5.6x Comfy</text>
+  <line x1="28" y1="254.0" x2="1052" y2="254.0" stroke="#1E2434" stroke-width="0.9"/>
+  <rect x="24" y="257.0" width="1032" height="46" rx="7" fill="#0C1719" fill-opacity="0.72"/>
+  <rect x="32.0" y="270.0" width="24.0" height="20.0" rx="10.0" fill="#0D1B1D" stroke="#115E59" stroke-width="1"/>
+  <text x="44.0" y="283.1" text-anchor="middle" class="m" font-size="9.0" font-weight="600" fill="#2DD4BF">03</text>
+  <text x="66" y="276.0" class="s" font-size="12.4" font-weight="600" fill="#F5F2EC">PULSE 2x FP16 · Per-Frame CNN</text>
+  <text x="66" y="292.5" class="m" font-size="9.4" fill="#8E8980">2.61s GPU + mux · VMAF 87.26 · best video LPIPS 0.112</text>
+  <rect x="374" y="277.0" width="436" height="6" rx="3" fill="#181C28"/>
+  <rect x="374" y="277.0" width="436" height="6" rx="3" fill="url(#c5-hatch-neutral)" fill-opacity="0.7"/>
+  <rect x="374" y="275.0" width="19.3" height="10" rx="5" fill="url(#c5-bar-teal)"/>
+  <circle cx="393.3" cy="280.0" r="6.5" fill="#14B8A6" fill-opacity="0.22"/>
+  <circle cx="393.3" cy="280.0" r="3.8" fill="#0B0D13" stroke="#5EEAD4" stroke-width="2"/>
+  <text x="892" y="285.0" text-anchor="end" class="m" font-size="12.4" font-weight="700" fill="#F5F2EC">7.10 s</text>
+  <rect x="906.0" y="268.5" width="148.0" height="23.0" rx="11.5" fill="#0D1C1E" stroke="#115E59" stroke-width="1"/>
+  <text x="980.0" y="283.2" text-anchor="middle" class="m" font-size="9.2" font-weight="600" fill="#2DD4BF">0.85 GiB · best LPIPS</text>
+  <line x1="28" y1="306.0" x2="1052" y2="306.0" stroke="#1E2434" stroke-width="0.9"/>
+  <rect x="32.0" y="322.0" width="24.0" height="20.0" rx="10.0" fill="#141824" stroke="#262D40" stroke-width="1"/>
+  <text x="44.0" y="335.1" text-anchor="middle" class="m" font-size="9.0" font-weight="600" fill="#8E8980">04</text>
+  <text x="66" y="328.0" class="s" font-size="12.4" font-weight="500" fill="#F5F2EC">4xNomosWebPhoto · RealPLKSR FP16</text>
+  <text x="66" y="344.5" class="m" font-size="9.4" fill="#635F57">18.24s GPU · best VMAF 89.15 · SSIM 0.943 FR</text>
+  <rect x="374" y="329.0" width="436" height="6" rx="3" fill="#181C28"/>
+  <rect x="374" y="327.0" width="62.4" height="10" rx="5" fill="url(#c5-bar-slate)"/>
+  <circle cx="436.4" cy="332.0" r="3.8" fill="#0B0D13" stroke="#7A8091" stroke-width="2"/>
+  <text x="892" y="337.0" text-anchor="end" class="m" font-size="12.4" font-weight="500" fill="#CBC6BE">22.89 s</text>
+  <rect x="906.0" y="320.5" width="148.0" height="23.0" rx="11.5" fill="#141824" stroke="#262D40" stroke-width="1"/>
+  <text x="980.0" y="335.2" text-anchor="middle" class="m" font-size="9.2" font-weight="600" fill="#CBC6BE">1.84 GiB · best VMAF</text>
+  <line x1="28" y1="358.0" x2="1052" y2="358.0" stroke="#1E2434" stroke-width="0.9"/>
+  <rect x="32.0" y="374.0" width="24.0" height="20.0" rx="10.0" fill="#141824" stroke="#262D40" stroke-width="1"/>
+  <text x="44.0" y="387.1" text-anchor="middle" class="m" font-size="9.0" font-weight="600" fill="#8E8980">05</text>
+  <text x="66" y="380.0" class="s" font-size="12.4" font-weight="500" fill="#F5F2EC">RelayVSR x2 · ComfyUI+Sage (cold)</text>
+  <text x="66" y="396.5" class="m" font-size="9.4" fill="#635F57">CLIP 35.86 · Python/Comfy startup &amp; IPC 5.6x slower</text>
+  <rect x="374" y="381.0" width="436" height="6" rx="3" fill="#181C28"/>
+  <rect x="374" y="379.0" width="70.2" height="10" rx="5" fill="url(#c5-bar-slate)"/>
+  <circle cx="444.2" cy="384.0" r="3.8" fill="#0B0D13" stroke="#7A8091" stroke-width="2"/>
+  <text x="892" y="389.0" text-anchor="end" class="m" font-size="12.4" font-weight="500" fill="#CBC6BE">25.77 s</text>
+  <rect x="906.0" y="372.5" width="148.0" height="23.0" rx="11.5" fill="#141824" stroke="#262D40" stroke-width="1"/>
+  <text x="980.0" y="387.2" text-anchor="middle" class="m" font-size="9.2" font-weight="600" fill="#CBC6BE">7.58 GiB · CLIP 35.86</text>
+  <line x1="28" y1="410.0" x2="1052" y2="410.0" stroke="#1E2434" stroke-width="0.9"/>
+  <rect x="24" y="413.0" width="1032" height="46" rx="7" fill="#17110E" fill-opacity="0.72"/>
+  <rect x="32.0" y="426.0" width="24.0" height="20.0" rx="10.0" fill="#24160D" stroke="#7C3D12" stroke-width="1"/>
+  <text x="44.0" y="439.1" text-anchor="middle" class="m" font-size="9.0" font-weight="600" fill="#FB923C">06</text>
+  <text x="66" y="432.0" class="s" font-size="12.4" font-weight="600" fill="#F5F2EC">MiniMax-H3 + RelayVSR x2 (tela 1-CLI)</text>
+  <text x="66" y="448.5" class="m" font-size="9.4" fill="#8E8980">Full 832x480 73f gen + 1664x960 upscale in 1 command</text>
+  <rect x="374" y="433.0" width="436" height="6" rx="3" fill="#181C28"/>
+  <rect x="374" y="433.0" width="436" height="6" rx="3" fill="url(#c5-hatch-neutral)" fill-opacity="0.7"/>
+  <rect x="374" y="431.0" width="137.3" height="10" rx="5" fill="url(#c5-bar-amber)"/>
+  <circle cx="511.3" cy="436.0" r="6.5" fill="#F97316" fill-opacity="0.22"/>
+  <circle cx="511.3" cy="436.0" r="3.8" fill="#0B0D13" stroke="#FDBA74" stroke-width="2"/>
+  <text x="892" y="441.0" text-anchor="end" class="m" font-size="12.4" font-weight="700" fill="#F5F2EC">50.37 s</text>
+  <rect x="906.0" y="424.5" width="148.0" height="23.0" rx="11.5" fill="#21150D" stroke="#7C3D12" stroke-width="1"/>
+  <text x="980.0" y="439.2" text-anchor="middle" class="m" font-size="9.2" font-weight="600" fill="#FB923C">22.59 GiB · +3.2s only</text>
+  <line x1="28" y1="462.0" x2="1052" y2="462.0" stroke="#1E2434" stroke-width="0.9"/>
+  <rect x="32.0" y="478.0" width="24.0" height="20.0" rx="10.0" fill="#141824" stroke="#262D40" stroke-width="1"/>
+  <text x="44.0" y="491.1" text-anchor="middle" class="m" font-size="9.0" font-weight="600" fill="#8E8980">07</text>
+  <text x="66" y="484.0" class="s" font-size="12.4" font-weight="500" fill="#F5F2EC">SeedVR2 3B INT8 · tela CLI</text>
+  <text x="66" y="500.5" class="m" font-size="9.4" fill="#635F57">1-step 3B DiT · CLIP 35.03 FR · 2.76x vs ComfyUI</text>
+  <rect x="374" y="485.0" width="436" height="6" rx="3" fill="#181C28"/>
+  <rect x="374" y="483.0" width="156.6" height="10" rx="5" fill="url(#c5-bar-slate)"/>
+  <circle cx="530.6" cy="488.0" r="3.8" fill="#0B0D13" stroke="#7A8091" stroke-width="2"/>
+  <text x="892" y="493.0" text-anchor="end" class="m" font-size="12.4" font-weight="500" fill="#CBC6BE">57.47 s</text>
+  <rect x="906.0" y="476.5" width="148.0" height="23.0" rx="11.5" fill="#141824" stroke="#262D40" stroke-width="1"/>
+  <text x="980.0" y="491.2" text-anchor="middle" class="m" font-size="9.2" font-weight="600" fill="#CBC6BE">19.95 GiB · 2.76x fast</text>
+  <line x1="28" y1="514.0" x2="1052" y2="514.0" stroke="#1E2434" stroke-width="0.9"/>
+  <rect x="32.0" y="530.0" width="24.0" height="20.0" rx="10.0" fill="#141824" stroke="#262D40" stroke-width="1"/>
+  <text x="44.0" y="543.1" text-anchor="middle" class="m" font-size="9.0" font-weight="600" fill="#8E8980">08</text>
+  <text x="66" y="536.0" class="s" font-size="12.4" font-weight="500" fill="#F5F2EC">SeedVR2 3B INT8 · ComfyUI+Sage</text>
+  <text x="66" y="552.5" class="m" font-size="9.4" fill="#635F57">TemporalChunk auto + LAB color match · CLIP 35.71</text>
+  <rect x="374" y="537.0" width="436" height="6" rx="3" fill="#181C28"/>
+  <rect x="374" y="535.0" width="432.1" height="10" rx="5" fill="url(#c5-bar-slate)"/>
+  <circle cx="806.1" cy="540.0" r="3.8" fill="#0B0D13" stroke="#7A8091" stroke-width="2"/>
+  <text x="892" y="545.0" text-anchor="end" class="m" font-size="12.4" font-weight="500" fill="#CBC6BE">158.57 s</text>
+  <rect x="906.0" y="528.5" width="148.0" height="23.0" rx="11.5" fill="#141824" stroke="#262D40" stroke-width="1"/>
+  <text x="980.0" y="543.2" text-anchor="middle" class="m" font-size="9.2" font-weight="600" fill="#CBC6BE">17.42 GiB · baseline</text>
+  <line x1="24" y1="594" x2="1056" y2="594" stroke="#1E2434" stroke-width="1"/>
+  <rect x="34.0" y="602.0" width="260.0" height="20.0" rx="10.0" fill="#1D130D" stroke="#7C3D12" stroke-width="1"/>
+  <text x="164.0" y="615.1" text-anchor="middle" class="m" font-size="8.8" font-weight="600" fill="#FB923C">TRACK B · 2D IMAGE 2× (1024→2048 PNG)</text>
+  <text x="374" y="616" class="m" font-size="8.8" font-weight="600" letter-spacing="0.5" fill="#635F57">COMPUTE / CLI SECONDS (0–60S SCALE)</text>
+  <text x="892" y="616" text-anchor="end" class="m" font-size="8.8" font-weight="600" letter-spacing="0.5" fill="#635F57">TIME</text>
+  <text x="980" y="616" text-anchor="middle" class="m" font-size="8.8" font-weight="600" letter-spacing="0.5" fill="#635F57">VRAM · PROFILE</text>
+  <line x1="374.0" y1="632.0" x2="374.0" y2="1104.0" stroke="#1E2434" stroke-width="1" stroke-dasharray="2 3"/>
+  <text x="374.0" y="1123.0" text-anchor="middle" class="m" font-size="10" fill="#635F57">0s</text>
+  <line x1="483.0" y1="632.0" x2="483.0" y2="1104.0" stroke="#1E2434" stroke-width="1" stroke-dasharray="2 3"/>
+  <text x="483.0" y="1123.0" text-anchor="middle" class="m" font-size="10" fill="#635F57">15s</text>
+  <line x1="592.0" y1="632.0" x2="592.0" y2="1104.0" stroke="#1E2434" stroke-width="1" stroke-dasharray="2 3"/>
+  <text x="592.0" y="1123.0" text-anchor="middle" class="m" font-size="10" fill="#635F57">30s</text>
+  <line x1="701.0" y1="632.0" x2="701.0" y2="1104.0" stroke="#1E2434" stroke-width="1" stroke-dasharray="2 3"/>
+  <text x="701.0" y="1123.0" text-anchor="middle" class="m" font-size="10" fill="#635F57">45s</text>
+  <line x1="810.0" y1="632.0" x2="810.0" y2="1104.0" stroke="#1E2434" stroke-width="1" stroke-dasharray="2 3"/>
+  <text x="810.0" y="1123.0" text-anchor="middle" class="m" font-size="10" fill="#635F57">60s</text>
+  <line x1="374" y1="1104.0" x2="810" y2="1104.0" stroke="#262D40" stroke-width="1"/>
+  <rect x="24" y="639.0" width="1032" height="46" rx="7" fill="#0C1719" fill-opacity="0.72"/>
+  <rect x="32.0" y="652.0" width="24.0" height="20.0" rx="10.0" fill="#0D1B1D" stroke="#115E59" stroke-width="1"/>
+  <text x="44.0" y="665.1" text-anchor="middle" class="m" font-size="9.0" font-weight="600" fill="#2DD4BF">01</text>
+  <text x="66" y="658.0" class="s" font-size="12.4" font-weight="600" fill="#F5F2EC">PULSE 2x FP16 (warm GPU)</text>
+  <text x="66" y="674.5" class="m" font-size="9.4" fill="#8E8980">0.33s cold · PSNR 33.10 · LPIPS 0.122 FR · halo 27.0</text>
+  <rect x="374" y="659.0" width="436" height="6" rx="3" fill="#181C28"/>
+  <rect x="374" y="659.0" width="436" height="6" rx="3" fill="url(#c5-hatch-neutral)" fill-opacity="0.7"/>
+  <rect x="374" y="657.0" width="6.0" height="10" rx="5" fill="url(#c5-bar-teal)"/>
+  <circle cx="380.0" cy="662.0" r="6.5" fill="#14B8A6" fill-opacity="0.22"/>
+  <circle cx="380.0" cy="662.0" r="3.8" fill="#0B0D13" stroke="#5EEAD4" stroke-width="2"/>
+  <text x="892" y="667.0" text-anchor="end" class="m" font-size="12.4" font-weight="700" fill="#F5F2EC">0.10 s</text>
+  <rect x="906.0" y="650.5" width="148.0" height="23.0" rx="11.5" fill="#0D1C1E" stroke="#115E59" stroke-width="1"/>
+  <text x="980.0" y="665.2" text-anchor="middle" class="m" font-size="9.2" font-weight="600" fill="#2DD4BF">0.56 GiB · 0.10s warm</text>
+  <line x1="28" y1="688.0" x2="1052" y2="688.0" stroke="#1E2434" stroke-width="0.9"/>
+  <rect x="24" y="691.0" width="1032" height="46" rx="7" fill="#17110E" fill-opacity="0.72"/>
+  <rect x="32.0" y="704.0" width="24.0" height="20.0" rx="10.0" fill="#24160D" stroke="#7C3D12" stroke-width="1"/>
+  <text x="44.0" y="717.1" text-anchor="middle" class="m" font-size="9.0" font-weight="600" fill="#FB923C">02</text>
+  <text x="66" y="710.0" class="s" font-size="12.4" font-weight="600" fill="#F5F2EC">RelayVSR x2 · tela 3gb (cold CLI)</text>
+  <text x="66" y="726.5" class="m" font-size="9.4" fill="#8E8980">CLIP 34.59 · halo_p99 64.7 · smallest DiT footprint</text>
+  <rect x="374" y="711.0" width="436" height="6" rx="3" fill="#181C28"/>
+  <rect x="374" y="711.0" width="436" height="6" rx="3" fill="url(#c5-hatch-neutral)" fill-opacity="0.7"/>
+  <rect x="374" y="709.0" width="11.2" height="10" rx="5" fill="url(#c5-bar-amber)"/>
+  <circle cx="385.2" cy="714.0" r="6.5" fill="#F97316" fill-opacity="0.22"/>
+  <circle cx="385.2" cy="714.0" r="3.8" fill="#0B0D13" stroke="#FDBA74" stroke-width="2"/>
+  <text x="892" y="719.0" text-anchor="end" class="m" font-size="12.4" font-weight="700" fill="#F5F2EC">1.54 s</text>
+  <rect x="906.0" y="702.5" width="148.0" height="23.0" rx="11.5" fill="#21150D" stroke="#7C3D12" stroke-width="1"/>
+  <text x="980.0" y="717.2" text-anchor="middle" class="m" font-size="9.2" font-weight="600" fill="#FB923C">1.96 GiB · CLI cold</text>
+  <line x1="28" y1="740.0" x2="1052" y2="740.0" stroke="#1E2434" stroke-width="0.9"/>
+  <rect x="32.0" y="756.0" width="24.0" height="20.0" rx="10.0" fill="#141824" stroke="#262D40" stroke-width="1"/>
+  <text x="44.0" y="769.1" text-anchor="middle" class="m" font-size="9.0" font-weight="600" fill="#8E8980">03</text>
+  <text x="66" y="762.0" class="s" font-size="12.4" font-weight="500" fill="#F5F2EC">4xNomosWebPhoto RealPLKSR (warm GPU)</text>
+  <text x="66" y="778.5" class="m" font-size="9.4" fill="#635F57">1.89s cold · highest sharpness (Lap 654.7) · halo 41</text>
+  <rect x="374" y="763.0" width="436" height="6" rx="3" fill="#181C28"/>
+  <rect x="374" y="761.0" width="11.3" height="10" rx="5" fill="url(#c5-bar-slate)"/>
+  <circle cx="385.3" cy="766.0" r="3.8" fill="#0B0D13" stroke="#7A8091" stroke-width="2"/>
+  <text x="892" y="771.0" text-anchor="end" class="m" font-size="12.4" font-weight="500" fill="#CBC6BE">1.56 s</text>
+  <rect x="906.0" y="754.5" width="148.0" height="23.0" rx="11.5" fill="#141824" stroke="#262D40" stroke-width="1"/>
+  <text x="980.0" y="769.2" text-anchor="middle" class="m" font-size="9.2" font-weight="600" fill="#CBC6BE">1.08 GiB · crisp CNN</text>
+  <line x1="28" y1="792.0" x2="1052" y2="792.0" stroke="#1E2434" stroke-width="0.9"/>
+  <rect x="24" y="795.0" width="1032" height="46" rx="7" fill="#17110E" fill-opacity="0.72"/>
+  <rect x="32.0" y="808.0" width="24.0" height="20.0" rx="10.0" fill="#24160D" stroke="#7C3D12" stroke-width="1"/>
+  <text x="44.0" y="821.1" text-anchor="middle" class="m" font-size="9.0" font-weight="600" fill="#FB923C">04</text>
+  <text x="66" y="814.0" class="s" font-size="12.4" font-weight="600" fill="#F5F2EC">RelayVSR x2 · tela auto (cold CLI)</text>
+  <text x="66" y="830.5" class="m" font-size="9.4" fill="#8E8980">CLIP 34.81 · halo_p99 62.0 · fast diffusion SR</text>
+  <rect x="374" y="815.0" width="436" height="6" rx="3" fill="#181C28"/>
+  <rect x="374" y="815.0" width="436" height="6" rx="3" fill="url(#c5-hatch-neutral)" fill-opacity="0.7"/>
+  <rect x="374" y="813.0" width="12.3" height="10" rx="5" fill="url(#c5-bar-amber)"/>
+  <circle cx="386.3" cy="818.0" r="6.5" fill="#F97316" fill-opacity="0.22"/>
+  <circle cx="386.3" cy="818.0" r="3.8" fill="#0B0D13" stroke="#FDBA74" stroke-width="2"/>
+  <text x="892" y="823.0" text-anchor="end" class="m" font-size="12.4" font-weight="700" fill="#F5F2EC">1.69 s</text>
+  <rect x="906.0" y="806.5" width="148.0" height="23.0" rx="11.5" fill="#21150D" stroke="#7C3D12" stroke-width="1"/>
+  <text x="980.0" y="821.2" text-anchor="middle" class="m" font-size="9.2" font-weight="600" fill="#FB923C">5.32 GiB · CLI cold</text>
+  <line x1="28" y1="844.0" x2="1052" y2="844.0" stroke="#1E2434" stroke-width="0.9"/>
+  <rect x="32.0" y="860.0" width="24.0" height="20.0" rx="10.0" fill="#141824" stroke="#262D40" stroke-width="1"/>
+  <text x="44.0" y="873.1" text-anchor="middle" class="m" font-size="9.0" font-weight="600" fill="#8E8980">05</text>
+  <text x="66" y="866.0" class="s" font-size="12.4" font-weight="500" fill="#F5F2EC">SeedVR2 3B INT8 · tela CLI</text>
+  <text x="66" y="882.5" class="m" font-size="9.4" fill="#635F57">vs 8.13s ComfyUI · CLIP 34.58 FR · halo 58.3</text>
+  <rect x="374" y="867.0" width="436" height="6" rx="3" fill="#181C28"/>
+  <rect x="374" y="865.0" width="31.9" height="10" rx="5" fill="url(#c5-bar-slate)"/>
+  <circle cx="405.9" cy="870.0" r="3.8" fill="#0B0D13" stroke="#7A8091" stroke-width="2"/>
+  <text x="892" y="875.0" text-anchor="end" class="m" font-size="12.4" font-weight="500" fill="#CBC6BE">4.39 s</text>
+  <rect x="906.0" y="858.5" width="148.0" height="23.0" rx="11.5" fill="#141824" stroke="#262D40" stroke-width="1"/>
+  <text x="980.0" y="873.2" text-anchor="middle" class="m" font-size="9.2" font-weight="600" fill="#CBC6BE">4.97 GiB · 1.85x Comfy</text>
+  <line x1="28" y1="896.0" x2="1052" y2="896.0" stroke="#1E2434" stroke-width="0.9"/>
+  <rect x="24" y="899.0" width="1032" height="46" rx="7" fill="#0C1719" fill-opacity="0.72"/>
+  <rect x="32.0" y="912.0" width="24.0" height="20.0" rx="10.0" fill="#0D1B1D" stroke="#115E59" stroke-width="1"/>
+  <text x="44.0" y="925.1" text-anchor="middle" class="m" font-size="9.0" font-weight="600" fill="#2DD4BF">06</text>
+  <text x="66" y="918.0" class="s" font-size="12.4" font-weight="600" fill="#F5F2EC">Kandinsky ImageSR 2.0 W4A8 (warm GPU)</text>
+  <text x="66" y="934.5" class="m" font-size="9.4" fill="#8E8980">17.01s cold · best 2D DiT LPIPS 0.181 FR · SSIM 0.832</text>
+  <rect x="374" y="919.0" width="436" height="6" rx="3" fill="#181C28"/>
+  <rect x="374" y="919.0" width="436" height="6" rx="3" fill="url(#c5-hatch-neutral)" fill-opacity="0.7"/>
+  <rect x="374" y="917.0" width="66.1" height="10" rx="5" fill="url(#c5-bar-teal)"/>
+  <circle cx="440.1" cy="922.0" r="6.5" fill="#14B8A6" fill-opacity="0.22"/>
+  <circle cx="440.1" cy="922.0" r="3.8" fill="#0B0D13" stroke="#5EEAD4" stroke-width="2"/>
+  <text x="892" y="927.0" text-anchor="end" class="m" font-size="12.4" font-weight="700" fill="#F5F2EC">9.10 s</text>
+  <rect x="906.0" y="910.5" width="148.0" height="23.0" rx="11.5" fill="#0D1C1E" stroke="#115E59" stroke-width="1"/>
+  <text x="980.0" y="925.2" text-anchor="middle" class="m" font-size="9.2" font-weight="600" fill="#2DD4BF">7.43 GiB · best 2D DiT</text>
+  <line x1="28" y1="948.0" x2="1052" y2="948.0" stroke="#1E2434" stroke-width="0.9"/>
+  <rect x="24" y="951.0" width="1032" height="46" rx="7" fill="#17110E" fill-opacity="0.72"/>
+  <rect x="32.0" y="964.0" width="24.0" height="20.0" rx="10.0" fill="#24160D" stroke="#7C3D12" stroke-width="1"/>
+  <text x="44.0" y="977.1" text-anchor="middle" class="m" font-size="9.0" font-weight="600" fill="#FB923C">07</text>
+  <text x="66" y="970.0" class="s" font-size="12.4" font-weight="600" fill="#F5F2EC">4xRealWebPhoto DAT-2 BF16 (warm GPU)</text>
+  <text x="66" y="986.5" class="m" font-size="9.4" fill="#8E8980">FP16-&gt;NaN fix · best LPIPS 0.092 FR · lowest halo 18.7</text>
+  <rect x="374" y="971.0" width="436" height="6" rx="3" fill="#181C28"/>
+  <rect x="374" y="971.0" width="436" height="6" rx="3" fill="url(#c5-hatch-neutral)" fill-opacity="0.7"/>
+  <rect x="374" y="969.0" width="120.9" height="10" rx="5" fill="url(#c5-bar-amber)"/>
+  <circle cx="494.9" cy="974.0" r="6.5" fill="#F97316" fill-opacity="0.22"/>
+  <circle cx="494.9" cy="974.0" r="3.8" fill="#0B0D13" stroke="#FDBA74" stroke-width="2"/>
+  <text x="892" y="979.0" text-anchor="end" class="m" font-size="12.4" font-weight="700" fill="#F5F2EC">16.64 s</text>
+  <rect x="906.0" y="962.5" width="148.0" height="23.0" rx="11.5" fill="#21150D" stroke="#7C3D12" stroke-width="1"/>
+  <text x="980.0" y="977.2" text-anchor="middle" class="m" font-size="9.2" font-weight="600" fill="#FB923C">4.80 GiB · lowest halo</text>
+  <line x1="28" y1="1000.0" x2="1052" y2="1000.0" stroke="#1E2434" stroke-width="0.9"/>
+  <rect x="32.0" y="1016.0" width="24.0" height="20.0" rx="10.0" fill="#141824" stroke="#262D40" stroke-width="1"/>
+  <text x="44.0" y="1029.2" text-anchor="middle" class="m" font-size="9.0" font-weight="600" fill="#8E8980">08</text>
+  <text x="66" y="1022.0" class="s" font-size="12.4" font-weight="500" fill="#F5F2EC">Z-Image-Turbo Creative · Comfy (cold)</text>
+  <text x="66" y="1038.5" class="m" font-size="9.4" fill="#635F57">DAT-2 -&gt; 5-step denoise=0.33 · generative re-texture</text>
+  <rect x="374" y="1023.0" width="436" height="6" rx="3" fill="#181C28"/>
+  <rect x="374" y="1021.0" width="274.5" height="10" rx="5" fill="url(#c5-bar-slate)"/>
+  <circle cx="648.5" cy="1026.0" r="3.8" fill="#0B0D13" stroke="#7A8091" stroke-width="2"/>
+  <text x="892" y="1031.0" text-anchor="end" class="m" font-size="12.4" font-weight="500" fill="#CBC6BE">37.78 s</text>
+  <rect x="906.0" y="1014.5" width="148.0" height="23.0" rx="11.5" fill="#141824" stroke="#262D40" stroke-width="1"/>
+  <text x="980.0" y="1029.2" text-anchor="middle" class="m" font-size="9.2" font-weight="600" fill="#CBC6BE">22.00 GiB · creative</text>
+  <line x1="28" y1="1052.0" x2="1052" y2="1052.0" stroke="#1E2434" stroke-width="0.9"/>
+  <rect x="32.0" y="1068.0" width="24.0" height="20.0" rx="10.0" fill="#141824" stroke="#262D40" stroke-width="1"/>
+  <text x="44.0" y="1081.2" text-anchor="middle" class="m" font-size="9.0" font-weight="600" fill="#8E8980">09</text>
+  <text x="66" y="1074.0" class="s" font-size="12.4" font-weight="500" fill="#F5F2EC">Artegra v6 Stage-0 DAT-2 + edge3f (warm)</text>
+  <text x="66" y="1090.5" class="m" font-size="9.4" fill="#635F57">16.6s DAT-2 + 35.9s CPU v4_finish_halo · halo 32.0</text>
+  <rect x="374" y="1075.0" width="436" height="6" rx="3" fill="#181C28"/>
+  <rect x="374" y="1073.0" width="381.5" height="10" rx="5" fill="url(#c5-bar-slate)"/>
+  <circle cx="755.5" cy="1078.0" r="3.8" fill="#0B0D13" stroke="#7A8091" stroke-width="2"/>
+  <text x="892" y="1083.0" text-anchor="end" class="m" font-size="12.4" font-weight="500" fill="#CBC6BE">52.50 s</text>
+  <rect x="906.0" y="1066.5" width="148.0" height="23.0" rx="11.5" fill="#141824" stroke="#262D40" stroke-width="1"/>
+  <text x="980.0" y="1081.2" text-anchor="middle" class="m" font-size="9.2" font-weight="600" fill="#CBC6BE">4.80 GiB · edge clamp</text>
+</svg>

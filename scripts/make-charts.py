@@ -23,6 +23,7 @@ ROOT = Path(__file__).resolve().parent.parent
 RESULTS_PATH = ROOT / "benchmarks" / "results.json"
 ASSETS = ROOT / "assets"
 DASH = ASSETS / "dashboard"
+NAV = ASSETS / "nav"
 
 # Obsidian + Ember-Amber / Cyan-Teal architectural palette (GitHub Dark native)
 BG_DEEP = "#080A0F"
@@ -200,7 +201,7 @@ def make_hero(spec: dict) -> None:
         pill(378, 15, 134, 20, "RTX 3090 · SM_86", "#1D130D", ACCENT_DIM, ACCENT_HI, font_size=9.2),
         f'  <circle cx="706" cy="25" r="3.5" fill="{TEAL}" fill-opacity="0.25"/>',
         f'  <circle cx="706" cy="25" r="2" fill="{TEAL_HI}"/>',
-        f'  <text x="717" y="28.5" class="m" font-size="10.2" font-weight="500" fill="{SUB}">CUDA_VISIBLE_DEVICES=1 · 42 VERIFIED RUNS · DEC 2026</text>',
+        f'  <text x="717" y="28.5" class="m" font-size="10.2" font-weight="500" fill="{SUB}">CUDA_VISIBLE_DEVICES=1 · 72 VERIFIED RUNS · DEC 2026</text>',
     ])
 
     # Left editorial section (x=52..664, y=60..256)
@@ -483,6 +484,73 @@ def make_badges(spec: dict) -> None:
         (DASH / b["filename"]).write_text("\n".join(out) + "\n", encoding="utf-8")
 
 
+def _render_track_rows(
+    out: list[str],
+    rows: list[dict],
+    prefix: str,
+    y_start: float,
+    row_h: float,
+    x0: float,
+    x1: float,
+    vmax: float,
+    tick_step: int,
+    pill_fn,
+    w: int = 1080,
+) -> float:
+    """Render shared horizontal telemetry bars with axis gridlines and return bottom y."""
+    px = lambda v: x0 + (x1 - x0) * (v / vmax)
+    y_end = y_start + row_h * len(rows)
+
+    for tick in range(0, int(vmax) + 1, tick_step):
+        x = px(tick)
+        out.append(f'  <line x1="{x:.1f}" y1="{y_start - 4}" x2="{x:.1f}" y2="{y_end}" stroke="{HAIRLINE}" stroke-width="1" stroke-dasharray="2 3"/>')
+        out.append(f'  <text x="{x:.1f}" y="{y_end + 19}" text-anchor="middle" class="m" font-size="10" fill="{DIM}">{tick}s</text>')
+    out.append(f'  <line x1="{x0:.0f}" y1="{y_end}" x2="{x1:.0f}" y2="{y_end}" stroke="{STROKE}" stroke-width="1"/>')
+
+    for i, r in enumerate(rows):
+        y = y_start + i * row_h
+        tone = r.get("tone", "neutral")
+        is_hi = tone in ("accent", "teal")
+
+        if i > 0:
+            out.append(f'  <line x1="28" y1="{y}" x2="{w - 28}" y2="{y}" stroke="{HAIRLINE}" stroke-width="0.9"/>')
+        if tone == "accent":
+            out.append(f'  <rect x="24" y="{y + 3}" width="{w - 48}" height="{row_h - 6}" rx="7" fill="#17110E" fill-opacity="0.72"/>')
+        elif tone == "teal":
+            out.append(f'  <rect x="24" y="{y + 3}" width="{w - 48}" height="{row_h - 6}" rx="7" fill="#0C1719" fill-opacity="0.72"/>')
+
+        rank_fill = "#24160D" if tone == "accent" else ("#0D1B1D" if tone == "teal" else "#141824")
+        rank_stroke = ACCENT_DIM if tone == "accent" else (TEAL_DIM if tone == "teal" else STROKE)
+        rank_txt = ACCENT_HI if tone == "accent" else (TEAL_HI if tone == "teal" else MUTED)
+        out.append(pill(32, y + (row_h - 20) / 2, 24, 20, f"{i + 1:02d}", rank_fill, rank_stroke, rank_txt, font_size=9.0))
+
+        out.append(f'  <text x="66" y="{y + 22}" class="s" font-size="12.4" font-weight="{600 if is_hi else 500}" fill="{TEXT}">{esc(r["label"])}</text>')
+        out.append(f'  <text x="66" y="{y + 38.5}" class="m" font-size="9.4" fill="{MUTED if is_hi else DIM}">{esc(r["detail"])}</text>')
+
+        rail_y = y + (row_h - 10) / 2
+        bw = max(px(r["wall_s"]) - x0, 6.0)
+        bar_grad = f"url(#{prefix}-bar-amber)" if tone == "accent" else (f"url(#{prefix}-bar-teal)" if tone == "teal" else f"url(#{prefix}-bar-slate)")
+        node_c = ACCENT_SOFT if tone == "accent" else (TEAL_SOFT if tone == "teal" else SLATE)
+        halo_c = ACCENT if tone == "accent" else (TEAL if tone == "teal" else SLATE)
+
+        out.append(f'  <rect x="{x0:.0f}" y="{rail_y + 2}" width="{x1 - x0:.0f}" height="6" rx="3" fill="{TRACK}"/>')
+        if is_hi:
+            out.append(f'  <rect x="{x0:.0f}" y="{rail_y + 2}" width="{x1 - x0:.0f}" height="6" rx="3" fill="url(#{prefix}-hatch-neutral)" fill-opacity="0.7"/>')
+        out.append(f'  <rect x="{x0:.0f}" y="{rail_y}" width="{bw:.1f}" height="10" rx="5" fill="{bar_grad}"/>')
+        nx = min(x0 + bw, x1)
+        if is_hi:
+            out.append(f'  <circle cx="{nx:.1f}" cy="{rail_y + 5}" r="6.5" fill="{halo_c}" fill-opacity="0.22"/>')
+        out.append(f'  <circle cx="{nx:.1f}" cy="{rail_y + 5}" r="3.8" fill="{BG}" stroke="{node_c}" stroke-width="2"/>')
+
+        out.append(
+            f'  <text x="892" y="{y + 31}" text-anchor="end" class="m" font-size="12.4" font-weight="{700 if is_hi else 500}" fill="{TEXT if is_hi else SUB}">{r["wall_s"]:.2f} s</text>'
+        )
+        p_txt, p_bg, p_bd, p_tx = pill_fn(r)
+        out.append(pill(906, y + (row_h - 23) / 2, 148, 23, p_txt, p_bg, p_bd, p_tx, font_size=9.2))
+
+    return y_end
+
+
 def render_track_chart(
     filename: str,
     prefix: str,
@@ -503,14 +571,12 @@ def render_track_chart(
     H = PAD_T + ROW_H * len(rows) + BOT
     x0, x1 = 354.0, 810.0
     vmax = float(math.ceil((max(r["wall_s"] for r in rows) + max_pad) / round_to) * round_to)
-    px = lambda v: x0 + (x1 - x0) * (v / vmax)
 
     out = [
         svg_head(W, H, title, aria, rx=12, border=STROKE, prefix=prefix),
         f'  <line x1="16" y1="1" x2="{W - 16}" y2="1" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="1"/>',
         f'  <rect x="34" y="0" width="176" height="2" fill="url(#{prefix}-bar-amber)"/>',
         corner_ticks(12, 12, W - 24, H - 24, size=7, col="#2C3448"),
-        # Header metadata + legend
         f'  <rect x="34" y="21" width="18" height="10" rx="2" fill="url(#{prefix}-hatch-amber)" stroke="{ACCENT_DIM}" stroke-width="0.8"/>',
         f'  <text x="60" y="29.5" class="m" font-size="10.0" font-weight="600" letter-spacing="0.7" fill="{MUTED}">{esc(eyebrow)}</text>',
         pill(700, 18, 114, 20, legend_labels[0], "#1D130D", ACCENT_DIM, ACCENT_HI, font_size=8.7, weight=500),
@@ -519,64 +585,13 @@ def render_track_chart(
         f'  <text x="34" y="59" class="s" font-size="19.5" font-weight="700" letter-spacing="-0.3" fill="{TEXT}">{esc(title)}</text>',
         f'  <text x="34" y="80" class="m" font-size="10.8" fill="{MUTED}">{esc(subtitle)}</text>',
         f'  <line x1="24" y1="94" x2="{W - 24}" y2="94" stroke="{HAIRLINE}" stroke-width="1"/>',
-        # Column headers
         f'  <text x="34" y="114" class="m" font-size="8.8" font-weight="600" letter-spacing="0.5" fill="{DIM}">#</text>',
         f'  <text x="64" y="114" class="m" font-size="8.8" font-weight="600" letter-spacing="0.5" fill="{DIM}">ENGINE &amp; CONFIGURATION</text>',
         f'  <text x="{x0:.0f}" y="114" class="m" font-size="8.8" font-weight="600" letter-spacing="0.5" fill="{DIM}">WALL-CLOCK TELEMETRY (LOWER IS BETTER)</text>',
         f'  <text x="892" y="114" text-anchor="end" class="m" font-size="8.8" font-weight="600" letter-spacing="0.5" fill="{DIM}">LATENCY</text>',
         f'  <text x="980" y="114" text-anchor="middle" class="m" font-size="8.8" font-weight="600" letter-spacing="0.5" fill="{DIM}">{esc(header_col4)}</text>',
     ]
-
-    # Gridlines & axis ticks
-    for tick in range(0, int(vmax) + 1, tick_step):
-        x = px(tick)
-        out.append(f'  <line x1="{x:.1f}" y1="{PAD_T - 4}" x2="{x:.1f}" y2="{H - BOT}" stroke="{HAIRLINE}" stroke-width="1" stroke-dasharray="2 3"/>')
-        out.append(f'  <text x="{x:.1f}" y="{H - BOT + 22}" text-anchor="middle" class="m" font-size="10" fill="{DIM}">{tick}s</text>')
-    out.append(f'  <line x1="{x0:.0f}" y1="{H - BOT}" x2="{x1:.0f}" y2="{H - BOT}" stroke="{STROKE}" stroke-width="1"/>')
-
-    for i, r in enumerate(rows):
-        y = PAD_T + i * ROW_H
-        tone = r.get("tone", "neutral")
-        is_hi = tone in ("accent", "teal")
-
-        if i > 0:
-            out.append(f'  <line x1="28" y1="{y}" x2="{W - 28}" y2="{y}" stroke="{HAIRLINE}" stroke-width="0.9"/>')
-        if tone == "accent":
-            out.append(f'  <rect x="24" y="{y + 3}" width="{W - 48}" height="{ROW_H - 6}" rx="7" fill="#17110E" fill-opacity="0.72"/>')
-        elif tone == "teal":
-            out.append(f'  <rect x="24" y="{y + 3}" width="{W - 48}" height="{ROW_H - 6}" rx="7" fill="#0C1719" fill-opacity="0.72"/>')
-
-        rank_fill = "#24160D" if tone == "accent" else ("#0D1B1D" if tone == "teal" else "#141824")
-        rank_stroke = ACCENT_DIM if tone == "accent" else (TEAL_DIM if tone == "teal" else STROKE)
-        rank_txt = ACCENT_HI if tone == "accent" else (TEAL_HI if tone == "teal" else MUTED)
-        out.append(pill(32, y + 17, 24, 20, f"{i + 1:02d}", rank_fill, rank_stroke, rank_txt, font_size=9.0))
-
-        out.append(f'  <text x="66" y="{y + 23}" class="s" font-size="12.8" font-weight="{600 if is_hi else 500}" fill="{TEXT}">{esc(r["label"])}</text>')
-        out.append(f'  <text x="66" y="{y + 40}" class="m" font-size="9.6" fill="{MUTED if is_hi else DIM}">{esc(r["detail"])}</text>')
-
-        # Capsule telemetry rail + gradient bar + terminal beacon
-        rail_y = y + 23
-        bw = max(px(r["wall_s"]) - x0, 6.0)
-        bar_grad = f"url(#{prefix}-bar-amber)" if tone == "accent" else (f"url(#{prefix}-bar-teal)" if tone == "teal" else f"url(#{prefix}-bar-slate)")
-        node_c = ACCENT_SOFT if tone == "accent" else (TEAL_SOFT if tone == "teal" else SLATE)
-        halo_c = ACCENT if tone == "accent" else (TEAL if tone == "teal" else SLATE)
-
-        out.append(f'  <rect x="{x0:.0f}" y="{rail_y + 2}" width="{x1 - x0:.0f}" height="6" rx="3" fill="{TRACK}"/>')
-        if is_hi:
-            out.append(f'  <rect x="{x0:.0f}" y="{rail_y + 2}" width="{x1 - x0:.0f}" height="6" rx="3" fill="url(#{prefix}-hatch-neutral)" fill-opacity="0.7"/>')
-        out.append(f'  <rect x="{x0:.0f}" y="{rail_y}" width="{bw:.1f}" height="10" rx="5" fill="{bar_grad}"/>')
-        nx = min(x0 + bw, x1)
-        if is_hi:
-            out.append(f'  <circle cx="{nx:.1f}" cy="{rail_y + 5}" r="6.5" fill="{halo_c}" fill-opacity="0.22"/>')
-        out.append(f'  <circle cx="{nx:.1f}" cy="{rail_y + 5}" r="3.8" fill="{BG}" stroke="{node_c}" stroke-width="2"/>')
-
-        # Right-aligned tabular latency + aligned pill chip
-        out.append(
-            f'  <text x="892" y="{y + 32}" text-anchor="end" class="m" font-size="12.6" font-weight="{700 if is_hi else 500}" fill="{TEXT if is_hi else SUB}">{r["wall_s"]:.2f} s</text>'
-        )
-        p_txt, p_bg, p_bd, p_tx = pill_fn(r)
-        out.append(pill(906, y + 16, 148, 23, p_txt, p_bg, p_bd, p_tx, font_size=9.2))
-
+    _render_track_rows(out, rows, prefix, PAD_T, ROW_H, x0, x1, vmax, tick_step, pill_fn, w=W)
     out.append("</svg>")
     (DASH / filename).write_text("\n".join(out) + "\n", encoding="utf-8")
 
@@ -752,15 +767,150 @@ def chart_pareto(spec: dict) -> None:
     (DASH / "chart-vram-pareto.svg").write_text("\n".join(out) + "\n", encoding="utf-8")
 
 
+def chart_upscalers(spec: dict) -> None:
+    v_rows = spec.get("upscalers_video", [])
+    i_rows = spec.get("upscalers_image", [])
+    if not v_rows or not i_rows:
+        return
+    W, ROW_H = 1080, 52
+    x0, x1 = 374.0, 810.0
+    v_start = 150.0
+    v_end = v_start + ROW_H * len(v_rows)
+    i_hdr = v_end + 48.0
+    i_start = i_hdr + 22.0
+    H = int(i_start + ROW_H * len(i_rows) + 46)
+    v_vmax = 160.0
+    i_vmax = 60.0
+    p_fn = lambda r: (str(r["note"]), *_pill_style(r.get("tone", "neutral")))
+
+    out = [
+        svg_head(
+            W,
+            H,
+            "Video & 2D Image Upscaler Benchmarks on RTX 3090",
+            "RelayVSR, SeedVR2 3B INT8, PULSE 2x, RealPLKSR, Kandinsky ImageSR 2.0 W4A8, DAT-2 BF16, Z-Image-Turbo and Artegra v6 edge3f",
+            rx=12,
+            border=STROKE,
+            prefix="c5",
+        ),
+        f'  <line x1="16" y1="1" x2="{W - 16}" y2="1" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="1"/>',
+        f'  <rect x="34" y="0" width="176" height="2" fill="url(#c5-bar-teal)"/>',
+        corner_ticks(12, 12, W - 24, H - 24, size=7, col="#2C3448"),
+        '  <rect x="34" y="21" width="18" height="10" rx="2" fill="url(#c5-hatch-teal)" stroke="#115E59" stroke-width="0.8"/>',
+        f'  <text x="60" y="29.5" class="m" font-size="10.0" font-weight="600" letter-spacing="0.7" fill="{MUTED}">BENCHMARK 05 // VIDEO &amp; 2D IMAGE UPSCALERS (GPU 1 · 2×)</text>',
+        pill(700, 18, 114, 20, "Speed / BF16 Fix", "#1D130D", ACCENT_DIM, ACCENT_HI, font_size=8.7, weight=500),
+        pill(822, 18, 126, 20, "Pareto / Quality", "#0D1A1C", TEAL_DIM, TEAL_HI, font_size=8.7, weight=500),
+        pill(956, 18, 96, 20, "Reference", "#141824", STROKE, SUB, font_size=8.7, weight=500),
+        f'  <text x="34" y="59" class="s" font-size="19.5" font-weight="700" letter-spacing="-0.3" fill="{TEXT}">Upscalers on RTX 3090: RelayVSR (4.38s), Kandinsky W4A8 (9.1s) &amp; DAT-2 BF16</text>',
+        f'  <text x="34" y="80" class="m" font-size="10.8" fill="{MUTED}">Track A: 832×480→1664×960 73f+audio · Track B: 1024→2048px PNG · VMAF/LPIPS/CLIP/halo audited on GPU 1</text>',
+        f'  <line x1="24" y1="94" x2="{W - 24}" y2="94" stroke="{HAIRLINE}" stroke-width="1"/>',
+        pill(34, 108, 250, 20, "TRACK A · VIDEO 2× (73F, 1664×960)", "#0D1A1C", TEAL_DIM, TEAL_HI, font_size=8.8, weight=600),
+        f'  <text x="{x0:.0f}" y="121" class="m" font-size="8.8" font-weight="600" letter-spacing="0.5" fill="{DIM}">WALL-CLOCK SECONDS (0–160S SCALE)</text>',
+        f'  <text x="892" y="121" text-anchor="end" class="m" font-size="8.8" font-weight="600" letter-spacing="0.5" fill="{DIM}">LATENCY</text>',
+        f'  <text x="980" y="121" text-anchor="middle" class="m" font-size="8.8" font-weight="600" letter-spacing="0.5" fill="{DIM}">VRAM · ROLE</text>',
+    ]
+    _render_track_rows(out, v_rows, "c5", v_start, ROW_H, x0, x1, v_vmax, 40, p_fn, w=W)
+
+    out.extend([
+        f'  <line x1="24" y1="{v_end + 28:.0f}" x2="{W - 24}" y2="{v_end + 28:.0f}" stroke="{HAIRLINE}" stroke-width="1"/>',
+        pill(34, i_hdr - 12, 260, 20, "TRACK B · 2D IMAGE 2× (1024→2048 PNG)", "#1D130D", ACCENT_DIM, ACCENT_HI, font_size=8.8, weight=600),
+        f'  <text x="{x0:.0f}" y="{i_hdr + 2:.0f}" class="m" font-size="8.8" font-weight="600" letter-spacing="0.5" fill="{DIM}">COMPUTE / CLI SECONDS (0–60S SCALE)</text>',
+        f'  <text x="892" y="{i_hdr + 2:.0f}" text-anchor="end" class="m" font-size="8.8" font-weight="600" letter-spacing="0.5" fill="{DIM}">TIME</text>',
+        f'  <text x="980" y="{i_hdr + 2:.0f}" text-anchor="middle" class="m" font-size="8.8" font-weight="600" letter-spacing="0.5" fill="{DIM}">VRAM · PROFILE</text>',
+    ])
+    _render_track_rows(out, i_rows, "c5", i_start, ROW_H, x0, x1, i_vmax, 15, p_fn, w=W)
+
+    out.append("</svg>")
+    (DASH / "chart-upscalers-3090.svg").write_text("\n".join(out) + "\n", encoding="utf-8")
+
+
+def make_nav_pills() -> None:
+    """Two-tone flat-square SVG hyperlink pills styled after 3x3090-ai-lab in obsidian/amber/teal."""
+    NAV.mkdir(parents=True, exist_ok=True)
+    tones = {
+        "amber": ("#0B0E16", "#C2410C", "#F97316", "#FFF7ED"),
+        "teal": ("#0B0E16", "#0F766E", "#14B8A6", "#F0FDFA"),
+        "slate": ("#0B0E16", "#1B2130", "#30384E", "#E6E1D8"),
+        "dim": ("#0B0E16", "#131722", "#262D40", "#CBC6BE"),
+    }
+
+    def text_w(s: str) -> float:
+        return sum(7.2 if ord(ch) > 127 else 6.45 for ch in s)
+
+    specs = [
+        # Language & top doc pills (EN)
+        ("lang-en-on", "LANG", "English", "amber"),
+        ("lang-ru-link", "LANG", "Русский", "dim"),
+        ("doc-matrix-en", "DOCS", "Borrow Matrix", "teal"),
+        ("doc-stages-en", "LOG", "13 Stages", "slate"),
+        ("doc-engines-en", "STACK", "Engines", "amber"),
+        ("doc-upscalers-en", "VSR/ISR", "Upscalers", "teal"),
+        ("doc-setup-en", "CLI", "Setup", "slate"),
+        ("doc-faq-en", "HELP", "FAQ", "dim"),
+        ("doc-llms", "AGENT", "llms.txt", "dim"),
+        ("lab-qwen", "SISTER", "qwen4-35b-a3b-lab", "amber"),
+        # Language & top doc pills (RU)
+        ("lang-en-link", "LANG", "English", "dim"),
+        ("lang-ru-on", "ЯЗЫК", "Русский", "amber"),
+        ("doc-matrix-ru", "МАТРИЦА", "Заимствования", "teal"),
+        ("doc-stages-ru", "ЛОГ", "13 этапов", "slate"),
+        ("doc-engines-ru", "СТЕК", "Движки", "amber"),
+        ("doc-upscalers-ru", "АПСКЕЙЛ", "Апскейлеры", "teal"),
+        ("doc-setup-ru", "CLI", "Запуск", "slate"),
+        ("doc-faq-ru", "СПРАВКА", "FAQ", "dim"),
+        # Section quick-jump pills (EN)
+        ("sec-tldr-en", "#", "TL;DR", "amber"),
+        ("sec-bench-en", "#", "Benchmarks", "slate"),
+        ("sec-upscalers-en", "#", "Upscalers", "teal"),
+        ("sec-stack-en", "#", "3rd GPU Stack", "slate"),
+        ("sec-borrow-en", "#", "What to Borrow", "dim"),
+        ("sec-rig-en", "#", "Rig Topology", "dim"),
+        ("sec-caveats-en", "#", "Caveats", "dim"),
+        ("sec-repro-en", "#", "Reproduce", "dim"),
+        ("sec-docs-en", "#", "Docs", "dim"),
+        # Section quick-jump pills (RU)
+        ("sec-tldr-ru", "#", "Кратко", "amber"),
+        ("sec-bench-ru", "#", "Замеры", "slate"),
+        ("sec-upscalers-ru", "#", "Апскейлеры", "teal"),
+        ("sec-stack-ru", "#", "Стек 3-й карты", "slate"),
+        ("sec-borrow-ru", "#", "Что заимствуем", "dim"),
+        ("sec-rig-ru", "#", "Стенд", "dim"),
+        ("sec-caveats-ru", "#", "Оговорки", "dim"),
+        ("sec-repro-ru", "#", "Документы", "dim"),
+    ]
+    H = 22
+    for name, left, right, tone in specs:
+        l_bg, r_bg, bd, r_tx = tones[tone]
+        lw = round(text_w(left) + 14.0)
+        rw = round(text_w(right) + 16.0)
+        W = lw + rw
+        svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="{esc(left)}: {esc(right)}">
+{STYLE}
+  <clipPath id="cp"><rect width="{W}" height="{H}" rx="4"/></clipPath>
+  <g clip-path="url(#cp)">
+    <rect width="{lw}" height="{H}" fill="{l_bg}"/>
+    <rect x="{lw}" width="{rw}" height="{H}" fill="{r_bg}"/>
+    <line x1="{lw}" y1="0" x2="{lw}" y2="{H}" stroke="{bd}" stroke-opacity="0.6" stroke-width="1"/>
+  </g>
+  <rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="3.5" fill="none" stroke="{bd}" stroke-opacity="0.75" stroke-width="1"/>
+  <text x="{lw / 2:.1f}" y="14.5" text-anchor="middle" class="m" font-size="9.5" font-weight="600" fill="{SUB}">{esc(left)}</text>
+  <text x="{lw + rw / 2:.1f}" y="14.5" text-anchor="middle" class="s" font-size="10.5" font-weight="600" fill="{r_tx}">{esc(right)}</text>
+</svg>
+"""
+        (NAV / f"{name}.svg").write_text(svg, encoding="utf-8")
+
+
 def main() -> None:
     spec = load_dashboard_spec()
     make_hero(spec)
     make_badges(spec)
+    make_nav_pills()
     chart_minimax(spec)
     chart_wan22(spec)
     chart_imagegen(spec)
     chart_pareto(spec)
-    generated = [ASSETS / "hero-banner.svg", *sorted(DASH.glob("*.svg"))]
+    chart_upscalers(spec)
+    generated = [ASSETS / "hero-banner.svg", *sorted(DASH.glob("*.svg")), *sorted(NAV.glob("*.svg"))]
     for f in generated:
         print(f"{f.relative_to(ROOT)}: {f.stat().st_size:,} bytes")
 

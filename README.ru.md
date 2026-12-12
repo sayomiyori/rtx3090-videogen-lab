@@ -3,16 +3,24 @@
 <img src="assets/hero-banner.svg" alt="rtx3090-videogen-lab — Замеры генерации видео и изображений на RTX 3090 sm_86" width="100%" />
 
 <p>
-  <a href="README.md">English</a> ·
-  <strong>Русский</strong>
-  &nbsp;&nbsp;|&nbsp;&nbsp;
-  <a href="docs/borrow-matrix.md">Матрица заимствований</a> ·
-  <a href="docs/stages.md">Лог 12 этапов</a> ·
-  <a href="docs/engines.md">Движки</a> ·
-  <a href="docs/setup.md">Запуск</a> ·
-  <a href="docs/faq.md">FAQ</a> ·
-  <a href="llms.txt"><code>llms.txt</code></a> ·
-  <a href="https://github.com/sayomiyori/qwen4-35b-a3b-lab">qwen4-35b-a3b-lab</a>
+  <a href="README.md"><img src="assets/nav/lang-en-link.svg" height="22" alt="English" /></a>
+  <img src="assets/nav/lang-ru-on.svg" height="22" alt="Язык: Русский" />
+  <a href="docs/borrow-matrix.md"><img src="assets/nav/doc-matrix-ru.svg" height="22" alt="Матрица заимствований" /></a>
+  <a href="docs/stages.md"><img src="assets/nav/doc-stages-ru.svg" height="22" alt="Лог 13 этапов" /></a>
+  <a href="docs/engines.md"><img src="assets/nav/doc-engines-ru.svg" height="22" alt="Движки" /></a>
+  <a href="docs/upscalers.md"><img src="assets/nav/doc-upscalers-ru.svg" height="22" alt="Апскейлеры" /></a>
+  <a href="docs/setup.md"><img src="assets/nav/doc-setup-ru.svg" height="22" alt="Запуск" /></a>
+  <a href="docs/faq.md"><img src="assets/nav/doc-faq-ru.svg" height="22" alt="FAQ" /></a>
+  <a href="llms.txt"><img src="assets/nav/doc-llms.svg" height="22" alt="llms.txt" /></a>
+  <a href="https://github.com/sayomiyori/qwen4-35b-a3b-lab"><img src="assets/nav/lab-qwen.svg" height="22" alt="qwen4-35b-a3b-lab" /></a>
+</p>
+
+<p>
+  <a href="https://github.com/sayomiyori/rtx3090-videogen-lab/stargazers"><img src="https://img.shields.io/github/stars/sayomiyori/rtx3090-videogen-lab?style=flat-square&logo=github&color=C2410C&labelColor=0B0E16" alt="GitHub Stars" /></a>
+  <a href="https://github.com/sayomiyori/rtx3090-videogen-lab/commits/main"><img src="https://img.shields.io/github/last-commit/sayomiyori/rtx3090-videogen-lab?style=flat-square&logo=git&color=0F766E&labelColor=0B0E16" alt="Last Commit" /></a>
+  <img src="https://img.shields.io/badge/GPU%201-RTX%203090%2024%20GiB%20sm__86-C2410C?style=flat-square&logo=nvidia&logoColor=FB923C&labelColor=0B0E16" alt="GPU 1 RTX 3090 24 GiB sm_86" />
+  <img src="https://img.shields.io/badge/tela-v0.5.20%205.83x-EA580C?style=flat-square&labelColor=0B0E16" alt="tela v0.5.20 5.83x" />
+  <img src="https://img.shields.io/badge/PCIe%20Stream-5.43%20GiB%20(0%25%20loss)-0F766E?style=flat-square&labelColor=0B0E16" alt="PCIe Stream 5.43 GiB" />
 </p>
 
 <p>
@@ -24,17 +32,18 @@
 <p>
   <a href="assets/dashboard/badge-imagegen-warm.svg"><img src="assets/dashboard/badge-imagegen-warm.svg" alt="2.51 с на прогретом сервере 1024x1024 FLUX.2-Klein-4B (ComfyUI+SageAttention)" width="32.5%" /></a>&nbsp;
   <a href="assets/dashboard/badge-warm-encode.svg"><img src="assets/dashboard/badge-warm-encode.svg" alt="0.00 с дисковый BlobStore промпта в tela v0.5.20 и 0.62 с pinned TE" width="32.5%" /></a>&nbsp;
-  <a href="assets/dashboard/badge-engines-tested.svg"><img src="assets/dashboard/badge-engines-tested.svg" alt="42 замеренных прогона на GPU 1 по 7 движкам, модулям runtime/ и метрикам качества" width="32.5%" /></a>
+  <a href="assets/dashboard/badge-engines-tested.svg"><img src="assets/dashboard/badge-engines-tested.svg" alt="72 замеренных прогона на GPU 1 по 7 движкам, 6 апскейлерам, модулям runtime/ и метрикам качества" width="32.5%" /></a>
 </p>
 
 <p>
-  <a href="#кратко">Кратко</a> ·
-  <a href="#замеры">Замеры</a> ·
-  <a href="#выбор-стека-под-3-ю-карту">Стек под 3-ю карту</a> ·
-  <a href="#что-заимствуем-и-модули-runtime">Что заимствуем</a> ·
-  <a href="#топология-стенда">Стенд</a> ·
-  <a href="#оговорки">Оговорки</a> ·
-  <a href="#как-воспроизвести-и-документация">Документы</a>
+  <a href="#кратко"><img src="assets/nav/sec-tldr-ru.svg" height="22" alt="Кратко" /></a>
+  <a href="#замеры"><img src="assets/nav/sec-bench-ru.svg" height="22" alt="Замеры" /></a>
+  <a href="#апскейлеры"><img src="assets/nav/sec-upscalers-ru.svg" height="22" alt="Апскейлеры" /></a>
+  <a href="#выбор-стека-под-3-ю-карту"><img src="assets/nav/sec-stack-ru.svg" height="22" alt="Стек 3-й карты" /></a>
+  <a href="#что-заимствуем-и-модули-runtime"><img src="assets/nav/sec-borrow-ru.svg" height="22" alt="Что заимствуем" /></a>
+  <a href="#топология-стенда"><img src="assets/nav/sec-rig-ru.svg" height="22" alt="Стенд" /></a>
+  <a href="#оговорки"><img src="assets/nav/sec-caveats-ru.svg" height="22" alt="Оговорки" /></a>
+  <a href="#как-воспроизвести-и-документация"><img src="assets/nav/sec-repro-ru.svg" height="22" alt="Документы" /></a>
 </p>
 
 </div>
@@ -108,11 +117,27 @@
 
 ---
 
+## Апскейлеры
+
+Полный разбор 13-го этапа, отчёт `/last30days`, аудит архитектуры **`STUDIO-ARTEGRA v6.0.0b1`** и все 30 замеров на GPU 1: [`docs/upscalers.md`](docs/upscalers.md).
+
+<p align="center">
+  <a href="assets/dashboard/chart-upscalers-3090.svg"><img src="assets/dashboard/chart-upscalers-3090.svg" alt="Бенчмарки видео- и 2D-апскейлеров на RTX 3090 GPU 1" width="100%" /></a>
+</p>
+
+- **Быстрый видео-апскейл `2×` (`832×480 → 1664×960`, 73к + звук):** **`tela v0.5.20 --upscaler relayvsr:x2 --vram-budget 3gb`** отрабатывает за **`4,38 с`** на **`2,20 ГиБ` VRAM** (`4,60 с` в `auto`), что в **5,9× быстрее холодного ComfyUI** (`25,77 с`, `7,58 ГиБ`), а в связке с генерацией MiniMax-H3 выдаёт `1664×960` за **`50,37 с`** (`+3,24 с` к базовой генерации).
+- **Максимальная верность видео (VMAF / LPIPS):** **`PULSE 2x FP16`** (`7,10 с` всего / `2,61 с` GPU на `0,85 ГиБ`, **`LPIPS 0,1125 FR`, `VMAF 87,26`**) и **`4xNomosWebPhoto RealPLKSR`** (`22,89 с`, лучший **`VMAF 89,15 FR`, `SSIM 0,9434`**). Тяжёлый `SeedVR2 3B INT8` в `tela` быстрее ComfyUI в **2,76×** (`57,47 с` vs `158,57 с`).
+- **2D-картинки `1024 → 2048 px`:** **`4xRealWebPhoto_v4_dat2`** в `FP16` на Ampere тихо переполняется в чёрный PNG (`12 КБ`), а в **`BF16`** становится лидером точности (**`LPIPS 0,0923 FR`**, минимум ореолов **`halo_p99 18,67`**, `16,64 с` warm). Среди диффузионных 2D-апскейлеров лидирует **`Kandinsky ImageSR 2.0 W4A8-ConvRot`** (**`9,10 с` warm** при `7,43 ГиБ`, `LPIPS 0,1812 FR`), а **`PULSE 2x`** работает за **`0,10 с` warm** (`0,56 ГиБ`, `PSNR 33,10 дБ`).
+- **Artegra Enhancer v6 (`STUDIO-ARTEGRA`) и `edge3f` Halo Reduction:** аудит кода показал, что это многопроходный креативный ArchViz-рестайлер картинок (`DAT-2` → `Juggernaut XL` + `TTPlanet Tile` + `MistoLine` + `SAM 3.1` + `Hyper-SDXL` + `v4_finish_halo`), а не видео-апскейлер. Его пост-фильтр **`v4_finish_halo` (`edge3f`)** сохраняет структуру (`PSNR 31,25 дБ`, `SSIM 0,9006`) и поднимает микроконтраст (`Laplacian 287 → 441`), но из-за CPU SciPy добавляет **`+35,86 с`** на кадр `2048px` (`52,50 с` с `DAT-2`).
+
+---
+
 ## Выбор стека под 3-ю карту
 
-1. **Для MiniMax-H3 видео+аудио:** **`sfumato-ai/tela` (`v0.5.20 serve --spark on --step-cache tea`)** — безоговорочный лидер (**5,83×** vs ComfyUI на прогретом демоне `40,11 с`, `0,00 с` disk BlobStore / `0,62 с` pinned encode, `5,43 ГиБ` стриминг без потери скорости).
+1. **Для MiniMax-H3 видео+аудио:** **`sfumato-ai/tela` (`v0.5.20 serve --spark on --step-cache tea`)** — безоговорочный лидер (**5,83×** vs ComfyUI на прогретом демоне `40,11 с`, `0,00 с` disk BlobStore / `0,62 с` pinned encode, `5,43 ГиБ` стриминг без потери скорости) + `--upscaler relayvsr:x2` для быстрого `1664×960` за `+3,2 с`.
 2. **Для Wan 2.2 (5B &amp; A14B) и картинок:** **`ComfyUI` + `SageAttention` + `LightX2V` 4-step LoRA** (**`44,66 с`** для A14B, **`2,51 с`** для `FLUX.2-Klein-4B`, **`33,33–33,58 с`** для Wan 5B).
-3. **Лёгкий C++-демон и свой рантайм [`runtime/`](runtime/__init__.py):** **`edge-dit.cpp`** (`ed-server` + `ed-convert Q8_0` → `2,64 с`, `13,67 ГиБ`), **`stable-diffusion.cpp`** (`14,12 ГиБ` на Wan 2.2 5B с `EasyCache`), и модули [`runtime/`](runtime/__init__.py) для PyTorch DiT (**`7,72 с` @ `4,21 ГиБ`**, fail-closed SASS/perf-lint гейт).
+3. **Для 2D-апскейла картинок (`1024 → 2048`):** **`PULSE 2x FP16`** (`0,10 с` warm), **`4xRealWebPhoto DAT-2 BF16`** (эталон без ореолов, `LPIPS 0,092`), **`Kandinsky ImageSR 2.0 W4A8`** (`9,10 с` диффузионное восстановление деталей).
+4. **Лёгкий C++-демон и свой рантайм [`runtime/`](runtime/__init__.py):** **`edge-dit.cpp`** (`ed-server` + `ed-convert Q8_0` → `2,64 с`, `13,67 ГиБ`), **`stable-diffusion.cpp`** (`14,12 ГиБ` на Wan 2.2 5B с `EasyCache`), и модули [`runtime/`](runtime/__init__.py) для PyTorch DiT (**`7,72 с` @ `4,21 ГиБ`**, fail-closed SASS/perf-lint гейт).
 
 ---
 

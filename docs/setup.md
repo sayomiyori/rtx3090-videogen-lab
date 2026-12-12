@@ -144,3 +144,24 @@ CUDA_VISIBLE_DEVICES=1 /srv/models/videogen-3090-lab/venvs/accel/bin/python benc
 CUDA_VISIBLE_DEVICES=1 /srv/models/videogen-3090-lab/venvs/accel/bin/python bench/quality_eval.py \
   --out-json /srv/models/videogen-3090-lab/logs/quality_metrics.json
 ```
+
+---
+
+## 8. Video &amp; 2D Upscalers (`Stage 13`, Isolated GPU 1)
+
+```bash
+# Fast 2x video upscaling (4.38 s @ 2.20 GiB VRAM) or chained end-to-end with MiniMax-H3 (50.37 s)
+PATH="$HOME/.local/bin:$PATH" CUDA_VISIBLE_DEVICES=1 \
+  ./engines/tela-v0.5.20/bin/tela render -i outputs/upscale/input_h3_832x480_73f.mp4 \
+  --upscaler relayvsr:x2 --vram-budget 3gb -o outputs/upscale/tela_relayvsr_x2_3gb.mp4
+
+# Native BF16 DAT-2 / Kandinsky ImageSR 2.0 W4A8 / RealPLKSR / PULSE 2x / Artegra v6 Halo Reduction
+CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=1 /srv/models/videogen-3090-lab/venvs/accel/bin/python \
+  bench/upscale_bench.py --algo kandinsky_w4a8 --media image --warm \
+  --input outputs/upscale/input_klein_1024.png --output outputs/upscale/kandinsky_w4a8_2048.png --scale 2
+
+# Upscaler perceptual evaluation (VMAF, PSNR, SSIM, LPIPS, OpenCLIP, temporal flicker & edge halo p99)
+PATH="$HOME/.local/bin:$PATH" CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=1 \
+  /srv/models/videogen-3090-lab/venvs/accel/bin/python bench/upscale_quality_eval.py \
+  --manifest outputs/upscale/eval_manifest.json --out-json logs/upscale_quality.json
+```

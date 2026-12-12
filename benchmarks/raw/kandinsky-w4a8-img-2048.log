@@ -1,0 +1,6 @@
+# id=kandinsky-w4a8-img-2048 engine=Kandinsky ImageSR 2.0 W4A8 model=Kandinsky-ImageSR-2.0-W4A8-ConvRot gpu=1
+# cmd=/srv/models/videogen-3090-lab/venvs/accel/bin/python /srv/models/videogen-3090-lab/bench/upscale_bench.py --algo kandinsky_w4a8 --media image --input /srv/models/videogen-3090-lab/outputs/upscale/input_klein_1024.png --output /srv/models/videogen-3090-lab/outputs/upscale/kandinsky_w4a8_2048.png --scale 2 --warm
+Loading pipeline components...:   0%|          | 0/2 [00:00<?, ?it/s]Loading pipeline components...: 100%|██████████| 2/2 [00:00<00:00, 13.13it/s]Loading pipeline components...: 100%|██████████| 2/2 [00:00<00:00, 13.12it/s]
+/srv/models/hard-pro-content/comfyui/.venv-media/lib/python3.12/site-packages/torch/nn/functional.py:2920: UserWarning: Mismatch dtype between input and weight: input dtype = float, weight dtype = c10::BFloat16, Cannot dispatch to fused implementation. (Triggered internally at /pytorch/aten/src/ATen/native/layer_norm.cpp:344.)
+  return torch.rms_norm(input, normalized_shape, weight, eps)
+[kandinsky_w4a8] load=1.276s cold=17.007s warm=9.099s size=(2048, 2048) torch_peak_vram=5.75GiB out=/srv/models/videogen-3090-lab/outputs/upscale/kandinsky_w4a8_2048.png

@@ -33,7 +33,12 @@ class BackendRoute:
 
 DEFAULT_ROUTES: Tuple[BackendRoute, ...] = (
     BackendRoute("minimax-h3", "http://127.0.0.1:8181", "/v1/videos", "video"),
+    BackendRoute("relayvsr", "http://127.0.0.1:8181", "/v1/videos", "upscale_video_fast"),
+    BackendRoute("seedvr2", "http://127.0.0.1:8181", "/v1/videos", "upscale_video_hq"),
     BackendRoute("flux2-klein", "http://127.0.0.1:8182", "/ed/v1/images/generations", "image"),
+    BackendRoute("kandinsky-sr", "http://127.0.0.1:8183", "/v1/images/upscale", "upscale_image_faithful"),
+    BackendRoute("realplksr", "http://127.0.0.1:8184", "/v1/upscale/fast", "upscale_realtime"),
+    BackendRoute("artegra-v6", "http://127.0.0.1:8199", "/prompt", "upscale_image_creative"),
     BackendRoute("wan2.2", "http://127.0.0.1:8199", "/prompt", "comfy"),
 )
 

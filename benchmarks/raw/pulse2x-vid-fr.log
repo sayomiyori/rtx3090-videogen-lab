@@ -1,0 +1,3 @@
+# id=pulse2x-vid-fr engine=PULSE 2x FP16 (Vid FR) model=2x_pulse gpu=1
+# cmd=/srv/models/videogen-3090-lab/venvs/accel/bin/python /srv/models/videogen-3090-lab/bench/upscale_bench.py --algo pulse2x --media video --input /srv/models/videogen-3090-lab/outputs/upscale/input_h3_416x240_73f.mp4 --output /srv/models/videogen-3090-lab/outputs/upscale/pulse2x_fr_832x480.mp4 --scale 2
+[pulse2x:video] load=0.010s cold=0.570s warm=0.570s torch_peak_vram=0.16GiB out=/srv/models/videogen-3090-lab/outputs/upscale/pulse2x_fr_832x480.mp4
