@@ -1,0 +1,746 @@
+{
+  "_meta": {
+    "repo": "https://github.com/sayomiyori/rtx3090-videogen-lab",
+    "author": "sayomiyori",
+    "measured": "2026-12-12",
+    "description": "Hardware-verified GPU 1 telemetry and end-to-end video/image benchmark dataset on NVIDIA RTX 3090 (24 GiB, sm_86) + AMD EPYC 7543 + 503 GiB host RAM.",
+    "units": {
+      "wall_s": "end-to-end wall clock seconds unless marked stage or DiT loop",
+      "peak_vram_gib": "peak device memory allocated on isolated GPU 1 sampled at 0.5 s intervals via nvidia-smi",
+      "host_ram_delta_gib": "peak decrease in /proc/meminfo MemAvailable during the run"
+    },
+    "not_claimed": [
+      "stable-diffusion.cpp MiniMax-H3 execution (exits 1 rejecting NVFP4 AWQ scale shape [1600, 5120, 1, 1] on qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors)",
+      "edge-dit.cpp MiniMax-H3 on packed NVFP4/INT8-ConvRot weights (upstream requires BF16 or leejet/MiniMax-H3-GGUF Q4_K_M/Q8_0) or standalone Wan 2.2 TI2V 5B CLI (--t5xxl standalone rejected without Wan 2.1 layout)",
+      "tela serve v0.5.18 with --step-cache tea (crashes with Bus error on startup in v0.5.18; TeaCache verified in tela render CLI)",
+      "Blackwell-native NVFP4/FP8 Tensor Core throughput (RTX 3090 sm_86 executes NVFP4 and FP8 via software dequant/emulation; native int8_tensorwise and convrot_w4a4 run fast)",
+      "Visual quality metrics such as VBench or FVD scores (automated validation checked container/stream/frame-count integrity via ffprobe/PyAV/PNG headers)",
+      "nunchaku 1024px FLUX.1-schnell INT4 end-to-end timing (wheel nunchaku-1.2.1+cu12.8torch2.9 installed and imported cleanly, skipped multi-GB checkpoint download)",
+      "vllm-omni serving (host runs vllm 0.34.0 without vllm_omni package)"
+    ]
+  },
+  "environment": {
+    "gpu_isolated": "GPU 1 — NVIDIA GeForce RTX 3090 24 GiB (Ampere sm_86, 350 W TDP, stock clocks, PCIe 00000000:82:00.0)",
+    "sibling_gpus": "GPU 0 & GPU 2 RTX 3090 24 GiB reserved for LLM serving and left undisturbed via CUDA_VISIBLE_DEVICES=1",
+    "cpu": "AMD EPYC 7543 32-Core / 64-Thread Processor (Milan, NUMA 0)",
+    "ram_gib": 503,
+    "storage": "/dev/nvme1n1p1 3.7 TB NVMe (3.0 TB free)",
+    "os_cuda": "Ubuntu 24.04.5 LTS, kernel 6.8.0-151, NVIDIA driver 580.196.07, CUDA runtime 13.0, NVCC 12.8.93",
+    "prompt_sha": "standard_tokyo_drift_42",
+    "prompt": "A cinematic slow-motion tracking shot of a red sports car drifting through rain-soaked neon Tokyo streets at night, wet asphalt reflections, volumetric fog, 35mm film grain"
+  },
+  "results": [
+    {
+      "id": "comfy-minimax-h3-480p-73f-25step",
+      "group": "minimax_h3",
+      "engine": "ComfyUI (SDPA baseline)",
+      "model": "minimax_h3_fl2va_int8_convrot",
+      "workload": "832x480 · 73f + audio · 25 steps · cfg=1.0",
+      "wall_s": 233.888,
+      "peak_vram_gib": 23.48,
+      "host_ram_delta_gib": null,
+      "out_bytes": 1304966,
+      "verified": true,
+      "log": "benchmarks/raw/logs/comfyui_bench_server.log"
+    },
+    {
+      "id": "comfy-sage-minimax-h3-480p-73f-25step",
+      "group": "minimax_h3",
+      "engine": "ComfyUI + SageAttention 1.0.6",
+      "model": "minimax_h3_fl2va_int8_convrot",
+      "workload": "832x480 · 73f + audio · 25 steps · cfg=1.0",
+      "wall_s": 235.864,
+      "peak_vram_gib": 23.33,
+      "host_ram_delta_gib": -0.156,
+      "out_bytes": 1271064,
+      "verified": true,
+      "log": "benchmarks/raw/logs/comfyui_sage_server.log"
+    },
+    {
+      "id": "tela-v0518-h3-73f-25step-dense",
+      "group": "minimax_h3",
+      "engine": "tela v0.5.18 Dense (--spark off)",
+      "model": "minimax_h3_fl2va_int8_convrot",
+      "workload": "832x480 · 73f + audio · 25 steps · 50/50 resident",
+      "wall_s": 73.426,
+      "enc_s": 5.89,
+      "dit_s": 60.99,
+      "vae_s": 2.16,
+      "peak_vram_gib": 23.22,
+      "host_ram_delta_gib": 14.361,
+      "out_bytes": 2044992,
+      "verified": true,
+      "log": "benchmarks/raw/logs/tela_h3_73f_dense.log"
+    },
+    {
+      "id": "tela-v0518-h3-serve-warm",
+      "group": "minimax_h3",
+      "engine": "tela serve v0.5.18 (--spark on, pinned TE)",
+      "model": "minimax_h3_fl2va_int8_convrot",
+      "workload": "832x480 · 73f + audio · 25 steps · warm HTTP",
+      "wall_s": 63.50,
+      "enc_s": 0.62,
+      "dit_s": 60.35,
+      "vae_s": 2.15,
+      "peak_vram_gib": 22.76,
+      "host_ram_delta_gib": null,
+      "out_bytes": 2044992,
+      "verified": true,
+      "log": "benchmarks/raw/logs/tela_serve_warm.log"
+    },
+    {
+      "id": "tela-v0518-h3-73f-25step-spark-tea",
+      "group": "minimax_h3",
+      "engine": "tela v0.5.18 Spark + TeaCache",
+      "model": "minimax_h3_fl2va_int8_convrot",
+      "workload": "832x480 · 73f + audio · 25 steps · topk=0.15 · thresh=0.30",
+      "wall_s": 51.33,
+      "enc_s": 4.16,
+      "dit_s": 41.61,
+      "vae_s": 2.16,
+      "peak_vram_gib": 22.59,
+      "host_ram_delta_gib": 14.475,
+      "out_bytes": 2057238,
+      "verified": true,
+      "log": "benchmarks/raw/logs/tela_h3_73f_spark_tea.log"
+    },
+    {
+      "id": "tela-v0518-h3-73f-25step-6gb-stream",
+      "group": "minimax_h3",
+      "engine": "tela v0.5.18 --vram-budget 6gb + Spark + Tea",
+      "model": "minimax_h3_fl2va_int8_convrot",
+      "workload": "832x480 · 73f + audio · 40/50 blocks streamed PCIe",
+      "wall_s": 51.238,
+      "enc_s": 3.57,
+      "dit_s": 41.85,
+      "vae_s": 2.17,
+      "peak_vram_gib": 5.43,
+      "host_ram_delta_gib": 31.66,
+      "out_bytes": 2057238,
+      "verified": true,
+      "log": "benchmarks/raw/logs/tela_h3_73f_6gb.log"
+    },
+    {
+      "id": "comfy-wan22-5b-480p-49f-20step",
+      "group": "wan22",
+      "engine": "ComfyUI (SDPA)",
+      "model": "wan2.2_ti2v_5B_fp16",
+      "workload": "832x480 · 49f · 20 steps · cfg=5.0",
+      "wall_s": 33.33,
+      "peak_vram_gib": 22.97,
+      "out_bytes": 604954,
+      "verified": true,
+      "log": "benchmarks/raw/logs/comfyui_bench_server.log"
+    },
+    {
+      "id": "comfy-sage-wan22-5b-480p-49f-20step",
+      "group": "wan22",
+      "engine": "ComfyUI + SageAttention 1.0.6",
+      "model": "wan2.2_ti2v_5B_fp16",
+      "workload": "832x480 · 49f · 20 steps · cfg=5.0",
+      "wall_s": 33.577,
+      "peak_vram_gib": 21.85,
+      "out_bytes": 621850,
+      "verified": true,
+      "log": "benchmarks/raw/logs/comfyui_sage_server.log"
+    },
+    {
+      "id": "sdcpp-wan22-5b-480p-49f-fa-avi",
+      "group": "wan22",
+      "engine": "stable-diffusion.cpp FlashAttn (.avi)",
+      "model": "wan2.2_ti2v_5B_fp16",
+      "workload": "832x480 · 49f · 20 steps · cfg=5.0",
+      "wall_s": 92.421,
+      "peak_vram_gib": 14.12,
+      "host_ram_delta_gib": 3.623,
+      "out_bytes": 2316066,
+      "verified": true,
+      "log": "benchmarks/raw/logs/sdcpp_wan5b_fa_avi.log"
+    },
+    {
+      "id": "sdcpp-wan22-5b-480p-49f-easycache-avi",
+      "group": "wan22",
+      "engine": "stable-diffusion.cpp FlashAttn + EasyCache (.avi)",
+      "model": "wan2.2_ti2v_5B_fp16",
+      "workload": "832x480 · 49f · 20 steps · cfg=5.0",
+      "wall_s": 60.367,
+      "peak_vram_gib": 14.12,
+      "host_ram_delta_gib": 4.408,
+      "out_bytes": 2308732,
+      "verified": true,
+      "log": "benchmarks/raw/logs/sdcpp_wan5b_easycache_avi.log"
+    },
+    {
+      "id": "comfy-sage-wan22-a14b-fp8-480p-49f-20step",
+      "group": "wan22",
+      "engine": "ComfyUI + SageAttention (Wan 2.2 A14B 20-step)",
+      "model": "wan2.2_t2v_a14b_fp8",
+      "workload": "832x480 · 49f · 10 High + 10 Low · cfg=3.5",
+      "wall_s": 347.469,
+      "peak_vram_gib": 21.61,
+      "host_ram_delta_gib": 27.905,
+      "out_bytes": 1080198,
+      "verified": true,
+      "log": "benchmarks/raw/logs/comfyui_sage_server.log"
+    },
+    {
+      "id": "comfy-sage-wan22-a14b-fp8-lightx2v-4step-cold",
+      "group": "wan22",
+      "engine": "ComfyUI + LightX2V 4-step LoRA (cold)",
+      "model": "wan2.2_t2v_a14b_fp8+lightx2v_4step",
+      "workload": "832x480 · 49f · 2 High + 2 Low · cfg=1.0",
+      "wall_s": 49.182,
+      "peak_vram_gib": 23.15,
+      "host_ram_delta_gib": 2.049,
+      "out_bytes": 1195413,
+      "verified": true,
+      "log": "benchmarks/raw/logs/comfyui_lightx2v_server.log"
+    },
+    {
+      "id": "comfy-sage-wan22-a14b-fp8-lightx2v-4step-warm",
+      "group": "wan22",
+      "engine": "ComfyUI + LightX2V 4-step LoRA (warm)",
+      "model": "wan2.2_t2v_a14b_fp8+lightx2v_4step",
+      "workload": "832x480 · 49f · 2 High + 2 Low · cfg=1.0",
+      "wall_s": 44.658,
+      "peak_vram_gib": 23.03,
+      "host_ram_delta_gib": 0.04,
+      "out_bytes": 1178538,
+      "verified": true,
+      "log": "benchmarks/raw/logs/comfyui_lightx2v_server.log"
+    },
+    {
+      "id": "comfy-sage-flux2klein4b-1024-warm",
+      "group": "imagegen",
+      "engine": "ComfyUI + SageAttention 1.0.6 (warm)",
+      "model": "flux-2-klein-4b",
+      "workload": "1024x1024 · 4 steps · cfg=1.0",
+      "wall_s": 2.513,
+      "peak_vram_gib": 16.82,
+      "out_bytes": 2042007,
+      "verified": true,
+      "log": "benchmarks/raw/logs/comfyui_sage_server.log"
+    },
+    {
+      "id": "edgedit-flux2klein4b-1024-server-warm",
+      "group": "imagegen",
+      "engine": "edge-dit.cpp ed-server (warm compute)",
+      "model": "flux-2-klein-4b-q8_0.gguf",
+      "workload": "1024x1024 · 4 steps · cuDNN SDPA (internal compute)",
+      "wall_s": 2.64,
+      "peak_vram_gib": 13.67,
+      "verified": true,
+      "log": "benchmarks/raw/logs/ed_server_warm.log"
+    },
+    {
+      "id": "comfy-flux2klein4b-1024-warm",
+      "group": "imagegen",
+      "engine": "ComfyUI SDPA (warm)",
+      "model": "flux-2-klein-4b",
+      "workload": "1024x1024 · 4 steps · cfg=1.0",
+      "wall_s": 3.017,
+      "peak_vram_gib": 15.88,
+      "out_bytes": 2043171,
+      "verified": true,
+      "log": "benchmarks/raw/logs/comfyui_bench_server.log"
+    },
+    {
+      "id": "comfy-flux2klein4b-1024-cold",
+      "group": "imagegen",
+      "engine": "ComfyUI SDPA (cold)",
+      "model": "flux-2-klein-4b",
+      "workload": "1024x1024 · 4 steps · cfg=1.0",
+      "wall_s": 4.80,
+      "peak_vram_gib": 17.85,
+      "out_bytes": 2142650,
+      "verified": true,
+      "log": "benchmarks/raw/logs/comfyui_bench_server.log"
+    },
+    {
+      "id": "edgedit-flux2klein4b-1024-gguf-q8",
+      "group": "imagegen",
+      "engine": "edge-dit.cpp ed-cli (GGUF Q8_0 cold)",
+      "model": "flux-2-klein-4b-q8_0.gguf",
+      "workload": "1024x1024 · 4 steps · cold process",
+      "wall_s": 6.761,
+      "peak_vram_gib": 13.67,
+      "host_ram_delta_gib": 2.009,
+      "out_bytes": 2664381,
+      "verified": true,
+      "log": "benchmarks/raw/logs/edgedit_klein_gguf_q8.log"
+    },
+    {
+      "id": "edgedit-flux2klein4b-1024-preserve",
+      "group": "imagegen",
+      "engine": "edge-dit.cpp ed-cli (BF16 cold)",
+      "model": "flux-2-klein-4b",
+      "workload": "1024x1024 · 4 steps · cold process",
+      "wall_s": 7.021,
+      "peak_vram_gib": 17.21,
+      "host_ram_delta_gib": 7.384,
+      "out_bytes": 2666634,
+      "verified": true,
+      "log": "benchmarks/raw/logs/edgedit_klein_preserve.log"
+    },
+    {
+      "id": "sdcpp-flux2klein4b-1024-fa",
+      "group": "imagegen",
+      "engine": "stable-diffusion.cpp sd-cli (FlashAttn cold)",
+      "model": "flux-2-klein-4b",
+      "workload": "1024x1024 · 4 steps · cold process",
+      "wall_s": 7.404,
+      "peak_vram_gib": 12.36,
+      "host_ram_delta_gib": 6.642,
+      "out_bytes": 2694868,
+      "verified": true,
+      "log": "benchmarks/raw/logs/sdcpp_klein_fa.log"
+    },
+    {
+      "id": "comfy-zimage-1024-warm",
+      "group": "imagegen",
+      "engine": "ComfyUI SDPA / SageAttn (warm)",
+      "model": "z_image_turbo_bf16",
+      "workload": "1024x1024 · 8 steps · cfg=1.0",
+      "wall_s": 5.519,
+      "peak_vram_gib": 22.15,
+      "out_bytes": 1300746,
+      "verified": true,
+      "log": "benchmarks/raw/logs/comfyui_bench_server.log"
+    },
+    {
+      "id": "sdcpp-zimage-1024-fa",
+      "group": "imagegen",
+      "engine": "stable-diffusion.cpp sd-cli (FlashAttn cold)",
+      "model": "z_image_turbo_bf16",
+      "workload": "1024x1024 · 8 steps · cold process",
+      "wall_s": 16.006,
+      "peak_vram_gib": 15.76,
+      "host_ram_delta_gib": 4.636,
+      "out_bytes": 1955770,
+      "verified": true,
+      "log": "benchmarks/raw/logs/sdcpp_zimg_fa.log"
+    },
+    {
+      "id": "sdcpp-zimage-1024-no-fa",
+      "group": "imagegen",
+      "engine": "stable-diffusion.cpp sd-cli (No FA cold)",
+      "model": "z_image_turbo_bf16",
+      "workload": "1024x1024 · 8 steps · cold process",
+      "wall_s": 20.295,
+      "peak_vram_gib": 17.59,
+      "host_ram_delta_gib": 5.462,
+      "out_bytes": 1956729,
+      "verified": true,
+      "log": "benchmarks/raw/logs/sdcpp_zimg_nofa.log"
+    },
+    {
+      "id": "wan5b-dit-resident_24gb",
+      "group": "dit_microbench",
+      "engine": "PyTorch Resident BF16 (20-step DiT loop)",
+      "model": "wan2.2_ti2v_5B_fp16",
+      "workload": "DiT only · (1,48,13,30,52) · 20 steps",
+      "wall_s": 12.53,
+      "total_wall_s": 21.522,
+      "peak_vram_gib": 10.31,
+      "host_ram_delta_gib": 9.573,
+      "verified": true,
+      "log": "benchmarks/raw/logs/wan5b_dit_resident_24gb.log"
+    },
+    {
+      "id": "wan5b-dit-cache_dit_dbcache",
+      "group": "dit_microbench",
+      "engine": "cache-dit DBCache (20-step DiT loop)",
+      "model": "wan2.2_ti2v_5B_fp16",
+      "workload": "DiT only · Fn=4 warmup=4 rdt=0.12",
+      "wall_s": 6.745,
+      "total_wall_s": 16.067,
+      "peak_vram_gib": 10.58,
+      "host_ram_delta_gib": 9.545,
+      "verified": true,
+      "log": "benchmarks/raw/logs/wan5b_dit_cache_dit_dbcache.log"
+    },
+    {
+      "id": "wan5b-dit-cache_dit_layerwise_async",
+      "group": "dit_microbench",
+      "engine": "cache-dit Layerwise Async CPU Offload",
+      "model": "wan2.2_ti2v_5B_fp16",
+      "workload": "DiT only · transfer_buckets=2 persistent=6",
+      "wall_s": 17.012,
+      "total_wall_s": 40.178,
+      "peak_vram_gib": 13.66,
+      "host_ram_delta_gib": 18.149,
+      "verified": true,
+      "log": "benchmarks/raw/logs/wan5b_dit_cache_dit_layerwise_async.log"
+    },
+    {
+      "id": "wan5b-dit-mmgp_pinned",
+      "group": "dit_microbench",
+      "engine": "mmgp Async Pinned-RAM Shuttle (4 GB budget)",
+      "model": "wan2.2_ti2v_5B_fp16",
+      "workload": "DiT only · pinnedMemory=True asyncTransfers=True",
+      "wall_s": 17.434,
+      "total_wall_s": 36.223,
+      "peak_vram_gib": 4.82,
+      "host_ram_delta_gib": 14.318,
+      "verified": true,
+      "log": "benchmarks/raw/logs/wan5b_dit_mmgp_pinned.log"
+    },
+    {
+      "id": "wan5b-dit-mmgp_pageable",
+      "group": "dit_microbench",
+      "engine": "mmgp Pageable Offload (sequential)",
+      "model": "wan2.2_ti2v_5B_fp16",
+      "workload": "DiT only · pinnedMemory=False asyncTransfers=False",
+      "wall_s": 22.299,
+      "total_wall_s": 31.218,
+      "peak_vram_gib": 1.44,
+      "host_ram_delta_gib": 9.974,
+      "verified": true,
+      "log": "benchmarks/raw/logs/wan5b_dit_mmgp_pageable.log"
+    }
+  ],
+  "dashboard": {
+    "hero": {
+      "title": "rtx3090-videogen-lab — Video & Image Generation Benchmarks on RTX 3090",
+      "aria": "Hardware-verified video and image generation benchmarks on RTX 3090 24 GiB sm_86 with 503 GiB EPYC host RAM",
+      "headline": "rtx3090-videogen-lab",
+      "subhead": "Bare-metal C++/CUDA, ComfyUI, LightX2V & pinned-RAM offload benchmarks on 1x RTX 3090",
+      "meta": "GPU 1 (24 GiB, sm_86) · EPYC 7543 · 503 GiB RAM · 35 logged runs · Dec 2026",
+      "kpis": [
+        {
+          "label": "MINIMAX-H3 SPEEDUP",
+          "value": "4.56x",
+          "unit": "(51.3s)",
+          "note": "tela vs 233.9s ComfyUI"
+        },
+        {
+          "label": "LOW-VRAM STREAMING",
+          "value": "5.43",
+          "unit": "GiB",
+          "note": "51.24s · 0% speed penalty",
+          "teal": true
+        },
+        {
+          "label": "WAN 2.2 A14B (28B)",
+          "value": "7.78x",
+          "unit": "(44.7s)",
+          "note": "LightX2V 4-step vs 347.5s"
+        },
+        {
+          "label": "1024px WARM IMAGE",
+          "value": "2.51",
+          "unit": "sec",
+          "note": "SageAttn (2.64s ed-server)"
+        }
+      ],
+      "footer": "CUDA_VISIBLE_DEVICES=1 isolated · ffprobe / PyAV / PNG validated · github.com/sayomiyori",
+      "cards": [
+        {
+          "slot": "GPU 0",
+          "headline": "24 GiB · LLM",
+          "detail": "seppia Qwen4-35B-A3B · untouched",
+          "active": false
+        },
+        {
+          "slot": "GPU 1",
+          "headline": "24 GiB · MEDIA LAB",
+          "detail": "sm_86 · tela / Comfy+LightX2V / edge-dit",
+          "active": true
+        },
+        {
+          "slot": "GPU 2",
+          "headline": "24 GiB · LLM",
+          "detail": "Strata Unbound · untouched",
+          "active": false
+        }
+      ]
+    },
+    "badges": [
+      {
+        "filename": "badge-minimax-speedup.svg",
+        "tone": "accent",
+        "value": "4.56x",
+        "unit": "(51.33s)",
+        "title": "MiniMax-H3 vs ComfyUI",
+        "line1": "tela Spark+TeaCache · 832x480 73f+audio",
+        "line2": "233.89s ComfyUI -> 51.33s tela",
+        "aria": "4.56x faster MiniMax-H3 on tela vs ComfyUI"
+      },
+      {
+        "filename": "badge-vram-streaming.svg",
+        "tone": "teal",
+        "value": "5.43",
+        "unit": "GiB",
+        "title": "Zero-penalty block stream",
+        "line1": "tela --vram-budget 6gb · 40/50 PCIe blocks",
+        "line2": "51.24s vs 51.33s resident (23.22 GiB)",
+        "aria": "5.43 GiB peak VRAM streaming with zero speed penalty"
+      },
+      {
+        "filename": "badge-wan22-speed.svg",
+        "tone": "accent",
+        "value": "7.78x",
+        "unit": "(44.66s)",
+        "title": "Wan 2.2 A14B + LightX2V",
+        "line1": "28B MoE dual-expert 49f @ 832x480",
+        "line2": "347.47s (20-step) -> 44.66s (4-step)",
+        "aria": "7.78x Wan 2.2 A14B speedup using LightX2V 4-step LoRA"
+      },
+      {
+        "filename": "badge-imagegen-warm.svg",
+        "tone": "accent",
+        "value": "2.51",
+        "unit": "sec",
+        "title": "Fastest 1024px warm PNG",
+        "line1": "FLUX.2-Klein-4B · ComfyUI+SageAttention",
+        "line2": "ed-server 2.64s compute · Comfy 3.02s",
+        "aria": "2.51 seconds warm 1024x1024 PNG generation"
+      },
+      {
+        "filename": "badge-warm-encode.svg",
+        "tone": "teal",
+        "value": "0.62",
+        "unit": "sec",
+        "title": "Pinned 32B text encode",
+        "line1": "tela serve keeps Qwen3-VL in EPYC RAM",
+        "line2": "21.05s cold NVFP4 -> 0.62s (0.00s hit)",
+        "aria": "0.62 second warm 32B prompt encoding in tela serve"
+      },
+      {
+        "filename": "badge-engines-tested.svg",
+        "tone": "neutral",
+        "value": "35",
+        "unit": "runs",
+        "title": "6 engines · 10 repos audited",
+        "line1": "tela · Comfy+Sage/LightX2V · ed-cli · sd-cli",
+        "line2": "cache-dit 1.86x · mmgp pinned 1.28x DiT",
+        "aria": "35 measured runs across 6 engines and 10 audited repositories"
+      }
+    ],
+    "minimax_h3": [
+      {
+        "label": "tela --vram-budget 6gb",
+        "detail": "Spark+Tea · 40/50 blocks streamed PCIe",
+        "wall_s": 51.238,
+        "vram_gib": 5.43,
+        "speedup": "4.56x · 0% loss",
+        "tone": "teal"
+      },
+      {
+        "label": "tela Spark + TeaCache",
+        "detail": "topk=0.15 · thresh=0.30 · 50/50 resident",
+        "wall_s": 51.33,
+        "vram_gib": 22.59,
+        "speedup": "4.56x",
+        "tone": "accent"
+      },
+      {
+        "label": "tela serve warm daemon",
+        "detail": "Spark only · 0.62s pinned 32B encode",
+        "wall_s": 63.50,
+        "vram_gib": 22.76,
+        "speedup": "3.68x",
+        "tone": "neutral"
+      },
+      {
+        "label": "tela Dense baseline",
+        "detail": "--spark off · no step cache · 50/50 res.",
+        "wall_s": 73.426,
+        "vram_gib": 23.22,
+        "speedup": "3.19x",
+        "tone": "neutral"
+      },
+      {
+        "label": "ComfyUI (SDPA baseline)",
+        "detail": "PyTorch native ops · INT8-ConvRot",
+        "wall_s": 233.888,
+        "vram_gib": 23.48,
+        "speedup": "1.00x",
+        "tone": "neutral"
+      },
+      {
+        "label": "ComfyUI + SageAttn 1.0.6",
+        "detail": "Pure Triton INT8 QK · INT8-ConvRot",
+        "wall_s": 235.864,
+        "vram_gib": 23.33,
+        "speedup": "0.99x",
+        "tone": "neutral"
+      }
+    ],
+    "wan22": [
+      {
+        "label": "Wan 2.2 5B · ComfyUI SDPA",
+        "detail": "20 steps · cfg=5.0 · resident FP16",
+        "wall_s": 33.33,
+        "note": "22.97 GiB · 1.00x",
+        "tone": "accent"
+      },
+      {
+        "label": "Wan 2.2 5B · ComfyUI + SageAttn",
+        "detail": "20 steps · cfg=5.0 · saves 1.12 GiB",
+        "wall_s": 33.577,
+        "note": "21.85 GiB",
+        "tone": "neutral"
+      },
+      {
+        "label": "Wan 2.2 A14B · LightX2V 4-step (warm)",
+        "detail": "2 High + 2 Low LoRA · cfg=1.0",
+        "wall_s": 44.658,
+        "note": "23.03 GiB · 7.78x",
+        "tone": "accent"
+      },
+      {
+        "label": "Wan 2.2 A14B · LightX2V 4-step (cold)",
+        "detail": "Includes first-time LoRA load + patch",
+        "wall_s": 49.182,
+        "note": "23.15 GiB · 7.06x",
+        "tone": "neutral"
+      },
+      {
+        "label": "Wan 2.2 5B · sd.cpp EasyCache",
+        "detail": "FlashAttn + --cache-mode easycache",
+        "wall_s": 60.367,
+        "note": "14.12 GiB · 1.53x vs FA",
+        "tone": "teal"
+      },
+      {
+        "label": "Wan 2.2 5B · sd.cpp FlashAttn",
+        "detail": "20 steps · AVI container (lowest VRAM)",
+        "wall_s": 92.421,
+        "note": "14.12 GiB",
+        "tone": "neutral"
+      },
+      {
+        "label": "Wan 2.2 A14B · ComfyUI 20-step base",
+        "detail": "10 High + 10 Low FP8 · cfg=3.5",
+        "wall_s": 347.469,
+        "note": "21.61 GiB · 1.00x base",
+        "tone": "neutral"
+      }
+    ],
+    "imagegen": [
+      {
+        "label": "FLUX.2-Klein-4B · Comfy+Sage (warm)",
+        "detail": "4 steps · PyTorch + SageAttention 1.0.6",
+        "wall_s": 2.513,
+        "vram_gib": 16.82,
+        "tone": "accent"
+      },
+      {
+        "label": "FLUX.2-Klein-4B · ed-server (compute)",
+        "detail": "4 steps · Q8_0 GGUF · cuDNN SDPA",
+        "wall_s": 2.64,
+        "vram_gib": 13.67,
+        "tone": "teal"
+      },
+      {
+        "label": "FLUX.2-Klein-4B · ComfyUI SDPA (warm)",
+        "detail": "4 steps · PyTorch native",
+        "wall_s": 3.017,
+        "vram_gib": 15.88,
+        "tone": "neutral"
+      },
+      {
+        "label": "Z-Image-Turbo · ComfyUI (warm)",
+        "detail": "8 steps · BF16 · SDPA / Sage parity",
+        "wall_s": 5.519,
+        "vram_gib": 22.09,
+        "tone": "neutral"
+      },
+      {
+        "label": "FLUX.2-Klein-4B · ed-cli GGUF Q8_0",
+        "detail": "Cold CLI incl. 2.93s GGUF load",
+        "wall_s": 6.761,
+        "vram_gib": 13.67,
+        "tone": "teal"
+      },
+      {
+        "label": "FLUX.2-Klein-4B · ed-cli BF16",
+        "detail": "Cold CLI --type preserve (1.94s sample)",
+        "wall_s": 7.021,
+        "vram_gib": 17.21,
+        "tone": "neutral"
+      },
+      {
+        "label": "FLUX.2-Klein-4B · sd-cli FlashAttn",
+        "detail": "Cold CLI (4.45s sample)",
+        "wall_s": 7.404,
+        "vram_gib": 12.36,
+        "tone": "neutral"
+      },
+      {
+        "label": "Z-Image-Turbo · sd-cli FlashAttn",
+        "detail": "Cold CLI (13.03s sample vs 17.04s no-FA)",
+        "wall_s": 16.006,
+        "vram_gib": 15.76,
+        "tone": "neutral"
+      }
+    ],
+    "pareto": [
+      {
+        "label": "tela 6 GiB Stream (H3 73f)",
+        "vram_gib": 5.43,
+        "wall_s": 51.24,
+        "tone": "teal",
+        "dx": -14,
+        "dy": -34
+      },
+      {
+        "label": "sd.cpp EasyCache (Wan 5B)",
+        "vram_gib": 14.12,
+        "wall_s": 60.37,
+        "tone": "teal",
+        "dx": -14,
+        "dy": 14
+      },
+      {
+        "label": "sd.cpp FlashAttn (Wan 5B)",
+        "vram_gib": 14.12,
+        "wall_s": 92.42,
+        "tone": "neutral",
+        "dx": -14,
+        "dy": -22
+      },
+      {
+        "label": "Comfy+Sage (Wan 5B)",
+        "vram_gib": 21.85,
+        "wall_s": 33.58,
+        "tone": "neutral",
+        "dx": -16,
+        "dy": 2
+      },
+      {
+        "label": "Comfy+LightX2V 4-step (A14B)",
+        "vram_gib": 23.03,
+        "wall_s": 44.66,
+        "tone": "accent",
+        "dx": -16,
+        "dy": -34
+      },
+      {
+        "label": "tela Dense (H3 73f)",
+        "vram_gib": 23.22,
+        "wall_s": 73.43,
+        "tone": "neutral",
+        "dx": -16,
+        "dy": -54
+      },
+      {
+        "label": "ComfyUI Baseline (H3 73f)",
+        "vram_gib": 23.48,
+        "wall_s": 233.89,
+        "tone": "neutral",
+        "dx": -14,
+        "dy": -8
+      },
+      {
+        "label": "Comfy 20-step (Wan A14B)",
+        "vram_gib": 21.61,
+        "wall_s": 347.47,
+        "tone": "neutral",
+        "dx": -14,
+        "dy": -8
+      }
+    ]
+  }
+}

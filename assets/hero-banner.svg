@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="340" viewBox="0 0 1200 340" role="img" aria-label="Hardware-verified video and image generation benchmarks on RTX 3090 24 GiB sm_86 with 503 GiB EPYC host RAM">
+  <title>rtx3090-videogen-lab — Video &amp; Image Generation Benchmarks on RTX 3090</title>
+  <desc>Hardware-verified video and image generation benchmarks on RTX 3090 24 GiB sm_86 with 503 GiB EPYC host RAM</desc>
+  <style>
+    .s { font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+    .m { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
+  </style>
+  <rect width="1200" height="340" rx="8" fill="#090A0D"/>
+  <rect x="0.5" y="0.5" width="1199" height="339" rx="7.5" fill="none" stroke="#2B3040" stroke-width="1"/>
+  <defs>
+    <pattern id="dotgrid" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#33261A" fill-opacity="0.65"/>
+    </pattern>
+  </defs>
+  <rect x="48" y="0" width="224" height="2" fill="#F97316"/>
+  <rect x="748" y="16" width="436" height="308" rx="6" fill="#0F1016" stroke="#252936" stroke-width="1"/>
+  <rect x="756" y="24" width="420" height="292" fill="url(#dotgrid)"/>
+  <g fill="none" stroke="#2D241C" stroke-width="1" stroke-opacity="0.7"><circle cx="966" cy="170" r="88"/><circle cx="966" cy="170" r="124"/><circle cx="966" cy="170" r="160" stroke-dasharray="3 5"/></g>
+  <g transform="translate(48, 36)">
+    <rect x="0" y="2" width="10" height="10" rx="2" fill="#431407"/>
+    <rect x="14" y="2" width="10" height="10" rx="2" fill="#C2410C"/>
+    <rect x="28" y="2" width="10" height="10" rx="2" fill="#F97316"/>
+    <rect x="42" y="2" width="10" height="10" rx="2" fill="#F4F1EC"/>
+    <text x="64" y="11" class="m" font-size="13" font-weight="500" fill="#C7C2BA">sayomiyori</text>
+    <text x="148" y="11" class="m" font-size="13" fill="#646058">/</text>
+    <text x="162" y="11" class="m" font-size="13" font-weight="500" fill="#8D887E">RTX 3090 sm_86 video &amp; image lab</text>
+  </g>
+  <text x="48" y="110" class="m" font-size="38" font-weight="600" letter-spacing="-1" fill="#F4F1EC">rtx3090-videogen-lab</text>
+  <text x="48" y="144" class="s" font-size="15.5" font-weight="400" fill="#C7C2BA">Bare-metal C++/CUDA, ComfyUI, LightX2V &amp; pinned-RAM offload benchmarks on 1x RTX 3090</text>
+  <text x="48" y="170" class="m" font-size="11.5" font-weight="400" fill="#8D887E">GPU 1 (24 GiB, sm_86) · EPYC 7543 · 503 GiB RAM · 35 logged runs · Dec 2026</text>
+  <rect x="48" y="202" width="162" height="88" rx="6" fill="#13151C" stroke="#7C3D12" stroke-width="1"/>
+  <rect x="48" y="202" width="162" height="2" rx="1" fill="#F97316"/>
+  <text x="62" y="226" class="m" font-size="10.2" font-weight="500" fill="#8D887E">MINIMAX-H3 SPEEDUP</text>
+  <text x="62" y="256" class="m" font-size="22.5" font-weight="600" fill="#F4F1EC">4.56x<tspan font-size="11" font-weight="400" dx="5" fill="#8D887E">(51.3s)</tspan></text>
+  <text x="62" y="276" class="m" font-size="9.6" fill="#646058">tela vs 233.9s ComfyUI</text>
+  <rect x="218" y="202" width="162" height="88" rx="6" fill="#13151C" stroke="#115E59" stroke-width="1"/>
+  <rect x="218" y="202" width="162" height="2" rx="1" fill="#14B8A6"/>
+  <text x="232" y="226" class="m" font-size="10.2" font-weight="500" fill="#8D887E">LOW-VRAM STREAMING</text>
+  <text x="232" y="256" class="m" font-size="22.5" font-weight="600" fill="#F4F1EC">5.43<tspan font-size="11" font-weight="400" dx="5" fill="#8D887E">GiB</tspan></text>
+  <text x="232" y="276" class="m" font-size="9.6" fill="#646058">51.24s · 0% speed penalty</text>
+  <rect x="388" y="202" width="162" height="88" rx="6" fill="#13151C" stroke="#2B3040" stroke-width="1"/>
+  <text x="402" y="226" class="m" font-size="10.2" font-weight="500" fill="#8D887E">WAN 2.2 A14B (28B)</text>
+  <text x="402" y="256" class="m" font-size="22.5" font-weight="600" fill="#F4F1EC">7.78x<tspan font-size="11" font-weight="400" dx="5" fill="#8D887E">(44.7s)</tspan></text>
+  <text x="402" y="276" class="m" font-size="9.6" fill="#646058">LightX2V 4-step vs 347.5s</text>
+  <rect x="558" y="202" width="162" height="88" rx="6" fill="#13151C" stroke="#2B3040" stroke-width="1"/>
+  <text x="572" y="226" class="m" font-size="10.2" font-weight="500" fill="#8D887E">1024px WARM IMAGE</text>
+  <text x="572" y="256" class="m" font-size="22.5" font-weight="600" fill="#F4F1EC">2.51<tspan font-size="11" font-weight="400" dx="5" fill="#8D887E">sec</tspan></text>
+  <text x="572" y="276" class="m" font-size="9.6" fill="#646058">SageAttn (2.64s ed-server)</text>
+  <text x="48" y="316" class="m" font-size="10.8" fill="#646058">CUDA_VISIBLE_DEVICES=1 isolated · ffprobe / PyAV / PNG validated · github.com/sayomiyori</text>
+  <g transform="translate(776, 34)">
+    <text x="0" y="14" class="m" font-size="10" font-weight="500" fill="#8D887E">PCIe 4.0 ×16 · AMD EPYC 7543 · 503 GiB</text>
+    <rect x="280" y="2" width="104" height="18" rx="4" fill="#1E140B" stroke="#7C3D12" stroke-width="1"/>
+    <text x="332" y="14" text-anchor="middle" class="m" font-size="9.2" font-weight="600" fill="#FB923C">GPU 1 ISOLATED</text>
+    <line x1="14" y1="58" x2="14" y2="218" stroke="#2B3040" stroke-width="1.5"/>
+    <text x="8" y="138" text-anchor="end" class="m" font-size="8.8" fill="#646058" transform="rotate(-90 8 138)">NUMA 0</text>
+    <line x1="14" y1="60" x2="32" y2="60" stroke="#2B3040" stroke-width="1.5"/>
+    <circle cx="14" cy="60" r="3" fill="#46443F"/>
+    <rect x="32" y="32" width="352" height="58" rx="6" fill="#111319" stroke="#2B3040" stroke-width="1.2"/>
+    <circle cx="48" cy="52" r="3.5" fill="#46443F"/>
+    <text x="60" y="56" class="m" font-size="11.5" font-weight="600" fill="#C7C2BA">GPU 0</text>
+    <text x="370" y="56" text-anchor="end" class="m" font-size="10.5" font-weight="500" fill="#8D887E">24 GiB · LLM</text>
+    <text x="48" y="76" class="m" font-size="9.8" fill="#646058">seppia Qwen4-35B-A3B · untouched</text>
+    <line x1="14" y1="132" x2="32" y2="132" stroke="#F97316" stroke-width="1.5"/>
+    <circle cx="14" cy="132" r="3" fill="#FB923C"/>
+    <rect x="32" y="104" width="352" height="58" rx="6" fill="#161210" stroke="#F97316" stroke-width="1.2"/>
+    <circle cx="48" cy="124" r="3.5" fill="#FB923C"/>
+    <text x="60" y="128" class="m" font-size="11.5" font-weight="600" fill="#F4F1EC">GPU 1</text>
+    <text x="370" y="128" text-anchor="end" class="m" font-size="10.5" font-weight="500" fill="#FB923C">24 GiB · MEDIA LAB</text>
+    <text x="48" y="148" class="m" font-size="9.8" fill="#C7C2BA">sm_86 · tela / Comfy+LightX2V / edge-dit</text>
+    <line x1="14" y1="204" x2="32" y2="204" stroke="#2B3040" stroke-width="1.5"/>
+    <circle cx="14" cy="204" r="3" fill="#46443F"/>
+    <rect x="32" y="176" width="352" height="58" rx="6" fill="#111319" stroke="#2B3040" stroke-width="1.2"/>
+    <circle cx="48" cy="196" r="3.5" fill="#46443F"/>
+    <text x="60" y="200" class="m" font-size="11.5" font-weight="600" fill="#C7C2BA">GPU 2</text>
+    <text x="370" y="200" text-anchor="end" class="m" font-size="10.5" font-weight="500" fill="#8D887E">24 GiB · LLM</text>
+    <text x="48" y="220" class="m" font-size="9.8" fill="#646058">Strata Unbound · untouched</text>
+    <rect x="32" y="252" width="352" height="28" rx="5" fill="#0F1719" stroke="#115E59" stroke-width="1" stroke-dasharray="4 3"/>
+    <text x="208" y="270" text-anchor="middle" class="m" font-size="9.8" fill="#14B8A6">Pinned host-RAM encoder + async PCIe block ring (5.43 GiB peak)</text>
+  </g>
+</svg>

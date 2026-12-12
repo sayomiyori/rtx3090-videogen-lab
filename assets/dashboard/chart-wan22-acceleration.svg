@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="574" viewBox="0 0 1060 574" role="img" aria-label="Wan 2.2 TI2V 5B and Wan 2.2 T2V A14B FP8 end-to-end times across ComfyUI, LightX2V 4-step LoRA, SageAttention, and stable-diffusion.cpp">
+  <title>Wan 2.2 Video Acceleration on 1x RTX 3090</title>
+  <desc>Wan 2.2 TI2V 5B and Wan 2.2 T2V A14B FP8 end-to-end times across ComfyUI, LightX2V 4-step LoRA, SageAttention, and stable-diffusion.cpp</desc>
+  <style>
+    .s { font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+    .m { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
+  </style>
+  <rect width="1060" height="574" rx="8" fill="#0C0D12"/>
+  <rect x="0.5" y="0.5" width="1059" height="573" rx="7.5" fill="none" stroke="#2B3040" stroke-width="1"/>
+  <rect x="40" y="0" width="160" height="2" fill="#F97316"/>
+  <text x="40" y="42" class="s" font-size="20" font-weight="600" fill="#F4F1EC">Wan 2.2 acceleration: TI2V 5B &amp; T2V A14B MoE (832×480, 49f)</text>
+  <text x="40" y="64" class="m" font-size="11.2" fill="#8D887E">wall clock seconds (lower is better) · amber = fastest per weight class · teal = lowest VRAM</text>
+  <line x1="338.0" y1="102" x2="338.0" y2="520" stroke="#1F2330" stroke-width="1"/>
+  <text x="338.0" y="542" text-anchor="middle" class="m" font-size="10.5" fill="#646058">0s</text>
+  <line x1="468.5" y1="102" x2="468.5" y2="520" stroke="#1F2330" stroke-width="1"/>
+  <text x="468.5" y="542" text-anchor="middle" class="m" font-size="10.5" fill="#646058">100s</text>
+  <line x1="599.0" y1="102" x2="599.0" y2="520" stroke="#1F2330" stroke-width="1"/>
+  <text x="599.0" y="542" text-anchor="middle" class="m" font-size="10.5" fill="#646058">200s</text>
+  <line x1="729.5" y1="102" x2="729.5" y2="520" stroke="#1F2330" stroke-width="1"/>
+  <text x="729.5" y="542" text-anchor="middle" class="m" font-size="10.5" fill="#646058">300s</text>
+  <line x1="860.0" y1="102" x2="860.0" y2="520" stroke="#1F2330" stroke-width="1"/>
+  <text x="860.0" y="542" text-anchor="middle" class="m" font-size="10.5" fill="#646058">400s</text>
+  <rect x="24" y="112" width="1012" height="50" rx="6" fill="#13151C" stroke="#7C3D12" stroke-width="1"/>
+  <text x="322" y="134" text-anchor="end" class="s" font-size="12.5" font-weight="600" fill="#F4F1EC">Wan 2.2 5B · ComfyUI SDPA</text>
+  <text x="322" y="150" text-anchor="end" class="m" font-size="9.6" fill="#8D887E">20 steps · cfg=5.0 · resident FP16</text>
+  <rect x="338" y="126" width="43.5" height="22" rx="4" fill="#F97316"/>
+  <text x="391.5" y="141" class="m" font-size="11" font-weight="600" fill="#F4F1EC">33.33 s  (22.97 GiB · 1.00x)</text>
+  <text x="322" y="192" text-anchor="end" class="s" font-size="12.5" font-weight="500" fill="#F4F1EC">Wan 2.2 5B · ComfyUI + SageAttn</text>
+  <text x="322" y="208" text-anchor="end" class="m" font-size="9.6" fill="#646058">20 steps · cfg=5.0 · saves 1.12 GiB</text>
+  <rect x="338" y="184" width="43.8" height="22" rx="4" fill="#878279"/>
+  <text x="391.8" y="199" class="m" font-size="11" font-weight="500" fill="#C7C2BA">33.58 s  (21.85 GiB)</text>
+  <rect x="24" y="228" width="1012" height="50" rx="6" fill="#13151C" stroke="#7C3D12" stroke-width="1"/>
+  <text x="322" y="250" text-anchor="end" class="s" font-size="12.5" font-weight="600" fill="#F4F1EC">Wan 2.2 A14B · LightX2V 4-step (warm)</text>
+  <text x="322" y="266" text-anchor="end" class="m" font-size="9.6" fill="#8D887E">2 High + 2 Low LoRA · cfg=1.0</text>
+  <rect x="338" y="242" width="58.3" height="22" rx="4" fill="#F97316"/>
+  <text x="406.3" y="257" class="m" font-size="11" font-weight="600" fill="#F4F1EC">44.66 s  (23.03 GiB · 7.78x)</text>
+  <text x="322" y="308" text-anchor="end" class="s" font-size="12.5" font-weight="500" fill="#F4F1EC">Wan 2.2 A14B · LightX2V 4-step (cold)</text>
+  <text x="322" y="324" text-anchor="end" class="m" font-size="9.6" fill="#646058">Includes first-time LoRA load + patch</text>
+  <rect x="338" y="300" width="64.2" height="22" rx="4" fill="#878279"/>
+  <text x="412.2" y="315" class="m" font-size="11" font-weight="500" fill="#C7C2BA">49.18 s  (23.15 GiB · 7.06x)</text>
+  <rect x="24" y="344" width="1012" height="50" rx="6" fill="#13151C" stroke="#115E59" stroke-width="1"/>
+  <text x="322" y="366" text-anchor="end" class="s" font-size="12.5" font-weight="600" fill="#F4F1EC">Wan 2.2 5B · sd.cpp EasyCache</text>
+  <text x="322" y="382" text-anchor="end" class="m" font-size="9.6" fill="#8D887E">FlashAttn + --cache-mode easycache</text>
+  <rect x="338" y="358" width="78.8" height="22" rx="4" fill="#14B8A6"/>
+  <text x="426.8" y="373" class="m" font-size="11" font-weight="600" fill="#F4F1EC">60.37 s  (14.12 GiB · 1.53x vs FA)</text>
+  <text x="322" y="424" text-anchor="end" class="s" font-size="12.5" font-weight="500" fill="#F4F1EC">Wan 2.2 5B · sd.cpp FlashAttn</text>
+  <text x="322" y="440" text-anchor="end" class="m" font-size="9.6" fill="#646058">20 steps · AVI container (lowest VRAM)</text>
+  <rect x="338" y="416" width="120.6" height="22" rx="4" fill="#878279"/>
+  <text x="468.6" y="431" class="m" font-size="11" font-weight="500" fill="#C7C2BA">92.42 s  (14.12 GiB)</text>
+  <text x="322" y="482" text-anchor="end" class="s" font-size="12.5" font-weight="500" fill="#F4F1EC">Wan 2.2 A14B · ComfyUI 20-step base</text>
+  <text x="322" y="498" text-anchor="end" class="m" font-size="9.6" fill="#646058">10 High + 10 Low FP8 · cfg=3.5</text>
+  <rect x="338" y="474" width="453.4" height="22" rx="4" fill="#878279"/>
+  <text x="801.4" y="489" class="m" font-size="11" font-weight="500" fill="#C7C2BA">347.47 s  (21.61 GiB · 1.00x base)</text>
+</svg>
