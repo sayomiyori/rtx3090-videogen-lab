@@ -1,0 +1,48 @@
+# RTX 3090 Video & Image Generation Lab (`rtx3090-videogen-lab`)
+
+> Hardware-verified 8-stage video & image generation benchmark repository on an isolated NVIDIA RTX 3090 (`sm_86`, 24 GiB VRAM, stock clocks) backed by AMD EPYC 7543 (64 threads) and 503 GiB DDR4 RAM. Built as a companion lab to `sayomiyori/qwen4-35b-a3b-lab` to select and architect the optimal media serving stack for the 3rd RTX 3090 GPU.
+
+Repository: https://github.com/sayomiyori/rtx3090-videogen-lab
+Sibling LLM Lab: https://github.com/sayomiyori/qwen4-35b-a3b-lab
+Author: sayomiyori
+License: MIT
+
+## Headline Verified Numbers (GPU 1, Dec 12, 2026)
+
+- **MiniMax-H3 FL2VA (832x480, 73 frames + 32 kHz audio, 25 steps, INT8-ConvRot)**:
+  - `tela v0.5.18` Spark + TeaCache: **51.33 s** (`22.59 GiB` VRAM, **4.56x** faster than ComfyUI `233.89 s`).
+  - `tela v0.5.18` `--vram-budget 6gb` + Spark + TeaCache: **51.24 s** in **5.43 GiB VRAM** (`40/50` blocks streamed over PCIe, **0% streaming speed penalty**).
+  - `tela v0.5.18` Dense (`--spark off`): **73.43 s** (`23.22 GiB` VRAM, **3.19x** vs ComfyUI).
+  - `tela serve` (`--spark on`, pinned `Qwen3-VL 32B` in EPYC host RAM): **0.62–0.68 s** encode (`0.00 s` cache hit) vs **21.05 s** cold NVFP4 pageable load; `63.50 s` internal pipeline total.
+  - `ComfyUI` baseline (SDPA / SageAttention 1.0.6): **233.89 s** (`23.48 GiB`) / **235.86 s** (`23.33 GiB`).
+- **Wan 2.2 T2V A14B FP8 (28B dual-expert MoE, 832x480, 49 frames)**:
+  - `ComfyUI + SageAttention 1.0.6` 20-step baseline (`10 High + 10 Low`, `cfg=3.5`): **347.47 s** (`21.61 GiB` VRAM).
+  - `ComfyUI + SageAttention + LightX2V rank64 4-step LoRA` (`2 High + 2 Low`, `cfg=1.0`): **44.66 s** warm (**7.78x speedup**), **49.18 s** cold (**7.06x**), `23.03–23.15 GiB` VRAM.
+- **Wan 2.2 TI2V 5B FP16 (832x480, 49 frames, 20 steps)**:
+  - `ComfyUI` SDPA / SageAttention 1.0.6: **33.33 s** (`22.97 GiB`) / **33.58 s** (`21.85 GiB`).
+  - `stable-diffusion.cpp` (`571e42f`) FlashAttn / + `--cache-mode easycache`: **92.42 s** / **60.37 s** (**1.53x** speedup) at **14.12 GiB VRAM** (`.avi`).
+- **Wan 2.2 5B DiT-Only Offload & Cache Microbenchmark (20 steps, real weights)**:
+  - `cache-dit DBCache`: **6.75 s** loop (**1.86x** vs resident BF16 `12.53 s`), `10.58 GiB`.
+  - `mmgp` Async Pinned Shuttle (`4 GB` budget): **17.43 s** (`871.7 ms/step`) in **4.82 GiB VRAM** (**1.28x** faster step loop than pageable offload `22.30 s`).
+- **1024x1024 Image Generation (`FLUX.2-Klein-4B` 4-step / `Z-Image-Turbo` 8-step)**:
+  - `ComfyUI + SageAttention 1.0.6` warm FLUX.2: **2.51 s** (`16.82 GiB`, **1.20x** vs SDPA `3.02 s`).
+  - `edge-dit.cpp` `ed-server` warm FLUX.2 (`Q8_0` GGUF): **2.64 s** internal compute (`1.78 s` sampling, `13.67 GiB`); `ed-cli` cold `GGUF Q8_0` **6.76 s**; `sd-cli` FlashAttn cold **7.40 s** (`12.36 GiB`).
+  - `Z-Image-Turbo` warm `ComfyUI`: **5.52 s** (`sd-cli` FlashAttn cold **16.01 s**).
+
+## Quick Stack Verdict & Not Claimed
+
+- **3rd GPU Recommendation:** Run `sfumato-ai/tela` (`serve --spark on`) for MiniMax-H3, `ComfyUI + SageAttention + LightX2V 4-step` for Wan 2.2 & images, and `edge-dit.cpp` (`ed-server`) for zero-Python 1024px image serving.
+- **Not Claimed:** `sd-cli` MiniMax-H3 (rejects packed NVFP4 scales `[1600, 5120, 1, 1]`), `tela serve v0.5.18 --step-cache tea` (Bus error in daemon init; verified in CLI `render`), `edge-dit.cpp` on packed NVFP4 MiniMax-H3/standalone Wan 2.2, Blackwell native FP8/NVFP4 Tensor Core throughput on Ampere `sm_86`, VBench/FVD quality scores.
+
+## Documentation Map
+
+- [English Overview](README.md)
+- [Russian Overview](README.ru.md)
+- [8-Stage Benchmark Log](docs/stages.md)
+- [Engines & Audited Repos](docs/engines.md)
+- [Borrow Matrix for RTX 3090 + 503 GiB RAM](docs/borrow-matrix.md)
+- [Methodology & Test Rig](docs/methodology.md)
+- [Setup & Exact Commands](docs/setup.md)
+- [FAQ](docs/faq.md)
+- [Machine-Readable Telemetry](benchmarks/results.json)
+- [Raw Logs & runs.csv](benchmarks/raw/README.md)
