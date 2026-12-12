@@ -67,6 +67,7 @@ On a single **RTX 3090 (`sm_86`) + 503 GiB host RAM**, the optimal stack splits 
 - **Wan 2.2 T2V A14B FP8 (28B dual-expert MoE, `832×480`, 49 frames):** Stacking **LightX2V rank64 4-step distilled LoRAs** (`2 High + 2 Low`, `cfg=1.0`) in `ComfyUI + SageAttention 1.0.6` cuts wall clock from **`347.47 s`** (20-step baseline) to **`44.66 s` warm** (**7.78× speedup**) and `49.18 s` cold (**7.06×**).
 - **1024×1024 Image Generation (`FLUX.2-Klein-4B` 4-step / `Z-Image-Turbo` 8-step):** Warm `ComfyUI + SageAttention 1.0.6` hits **`2.51 s`** (`16.82 GiB`, **1.20×** faster than SDPA `3.02 s`), while zero-Python `edge-dit.cpp` `ed-server` hits **`2.64 s` internal compute** (`1.78 s` sampling via cuDNN SDPA) and pre-quantized `ed-convert` `GGUF Q8_0` loads cold in **`6.76 s`** (`13.67 GiB`).
 - **Borrowed Patterns Implemented (`runtime/`):** Combining `tela`/`cache-dit`/`mmgp` into [`runtime/pinned_ring.py`](runtime/pinned_ring.py) + [`runtime/residual_cache.py`](runtime/residual_cache.py) executes the real `Wan 2.2 5B` 20-step DiT loop on GPU 1 in **`7.72 s`** (`386 ms/step`, **2.26×** faster than `mmgp_pinned` `17.43 s` while using less VRAM: **`4.21 GiB`** vs `4.82 GiB`).
+- **Video &amp; 2D Upscalers (`Stage 13`, `2×`):** `tela v0.5.20 --upscaler relayvsr:x2 --vram-budget 3gb` upscales `832×480` 73f + audio to `1664×960` in **`4.38 s`** (`2.20 GiB` VRAM, **5.9× faster** than cold ComfyUI `25.77 s`, or **`50.37 s`** chained onto H3 gen); `PULSE 2x FP16` finishes `1024→2048px` in **`0.10 s` warm** (`7.10 s` / `0.85 GiB` video); `4xRealWebPhoto_v4_dat2` fixed in **`BF16`** (vs `FP16` black `12 KB` PNG overflow) wins 2D fidelity (**`LPIPS 0.0923 FR`**, `halo_p99 18.67`); `Kandinsky ImageSR 2.0 W4A8` leads 2D DiT upscalers (**`9.10 s` warm**, `7.43 GiB`).
 
 | Workload (`GPU 1` · `RTX 3090 24 GiB sm_86`) | Baseline | Best Measured Result | Speedup / Benefit | Stack |
 | :--- | ---: | ---: | ---: | :--- |
@@ -76,6 +77,7 @@ On a single **RTX 3090 (`sm_86`) + 503 GiB host RAM**, the optimal stack splits 
 | **Wan 2.2 TI2V 5B** (`832×480`, 49f, 20 steps, `.mp4`/`.avi`) | `92.42 s` (`sd`) | **`33.33 s`** (Comfy) · **`60.37 s`** (`14.12 GiB`) | **1.53×** EasyCache (`sd`) | `ComfyUI SDPA` / `sd-cli --cache-mode easycache` |
 | **FLUX.2-Klein-4B** (`1024×1024`, 4 steps, warm) | `3.02 s` | **`2.51 s`** (`2.64 s` `ed-server` compute) | **1.20×** | `ComfyUI + SageAttn 1.0.6` / `edge-dit.cpp` |
 | **Wan 2.2 5B DiT-only Offload & Cache** (20 steps) | `17.43 s` (`mmgp`) | **`6.75 s`** (`DBCache`) · **`7.72 s`** (**`4.21 GiB`**) | **2.26×** vs `mmgp` @ 4.2 GiB | `cache-dit` / `runtime/` (`PinnedRing` + `ResidualCache`) |
+| **Video &amp; 2D `2×` Upscalers** (`→1664×960` / `→2048px`) | `25.77 s` (`Comfy` VSR) | **`4.38 s`** (`2.20G` vid) · **`0.10 s`** (`PULSE`) · **`9.10 s`** (`Kandinsky W4A8`) | **5.9×** VSR · **`LPIPS 0.092`** (`DAT-2 BF16`) | `tela RelayVSR` / `PULSE 2x` / `DAT-2 BF16` / `Kandinsky SR` |
 
 ---
 
@@ -212,6 +214,9 @@ For dedicating **GPU 2/3 (`RTX 3090 24 GiB sm_86`)** to media generation alongsi
 1. **Primary MiniMax-H3 Video+Audio Daemon:** **`sfumato-ai/tela` (`v0.5.20 serve --spark on --step-cache tea`)** — **`40.11 s`–`45.13 s` HTTP** (**5.83×** faster than ComfyUI `233.89 s`), `0.00 s` disk BlobStore / `0.62 s` pinned 32B prompt encoding, and **`5.43 GiB`** zero-penalty streaming whenever other jobs need VRAM headroom.
 2. **Primary Wan 2.2 &amp; Image Daemon:** **`ComfyUI` + `SageAttention` + `LightX2V` 4-step LoRA** — **`44.66 s`** on 28B MoE Wan 2.2 A14B (`7.78×` speedup), **`2.51 s`** warm 1024px `FLUX.2-Klein-4B`, **`33.33–33.58 s`** Wan 2.2 5B.
 3. **Standalone C++ Microservice Alternative &amp; Custom `runtime/` Toolkit:** **`THU-MIG/edge-dit.cpp` (`ed-server` + `ed-convert` `Q8_0`)** for `2.64 s` internal compute (`13.67 GiB` VRAM), **`stable-diffusion.cpp`** for `14.12 GiB` Wan 2.2 5B (`60.37 s` with `EasyCache`), and [`runtime/`](runtime/__init__.py) when wrapping custom PyTorch DiTs (`7.72 s` @ `4.21 GiB`).
+4. **Video &amp; 2D Upscaling:** **`tela v0.5.20 --upscaler relayvsr:x2 --vram-budget 3gb`** (`4.38 s` @ `2.20 GiB` for 73f `1664×960`, or chained in `+3.24 s`), **`PULSE 2x FP16`** (`0.10 s` warm 2D, `7.10 s` @ `0.85 GiB` video with best FR LPIPS `0.1125`), **`4xRealWebPhoto_v4_dat2` (`BF16`)** for photo fidelity (`LPIPS 0.0923`, `halo_p99 18.67`), and **`Kandinsky ImageSR 2.0 W4A8`** (`9.10 s` warm) for 2D diffusion detail.
+
+> **Always-On `< 20 GiB` Co-Residency Pattern:** With `503 GiB` host RAM, `ed-server` (`FLUX.2-Klein-4B Q8_0`, `13.67 GiB`) + `PULSE 2x` (`0.56 GiB`) + `tela v0.5.20 --vram-budget 6gb --upscaler relayvsr:x2` (`5.43 GiB`) fit inside `24 GiB` simultaneously (`~19.7 GiB`) with `GpuLeaseManager` serializing active execution in [`runtime/media_router.py`](runtime/media_router.py), while `Wan 2.2 A14B LightX2V`, `nunchaku INT4`, and full-VRAM `tela serve` run under an exclusive lease.
 
 ---
 
@@ -274,15 +279,15 @@ Snapshot: [`logs/rig/rig-snapshot-2026-12-12.txt`](logs/rig/rig-snapshot-2026-12
 Exact build/launch flags and traps: [`docs/setup.md`](docs/setup.md). Telemetry runner: [`bench/measure.py`](bench/measure.py). Raw dataset: [`benchmarks/results.json`](benchmarks/results.json) &amp; [`benchmarks/raw/runs.csv`](benchmarks/raw/runs.csv).
 
 ```bash
-# 1. MiniMax-H3 832x480 73f+audio peak speed vs 6 GiB streaming on tela v0.5.18
-CUDA_VISIBLE_DEVICES=1 tela render \
+# 1. MiniMax-H3 832x480 73f+audio (6 GiB streaming) + 2x RelayVSR upscale -> 1664x960 in tela v0.5.20
+PATH="$HOME/.local/bin:$PATH" CUDA_VISIBLE_DEVICES=1 tela render \
   --models /srv/models/videogen-3090-lab/models/tela \
   --checkpoint minimax_h3_fl2va_pruned_int8_convrot.safetensors \
   --quant dit=int8 --quant vae-video-dec=int8 \
   --vram-budget 6gb --spark on --spark-topk 0.15 --spark-warmup 0.12 \
   --step-cache tea --step-cache-thresh 0.30 --lora none --sampler euler \
   --cfg 1.0 --steps 25 --shift 6/3 --size 832x480 --frames 73 --audio generate \
-  --seed 42 --prompt @bench/prompt.txt -o out.mp4
+  --upscaler relayvsr:x2 --seed 42 --prompt @bench/prompt.txt -o out_1664x960.mp4
 
 # 2. Isolated ComfyUI + SageAttention + LightX2V 4-step Wan 2.2 A14B benchmark
 python3 bench/track_c_lightx2v.py

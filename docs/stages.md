@@ -1,6 +1,6 @@
 # Benchmark Stages Log
 
-[Back to README](../README.md) · [Engines](engines.md) · [Borrow Matrix](borrow-matrix.md) · [Methodology](methodology.md) · [Setup](setup.md)
+[Back to README](../README.md) · [Engines](engines.md) · [Upscalers](upscalers.md) · [Borrow Matrix](borrow-matrix.md) · [Methodology](methodology.md) · [Setup](setup.md)
 
 Chronological engineering log of all test tracks executed on `hardpro-llm` **GPU 1 (`RTX 3090 24 GiB, sm_86`)** on 12 December 2026. Every pass, failure, workaround, and verified metric is kept intact.
 
@@ -18,6 +18,7 @@ Chronological engineering log of all test tracks executed on `hardpro-llm` **GPU
 | 10 | Borrow implementation — [`runtime/`](../runtime/__init__.py) modules & GPU 1 verification | `PinnedRingRunner` + `ResidualCache`: **`7.72 s`** Wan 5B 20-step DiT loop @ **`4.21 GiB`** (**2.26×** vs `mmgp_pinned`); `5/5` tests pass on both CPU-only Python and GPU PyTorch |
 | 11 | `nunchaku 1.2.1` SVDQuant INT4 (`Z-Image-Turbo` 1024px) | **`3.29 s`** warm / **`3.59 s`** cold (**1.68×** vs ComfyUI BF16 `5.52 s`, **`16.10 GiB`** VRAM = **−6.05 GiB**) |
 | 12 | Perceptual quality audit & upstream `tela` issue | Evaluated `VMAF`, `SSIM`, `PSNR`, `LPIPS`, `CLIP`, VBench metrics & `r3d_18` (`benchmarks/quality.json`); opened [`sfumato-ai/tela#309`](https://github.com/sfumato-ai/tela/issues/309) |
+| 13 | Video &amp; 2D Upscalers + `STUDIO-ARTEGRA v6` Halo Audit | `tela` `RelayVSR` **`4.38 s @ 2.20 GiB`** (`5.9×` vs ComfyUI); `PULSE 2x` **`0.10 s`** warm; `Kandinsky SR 2.0 W4A8` **`9.10 s`**; `DAT-2` `BF16` fix (`LPIPS 0.0923`, `halo 18.67`) |
 
 ---
 

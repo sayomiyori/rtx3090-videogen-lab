@@ -1,6 +1,6 @@
 # FAQ — RTX 3090 Video & Image Generation
 
-[Back to README](../README.md) · [Stages](stages.md) · [Engines](engines.md) · [Borrow Matrix](borrow-matrix.md) · [Setup](setup.md)
+[Back to README](../README.md) · [Stages](stages.md) · [Engines](engines.md) · [Upscalers](upscalers.md) · [Borrow Matrix](borrow-matrix.md) · [Setup](setup.md)
 
 Short hardware-grounded answers from real runs on **GPU 1 (`RTX 3090`, 24 GiB VRAM, `sm_86`, AMD EPYC 7543, 503 GiB RAM)**.
 
@@ -8,7 +8,7 @@ Short hardware-grounded answers from real runs on **GPU 1 (`RTX 3090`, 24 GiB VR
 
 ### Can a single RTX 3090 run MiniMax-H3 video+audio at reasonable speed?
 
-Yes — **51.33 s** (`832×480`, 73 frames + 32 kHz stereo audio, 25 steps, `INT8-ConvRot`) on `tela v0.5.18` with `--spark on` + `--step-cache tea`, down from **233.89 s** in ComfyUI (**4.56× speedup**). Even Dense `tela` without caches finishes in **73.43 s** (**3.19×**).
+Yes — **`40.11 s`** on `tela v0.5.20 serve --spark on --step-cache tea` (`5.83×` vs ComfyUI's `233.89 s`; `47.13 s` CLI via persistent disk prompt BlobStore, down from `51.33 s` in `v0.5.18`). Even Dense `tela v0.5.20` without caches finishes in **`72.62 s`** (`73.43 s` in `v0.5.18`).
 
 ### How do I keep a 20+ GB model from OOM'ing alongside other workloads on a 24 GiB GPU?
 
@@ -36,4 +36,10 @@ On `Wan 2.2 TI2V 5B` (`832×480`, 49 frames, 20 steps), PyTorch 2.9's cuDNN SDPA
 
 ### Should I use FP8 or INT8 on RTX 3090 (`sm_86`)?
 
-Prefer **`INT8` / `Q8_0` / `INT8-ConvRot` / `SVDQuant W4A4`**. Ampere (`sm_86`) lacks native FP8/NVFP4 Tensor Core MMA instructions — ComfyUI's own `comfy_kitchen` reports `Native ops: convrot_w4a4, int8_tensorwise, w6a8_int8, asym_w4a8_int8` while explicitly listing `float8_e4m3fn, float8_e5m2, nvfp4, mxfp8` as **emulated ops** on `sm_86`.
+Prefer **`INT8` / `Q8_0` / `INT8-ConvRot` / `AsymW4A8` / `SVDQuant W4A4`**. Ampere (`sm_86`) lacks native FP8/NVFP4 Tensor Core MMA instructions — ComfyUI's own `comfy_kitchen` reports `Native ops: convrot_w4a4, int8_tensorwise, w6a8_int8, asym_w4a8_int8` while explicitly listing `float8_e4m3fn, float8_e5m2, nvfp4, mxfp8` as **emulated ops** on `sm_86`.
+
+### Which upscalers should run on GPU 1, and why did `4xRealWebPhoto_v4_dat2` produce black PNGs in FP16?
+
+- **Fast video `2×` (`832×480 → 1664×960`):** `tela v0.5.20 --upscaler relayvsr:x2 --vram-budget 3gb` (`4.38 s`, `2.20 GiB` VRAM, `5.9×` faster than ComfyUI) or `PULSE 2x FP16` (`7.10 s` total / `2.61 s` GPU, `0.85 GiB`, `VMAF 87.26`, `LPIPS 0.1125 FR`).
+- **2D images (`1024 → 2048px`):** `PULSE 2x` (`0.10 s` warm, `0.56 GiB`), `Kandinsky ImageSR 2.0 W4A8` (`9.10 s` warm, `7.43 GiB`, best 2D DiT `LPIPS 0.1812 FR`), and **`4xRealWebPhoto_v4_dat2` in `torch.bfloat16`** (lowest `LPIPS 0.0923 FR` and lowest `halo_p99 18.67`). Never run `4xRealWebPhoto_v4_dat2` in `FP16` on Ampere: spatial-attention activations silently overflow to `NaN` (emitting a black `12 KB` PNG); native `BF16` fixes it completely.
+- **What about `STUDIO-ARTEGRA v6`?** Audited as a multi-pass creative ArchViz image restyler rather than a video upscaler; its standalone [`v4_finish_halo` (`edge3f`)](upscalers.md) preserves geometry (`PSNR 31.25 dB`, `SSIM 0.9006 FR`) at `+35.86 s` CPU SciPy cost per `2048px` image.

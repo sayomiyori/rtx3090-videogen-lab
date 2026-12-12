@@ -1,6 +1,13 @@
 videogen_lab:
   base_path: /srv/models/videogen-3090-lab/models
+  checkpoints: checkpoints
+  controlnet: controlnet
+  diffusion_models: diffusion_models
   loras: loras
+  upscale_models: upscale_models
+  vae: vae
+  sam: sam
+  custom_nodes: /srv/models/videogen-3090-lab/custom_nodes
 
 wan22_a14b:
   base_path: /srv/models/weights/Wan2.2-T2V-A14B-FP8

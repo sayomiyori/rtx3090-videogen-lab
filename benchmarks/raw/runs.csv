@@ -41,3 +41,33 @@ tela-v0520-h3-73f-25step-spark-tea,tela-v0.5.20-spark-tea,minimax_h3_fl2va_int8,
 tela-v0520-h3-73f-25step-spark-tea-reblock,tela-v0.5.20-spark-tea-reblock,minimax_h3_fl2va_int8,t2va_480p_73f_25step,1,0,47.195,23133.0,22.59,3.481,335.4,96.3,76.0,2057238,True,832,480,73,True
 tela-v0520-h3-73f-25step-6gb-stream,tela-v0.5.20-6gb-stream,minimax_h3_fl2va_int8,t2va_480p_73f_25step,1,0,52.205,5561.0,5.43,20.914,317.4,85.7,76.0,2057238,True,832,480,73,True
 nunchaku-zimage-int4-1024,nunchaku-svdq-int4-r32,z_image_turbo_svdq_int4,image_1024_8step,1,0,73.642,16485.0,16.1,19.152,61.3,9.6,59.0,1444093,True,1024,1024,,
+tela-relayvsr-vid-auto,tela v0.5.20 RelayVSR,relayvsr_x2_int8_convrot,832x480->1664x960 73f+audio (auto),1,0,4.597,5693.0,5.56,2.031,202.8,40.4,72.0,6434232,True,1664,960,73,True
+tela-relayvsr-vid-3gb,tela v0.5.20 RelayVSR (3gb),relayvsr_x2_int8_convrot,832x480->1664x960 73f+audio (--vram-budget 3gb),1,0,4.375,2255.0,2.2,2.342,240.0,45.8,72.0,6513712,True,1664,960,73,True
+tela-relayvsr-vid-fr,tela v0.5.20 RelayVSR (FR),relayvsr_x2_int8_convrot,416x240->832x480 73f FR pair,1,0,2.419,5345.0,5.22,0.829,193.9,22.8,70.0,2112560,True,832,480,73,True
+tela-seedvr2-3b-vid,tela v0.5.20 SeedVR2 3B,seedvr2_3b_int8_convrot,832x480->1664x960 73f+audio,1,0,57.473,20431.0,19.95,2.295,330.8,92.3,76.0,7327314,True,1664,960,73,True
+tela-seedvr2-3b-vid-fr,tela v0.5.20 SeedVR2 3B (FR),seedvr2_3b_int8_convrot,416x240->832x480 73f FR pair,1,0,16.136,5927.0,5.79,1.052,304.1,81.1,75.0,2222768,True,832,480,73,True
+tela-chained-h3-relayvsr,tela v0.5.20 H3+RelayVSR,minimax_h3+relayvsr_x2,Chained 832x480 gen -> 1664x960 73f+audio,1,0,50.373,23131.0,22.59,3.229,331.6,93.8,76.0,6754681,True,1664,960,73,True
+tela-relayvsr-img-2048,tela v0.5.20 RelayVSR (2D),relayvsr_x2_int8_convrot,1024x1024->2048x2048 PNG,1,0,1.686,5445.0,5.32,0.61,179.1,2.5,69.0,7741915,True,2048,2048,,
+tela-relayvsr-img-3gb,tela v0.5.20 RelayVSR (2D 3gb),relayvsr_x2_int8_convrot,1024x1024->2048x2048 PNG (--vram-budget 3gb),1,0,1.539,2007.0,1.96,1.226,202.7,35.7,71.0,7775767,True,2048,2048,,
+tela-relayvsr-img-fr,tela v0.5.20 RelayVSR (2D FR),relayvsr_x2_int8_convrot,512x512->1024x1024 FR PNG,1,0,1.425,5267.0,5.14,0.622,201.4,2.7,69.0,2017528,True,1024,1024,,
+tela-seedvr2-3b-img-2048,tela v0.5.20 SeedVR2 3B (2D),seedvr2_3b_int8_convrot,1024x1024->2048x2048 PNG,1,0,4.394,5091.0,4.97,0.935,229.1,41.8,72.0,6623345,True,2048,2048,,
+tela-seedvr2-3b-img-fr,tela v0.5.20 SeedVR2 3B (2D FR),seedvr2_3b_int8_convrot,512x512->1024x1024 FR PNG,1,0,3.021,3575.0,3.49,0.83,207.3,33.3,69.0,1879550,True,1024,1024,,
+kandinsky-w4a8-img-2048,Kandinsky ImageSR 2.0 W4A8,Kandinsky-ImageSR-2.0-W4A8-ConvRot,1024x1024->2048x2048 PNG (cold+warm),1,0,32.96,7613.0,7.43,1.347,250.2,61.1,68.0,7353565,True,2048,2048,,
+kandinsky-w4a8-img-fr,Kandinsky ImageSR 2.0 W4A8 (FR),Kandinsky-ImageSR-2.0-W4A8-ConvRot,512x512->1024x1024 FR PNG,1,0,10.819,7561.0,7.38,1.353,200.0,32.1,68.0,1918590,True,1024,1024,,
+dat2-img-2048,Spandrel DAT-2 BF16 (Artegra Stage-0),4xRealWebPhoto_v4_dat2,1024x1024->2048x2048 PNG (cold+warm),1,0,38.189,4913.0,4.8,2.175,298.9,83.9,71.0,6731613,True,2048,2048,,
+dat2-img-fr,Spandrel DAT-2 BF16 (FR),4xRealWebPhoto_v4_dat2,512x512->1024x1024 FR PNG,1,0,5.964,4783.0,4.67,1.742,197.2,35.5,70.0,1735630,True,1024,1024,,
+realplksr-img-2048,Spandrel RealPLKSR,4xNomosWebPhoto_RealPLKSR,1024x1024->2048x2048 PNG (cold+warm),1,0,7.517,1105.0,1.08,1.051,230.4,41.1,70.0,7324068,True,2048,2048,,
+realplksr-img-fr,Spandrel RealPLKSR (FR),4xNomosWebPhoto_RealPLKSR,512x512->1024x1024 FR PNG,1,0,3.725,687.0,0.67,0.849,139.0,4.0,65.0,1672978,True,1024,1024,,
+pulse2x-img-2048,PULSE 2x FP16 (CC0 CNN),2x_pulse,1024x1024->2048x2048 PNG (cold+warm),1,0,4.559,575.0,0.56,0.589,156.6,9.2,63.0,6879863,True,2048,2048,,
+pulse2x-img-fr,PULSE 2x FP16 (FR),2x_pulse,512x512->1024x1024 FR PNG,1,0,3.309,481.0,0.47,0.584,135.8,2.1,62.0,1636327,True,1024,1024,,
+realplksr-vid-1664,Spandrel RealPLKSR (Video 73f),4xNomosWebPhoto_RealPLKSR,832x480->1664x960 73f+audio,1,0,22.885,1883.0,1.84,2.541,287.7,69.5,71.0,6012442,True,1664,960,73,True
+realplksr-vid-fr,Spandrel RealPLKSR (Vid FR),4xNomosWebPhoto_RealPLKSR,416x240->832x480 73f FR pair,1,0,7.565,937.0,0.92,0.931,230.9,41.8,71.0,1838049,True,832,480,73,True
+pulse2x-vid-1664,PULSE 2x FP16 (Video 73f),2x_pulse,832x480->1664x960 73f+audio,1,0,7.098,869.0,0.85,1.832,165.1,9.7,66.0,5660811,True,1664,960,73,True
+pulse2x-vid-fr,PULSE 2x FP16 (Vid FR),2x_pulse,416x240->832x480 73f FR pair,1,0,3.973,543.0,0.53,0.99,135.9,6.1,64.0,1723069,True,832,480,73,True
+artegra-v6-dehalo-2048,Artegra v6 Stage-0 + Halo Reduction,4xRealWebPhoto_v4_dat2 + v4_finish_halo(edge3f),1024x1024->2048x2048 PNG (cold+warm BF16+edge3f),1,0,110.827,4913.0,4.8,3.34,151.6,28.5,65.0,7268799,True,2048,2048,,
+artegra-v6-dehalo-fr,Artegra v6 Stage-0 + Halo Reduction (FR),4xRealWebPhoto_v4_dat2 + v4_finish_halo(edge3f),512x512->1024x1024 PNG FR pair,1,0,14.765,4783.0,4.67,1.303,148.8,13.1,60.0,1775442,True,1024,1024,,
+comfy-relayvsr-vid-cold,ComfyUI+Sage RelayVSR (Cold),relayvsr_x2_int8_convrot,832x480->1664x960 73f+audio (ComfyUI :8199 cold),1,0,25.767,7763.0,7.58,3.36,302.1,78.3,69.0,5170455,True,1664,960,73,True
+comfy-seedvr2-3b-vid,ComfyUI+Sage SeedVR2 3B,seedvr2_3b_int8_convrot,832x480->1664x960 73f+audio (ComfyUI :8199),1,0,158.566,17835.0,17.42,11.976,313.9,92.1,76.0,5805117,True,1664,960,73,True
+comfy-seedvr2-3b-img-2048,ComfyUI+Sage SeedVR2 3B (Img),seedvr2_3b_int8_convrot,1024x1024->2048x2048 PNG (ComfyUI :8199),1,0,8.126,6651.0,6.5,0.122,298.3,78.9,73.0,6076937,True,2048,2048,,
+comfy-zimage-creative-2048-cold,ComfyUI+Sage Z-Image-Turbo Creative (Cold),4xRealWebPhoto_v4_dat2.safetensors + z_image_turbo_bf16,1024x1024->2048x2048 PNG Creative (ComfyUI :8199 cold),1,0,37.779,22527.0,22.0,1.19,308.2,85.5,76.0,7050971,True,2048,2048,,
+comfy-zimage-creative-fr,ComfyUI+Sage Z-Image-Turbo Creative (FR),4xRealWebPhoto_v4_dat2.safetensors + z_image_turbo_bf16,512x512->1024x1024 PNG Creative FR pair,1,0,8.243,16351.0,15.97,0.855,292.8,76.1,74.0,1767504,True,1024,1024,,

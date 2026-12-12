@@ -139,6 +139,8 @@
 3. **Для 2D-апскейла картинок (`1024 → 2048`):** **`PULSE 2x FP16`** (`0,10 с` warm), **`4xRealWebPhoto DAT-2 BF16`** (эталон без ореолов, `LPIPS 0,092`), **`Kandinsky ImageSR 2.0 W4A8`** (`9,10 с` диффузионное восстановление деталей).
 4. **Лёгкий C++-демон и свой рантайм [`runtime/`](runtime/__init__.py):** **`edge-dit.cpp`** (`ed-server` + `ed-convert Q8_0` → `2,64 с`, `13,67 ГиБ`), **`stable-diffusion.cpp`** (`14,12 ГиБ` на Wan 2.2 5B с `EasyCache`), и модули [`runtime/`](runtime/__init__.py) для PyTorch DiT (**`7,72 с` @ `4,21 ГиБ`**, fail-closed SASS/perf-lint гейт).
 
+> **Постоянный Always-On контур (`< 20 ГиБ` из `24 ГиБ` без релоада весов):** `ed-server` (`FLUX.2-Klein-4B Q8_0`, `13,67 ГиБ`) + `PULSE 2x` (`0,56 ГиБ`) + `tela v0.5.20 --vram-budget 6gb --upscaler relayvsr:x2` (`5,43 ГиБ`) укладываются в `24 ГиБ` одновременно (`~19,7 ГиБ`) с очередью запросов через `GpuLeaseManager` в [`runtime/media_router.py`](runtime/media_router.py), а тяжёлые модели (`Wan 2.2 A14B`, `nunchaku INT4`, полный `tela serve`) берут эксклюзивный lease.
+
 ---
 
 ## Что заимствуем и модули `runtime/`
@@ -171,7 +173,8 @@
 
 Инструкции сборки и точные команды: [`docs/setup.md`](docs/setup.md).
 
-- [`docs/stages.md`](docs/stages.md) — хронология всех 12 этапов (`v0.5.20`, `runtime/`, `nunchaku`, аудит качества)
+- [`docs/stages.md`](docs/stages.md) — хронология всех 13 этапов (`v0.5.20`, `runtime/`, `nunchaku`, апскейлеры, аудит качества)
+- [`docs/upscalers.md`](docs/upscalers.md) — исследование `/last30days`, разбор `STUDIO-ARTEGRA v6` (`edge3f`) и 30 замеров апскейлеров
 - [`docs/engines.md`](docs/engines.md) — профили 7 протестированных движков и 4 изученных репо
 - [`docs/borrow-matrix.md`](docs/borrow-matrix.md) — матрица инженерных заимствований и модули `runtime/` (`5/5` тестов локально и на GPU)
 - [`docs/methodology.md`](docs/methodology.md) — стенд, изоляция GPU 1, промпт, телеметрия
