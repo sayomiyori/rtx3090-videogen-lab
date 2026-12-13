@@ -1,4 +1,15 @@
-"""Borrow-pattern runtime primitives for single-GPU media nodes with large host RAM."""
+"""Borrow-pattern runtime primitives and serving modules for single-GPU media nodes."""
+
+from .media_router import (
+    BackendRoute,
+    DEFAULT_ROUTES,
+    GpuLeaseManager,
+    IdlePrewarmGate,
+    VramLifecycleController,
+    adapt_request_payload,
+    resolve_route,
+)
+from .upscaler_server import UPSCALER_SPECS, UpscalerRegistry, resolve_upscaler_spec
 
 try:
     from .pinned_ring import HostBudget, PinnedBlockRing
@@ -11,7 +22,17 @@ except ImportError:  # Allow stdlib-only usage of media_router and perf_gate wit
 
 __all__ = [
     "AdaptiveResidualCache",
+    "BackendRoute",
     "CacheReport",
+    "DEFAULT_ROUTES",
+    "GpuLeaseManager",
     "HostBudget",
+    "IdlePrewarmGate",
     "PinnedBlockRing",
+    "UPSCALER_SPECS",
+    "UpscalerRegistry",
+    "VramLifecycleController",
+    "adapt_request_payload",
+    "resolve_route",
+    "resolve_upscaler_spec",
 ]

@@ -1,0 +1,35 @@
+=== SERVER UNIT TESTS ===
+test_adaptive_residual_cache_skips_middle_steps (__main__.RuntimeUnitTests.test_adaptive_residual_cache_skips_middle_steps) ... ok
+test_host_budget_bounds (__main__.RuntimeUnitTests.test_host_budget_bounds) ... ok
+test_host_budget_no_double_count (__main__.RuntimeUnitTests.test_host_budget_no_double_count) ... ok
+test_idle_prewarm_concurrent_foreground_refcount (__main__.RuntimeUnitTests.test_idle_prewarm_concurrent_foreground_refcount) ... ok
+test_idle_prewarm_yields_to_foreground (__main__.RuntimeUnitTests.test_idle_prewarm_yields_to_foreground) ... ok
+test_media_router_adapters_and_http_guards (__main__.RuntimeUnitTests.test_media_router_adapters_and_http_guards) ... ok
+test_media_router_routes_and_lease (__main__.RuntimeUnitTests.test_media_router_routes_and_lease) ... ok
+test_perf_gate_self_lint_and_sass_parse (__main__.RuntimeUnitTests.test_perf_gate_self_lint_and_sass_parse) ... ok
+test_pinned_block_ring_numerical_equivalence (__main__.RuntimeUnitTests.test_pinned_block_ring_numerical_equivalence) ... ok
+test_upscaler_server_routes_and_ampere_bf16_guard (__main__.RuntimeUnitTests.test_upscaler_server_routes_and_ampere_bf16_guard) ... ok
+test_vram_lifecycle_exclusive_handover (__main__.RuntimeUnitTests.test_vram_lifecycle_exclusive_handover) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 1.564s
+
+OK
+PRE_CHECK_GPU1_USED_MIB=4
+=== IDLE CO-RESIDENCY ===
+GPU1_IDLE_MIB= 17014.0
+APP: GPU-e90cf1fc-81b5-35eb-7366-54f3b9c9afc3, 1341139, /srv/models/videogen-3090-lab/engines/edge-dit.cpp/build-cuda/bin/ed-server, 12748
+APP: GPU-e90cf1fc-81b5-35eb-7366-54f3b9c9afc3, 1341138, /srv/models/videogen-3090-lab/engines/tela-v0.5.20/bin/tela, 3960
+APP: GPU-e90cf1fc-81b5-35eb-7366-54f3b9c9afc3, 1341140, /srv/models/videogen-3090-lab/venvs/accel/bin/python, 258
+HEALTH: {"status": "ready", "lifecycle_mode": "http", "active_model": null, "active_requests": 0, "total_served": 0, "bytes_prewarmed": 0, "prewarm_yields": 0, "always_on_healthy": true, "backends": {"http://127.0.0.1:8181": {"healthy": true, "status_code": 200, "path": "/readyz", "mode": "always_on", "latency_ms": 1.8}, "http://127.0.0.1:8182": {"healthy": true, "status_code": 200, "path": "/ed/v1/health", "mode": "always_on", "latency_ms": 0.8}, "http://127.0.0.1:8183": {"healthy": true, "status_code": 200, "path": "/readyz", "mode": "always_on", "latency_ms": 1.2}, "http://127.0.0.1:8199": {"healthy": false, "error": "<urlopen error [Errno 111] Connection refused>", "path": "/system_stats", "mode": "exclusive"}}}
+REQ_FLUX2: wall=3.385s peak_mib=18250.0 size=(1024, 1024) bytes=2753045
+REQ_PULSE2X: wall=1.808s peak_mib=17574.0 resp={"status": "ok", "model": "pulse2x", "dtype": "float16", "width": 2048, "height": 2048, "elapsed_s": 1.763, "mean_rgb": 108.98, "bytes": 6726448, "output_path": "/tmp/coresidency_verify/flux2_pulse2x.png", "vram_allocated_mib": 30.6}
+REQ_DAT2_BF16: wall=19.923s peak_mib=21964.0 post_unload_mib=17622.0 resp={"status": "ok", "model": "dat2-bf16", "dtype": "bfloat16", "width": 2048, "height": 2048, "elapsed_s": 19.881, "mean_rgb": 109.1, "bytes": 7029823, "output_path": "/tmp/coresidency_verify/flux2_dat2.png", "vram_allocated_mib": 140.0}
+REQ_MINIMAX_H3: wall=24.566s peak_mib=19026.0 resp={"completed_at": 1797173696, "created_at": 1797173671, "elapsed_s": 24.551, "error": null, "expires_at": 1797177296, "frames": 39, "height": 480, "id": "vid_00000015_be03b0b1", "model": "minimax_h3_fl2va_pruned_int8_convrot.safetensors", "object": "video", "progress": 100, "remixed_from_video_id": null, "seconds": "1.62", "size": "832x480", "status": "completed", "tela": {"cache_hit": false, "decode_ms": 3074.508948, "dit_ms": 17201.163280675188, "encode_ms": 908.403083, "io_ms": 390.756218, "wall_ms": 24551.31699}, "width": 832, "content_path": "/v1/videos/vid_00000015_be03b0b1/content"}
+MP4_BYTES=1184566 FFPROBE={"streams": [{"codec_type": "video", "width": 832, "height": 480, "nb_frames": "39"}, {"codec_type": "audio", "nb_frames": "52"}]}
+=== SYSTEMD-ANALYZE VERIFY ===
+=== POST-CLEANUP GPU STATE ===
+index, uuid, memory.used [MiB]
+0, GPU-f9246b7a-b212-935f-4735-b3a0e68bbb24, 20409 MiB
+1, GPU-e90cf1fc-81b5-35eb-7366-54f3b9c9afc3, 4 MiB
+2, GPU-76e07dc8-55ad-ddf3-4277-ee383ee83785, 22009 MiB

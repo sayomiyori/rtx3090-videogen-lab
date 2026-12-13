@@ -55,7 +55,8 @@ class HostBudget:
         if num_bytes < 0 or self.reserved_bytes + num_bytes > self.limit_bytes:
             return False
         avail = read_mem_available_bytes()
-        if avail is not None and avail - (self.reserved_bytes + num_bytes) < self.min_headroom_bytes:
+        # Live MemAvailable already reflects previously pinned allocations, so check only the marginal request.
+        if avail is not None and avail - num_bytes < self.min_headroom_bytes:
             return False
         return True
 
@@ -191,8 +192,17 @@ class PinnedBlockRing:
             step_fn(idx, self.blocks[idx])
             self.slot_free[slot].record(compute_stream)
 
-    def release(self) -> None:
+    def release(self, offload_persistent: bool = False) -> None:
+        """Release host pinned mirrors, GPU staging slabs, and optionally offload persistent blocks."""
         for mirror in self.mirrors.values():
             self.budget.release(mirror.total_bytes)
         self.mirrors.clear()
         self.stage_slots.clear()
+        self.slot_ready.clear()
+        self.slot_free.clear()
+        self.h2d_stream = None
+        if offload_persistent and torch is not None:
+            for idx in range(self.persistent_blocks):
+                self.blocks[idx].to("cpu")
+            if self.device.type == "cuda" and torch.cuda.is_available():
+                torch.cuda.empty_cache()

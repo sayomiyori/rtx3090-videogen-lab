@@ -1,0 +1,16 @@
+[Unit]
+Description=HARD-PRO Media Stack — edge-dit.cpp ed-server FLUX.2-Klein-4B Q8_0 (port 8182)
+ConditionPathIsMountPoint=/srv/models
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/srv/models/videogen-3090-lab
+EnvironmentFile=%h/.config/systemd/user/media-stack.env
+ExecStartPre=/usr/bin/python3 /srv/models/videogen-3090-lab/deploy/systemd/check_gpu_guard.py
+ExecStart=/srv/models/videogen-3090-lab/engines/edge-dit.cpp/build-cuda/bin/ed-server --backend cuda --diffusion-model /srv/models/videogen-3090-lab/models/gguf/flux-2-klein-4b-q8_0.gguf --llm /srv/models/hard-pro-content/comfyui/app/models/text_encoders/qwen_3_4b.safetensors --vae /srv/models/hard-pro-content/comfyui/app/models/vae/flux2-vae.safetensors --host 127.0.0.1 --port 8182
+Restart=on-failure
+RestartSec=5s
+
+[Install]
+WantedBy=hardpro-media-stack.target

@@ -55,7 +55,7 @@ Hardware-verified benchmarking of open video and image generation runtimes on an
 
 Seven runtimes were measured end-to-end on GPU 1 (`tela` `v0.5.18` &amp; `v0.5.20`, `ComfyUI`, `edge-dit.cpp`, `stable-diffusion.cpp`, `nunchaku` SVDQ-INT4, `cache-dit`, `mmgp`), four companion repositories were audited at the code level (`creatify-ai/native-video-inference`, `LightX2V`, `FastVideo`, `MagCache`), and **the key architectural patterns were implemented directly in [`runtime/`](runtime/__init__.py) and verified on GPU 1**. Every launch script, stdlib telemetry runner ([`bench/measure.py`](bench/measure.py)), perceptual quality evaluator ([`bench/quality_eval.py`](bench/quality_eval.py)), raw log, and `ffprobe`/PyAV/PNG validation stays in the repository.
 
-Every number below was measured on GPU 1. Unsupported checkpoints and gaps — `stable-diffusion.cpp` rejecting NVFP4 AWQ text-encoder scales (`[1600, 5120, 1, 1]`), `tela serve v0.5.18` crashing with `--step-cache tea` (fixed in **`v0.5.20`**; missing `ffmpeg` fail-fast reported upstream at [`sfumato-ai/tela#309`](https://github.com/sfumato-ai/tela/issues/309)), `edge-dit.cpp` requiring non-packed MiniMax-H3/Wan 2.1 weights, and Ampere (`sm_86`) emulating FP8/NVFP4 ops — are documented explicitly under [`#caveats`](#caveats).
+Every number below was measured on GPU 1. Unsupported checkpoints and gaps — `stable-diffusion.cpp` rejecting NVFP4 AWQ text-encoder scales (`[1600, 5120, 1, 1]`), `tela serve v0.5.18` crashing with `--step-cache tea` (fixed in **`v0.5.20`**; missing `ffmpeg` fail-fast reported &amp; fixed upstream at [`sfumato-ai/tela#309`](https://github.com/sfumato-ai/tela/issues/309)), `edge-dit.cpp` requiring non-packed MiniMax-H3/Wan 2.1 weights, and Ampere (`sm_86`) emulating FP8/NVFP4 ops — are documented explicitly under [`#caveats`](#caveats).
 
 ---
 
@@ -76,7 +76,7 @@ On a single **RTX 3090 (`sm_86`) + 503 GiB host RAM**, the optimal stack splits 
 | **Wan 2.2 T2V A14B FP8** (`832×480`, 49f, dual-expert MoE) | `347.47 s` | **`44.66 s`** warm (`49.18 s` cold) | **7.78×** (**7.06×** cold) | `ComfyUI + SageAttn + LightX2V` 4-step LoRA |
 | **Wan 2.2 TI2V 5B** (`832×480`, 49f, 20 steps, `.mp4`/`.avi`) | `92.42 s` (`sd`) | **`33.33 s`** (Comfy) · **`60.37 s`** (`14.12 GiB`) | **1.53×** EasyCache (`sd`) | `ComfyUI SDPA` / `sd-cli --cache-mode easycache` |
 | **FLUX.2-Klein-4B** (`1024×1024`, 4 steps, warm) | `3.02 s` | **`2.51 s`** (`2.64 s` `ed-server` compute) | **1.20×** | `ComfyUI + SageAttn 1.0.6` / `edge-dit.cpp` |
-| **Wan 2.2 5B DiT-only Offload & Cache** (20 steps) | `17.43 s` (`mmgp`) | **`6.75 s`** (`DBCache`) · **`7.72 s`** (**`4.21 GiB`**) | **2.26×** vs `mmgp` @ 4.2 GiB | `cache-dit` / `runtime/` (`PinnedRing` + `ResidualCache`) |
+| **Wan 2.2 5B DiT-only Offload & Cache** (20 steps) | `17.43 s` (`mmgp`) | **`6.75 s`** (`DBCache`) · **`7.72 s`** (**`4.21 GiB`**) | **2.26×** vs `mmgp` @ 4.2 GiB | `cache-dit` / `runtime/` (`PinnedBlockRing` + `AdaptiveResidualCache`) |
 | **Video &amp; 2D `2×` Upscalers** (`→1664×960` / `→2048px`) | `25.77 s` (`Comfy` VSR) | **`4.38 s`** (`2.20G` vid) · **`0.10 s`** (`PULSE`) · **`9.10 s`** (`Kandinsky W4A8`) | **5.9×** VSR · **`LPIPS 0.092`** (`DAT-2 BF16`) | `tela RelayVSR` / `PULSE 2x` / `DAT-2 BF16` / `Kandinsky SR` |
 
 ---
@@ -132,9 +132,9 @@ To isolate PyTorch PCIe offload overhead and cache-step skipping on real `wan2.2
 | Mode | 20-Step Loop | ms / Step | Setup | Total Wall | Peak VRAM | Host RAM Delta | Notes |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | :--- |
 | **`cache-dit DBCache`** (`Fn=4, warmup=4, rdt=0.12`) | **`6.75 s`** | **`337.2 ms`** | `1.74 s` | `16.07 s` | `10.58 GiB` | `+9.55 GiB` | **1.86×** speedup over resident BF16 |
-| **`runtime/` `PinnedRingRunner` + `ResidualCache`** | **`7.72 s`** | **`386.0 ms`** | `7.45 s` | `25.24 s` | **`4.21 GiB`** | `+19.18 GiB` | **2.26×** faster loop than `mmgp_pinned` at **60% less VRAM** than `cache-dit`; `10/20` cached |
+| **`runtime/` `PinnedBlockRing` + `AdaptiveResidualCache`** | **`7.72 s`** | **`386.0 ms`** | `7.45 s` | `25.24 s` | **`4.21 GiB`** | `+19.18 GiB` | **2.26×** faster loop than `mmgp_pinned` at **60% less VRAM** than `cache-dit`; `10/20` cached |
 | Resident BF16 (`24 GiB` all-on-GPU) | `12.53 s` | `626.5 ms` | `1.50 s` | `21.52 s` | `10.31 GiB` | `+9.57 GiB` | Reference baseline |
-| **`runtime/` `PinnedRingRunner` (no step cache)** | **`13.48 s`** | **`673.8 ms`** | `7.83 s` | `31.72 s` | **`4.21 GiB`** | `+17.44 GiB` | **1.29×** faster loop than `mmgp_pinned` (`8` persistent blocks + H2D copy stream) |
+| **`runtime/` `PinnedBlockRing` (no step cache)** | **`13.48 s`** | **`673.8 ms`** | `7.83 s` | `31.72 s` | **`4.21 GiB`** | `+17.44 GiB` | **1.29×** faster loop than `mmgp_pinned` (`8` persistent blocks + H2D copy stream) |
 | `cache-dit` Layerwise Async Offload (`buckets=2`) | `17.01 s` | `850.6 ms` | `11.07 s` | `40.18 s` | `13.66 GiB` | `+18.15 GiB` | Dual H2D/D2H copy streams; setup-heavy for 1 shot |
 | **`mmgp` Async Pinned Shuttle (`4 GB` budget)** | **`17.43 s`** | **`871.7 ms`** | `8.09 s` | `36.22 s` | **`4.82 GiB`** | `+14.32 GiB` | **1.28×** faster step loop than pageable offload |
 | `mmgp` Pageable Sequential Offload | `22.30 s` | `1,114.9 ms` | `0.57 s` | `31.22 s` | **`1.44 GiB`** | `+9.97 GiB` | Synchronous PCIe penalty without pinned host RAM |
@@ -174,6 +174,8 @@ Full dataset: [`benchmarks/quality.json`](benchmarks/quality.json) (evaluated on
 | **`sd.cpp` `EasyCache` vs `FlashAttn`** (`Wan 5B`) | `0.8990` | `27.56` | `5.89` | `0.1664` | `0.0607` | Higher `CLIP 35.87` (`0.960` subj), softer `laplacian_var 43.1` vs `75.7` |
 | **`Wan A14B` `LightX2V 4-step` vs `20-step`** | `0.5111` | `14.02` | `3.11` | `0.6561` | `0.2289` | Distilled LoRA trajectory differs pixel-wise; `Subj 0.912` &gt; `0.860`, sharper (`207.7`) |
 | **`nunchaku` `INT4 r32` warm** (`Z-Image-Turbo`) | — | — | — | — | — | Strong sharpness (`laplacian_var 179.7` vs Comfy BF16 `120.6`), `CLIP 33.18` (cold `30.76`) |
+| **5-Prompt `FLUX.2 Q8_0 vs BF16`** (`multiprompt`) | **`0.9743`** (`0.941–0.995`) | **`33.23`** | — | **`0.0161`** | — | [`multiprompt_quality.json`](benchmarks/multiprompt_quality.json) (`CLIP 36.39` vs `36.43`) |
+| **5-Prompt `H3 Spark+Tea vs Dense`** (`39f`) | **`0.9509`** (`0.861–0.992`) | **`35.34`** | `63.35` (`26.5–90.9`) | **`0.0638`** | **`0.0091`** | Portrait, neon text, arch, motion, tabletop (`Subj 0.9719` vs `0.9705`) |
 
 ---
 
@@ -216,7 +218,7 @@ For dedicating **GPU 2/3 (`RTX 3090 24 GiB sm_86`)** to media generation alongsi
 3. **Standalone C++ Microservice Alternative &amp; Custom `runtime/` Toolkit:** **`THU-MIG/edge-dit.cpp` (`ed-server` + `ed-convert` `Q8_0`)** for `2.64 s` internal compute (`13.67 GiB` VRAM), **`stable-diffusion.cpp`** for `14.12 GiB` Wan 2.2 5B (`60.37 s` with `EasyCache`), and [`runtime/`](runtime/__init__.py) when wrapping custom PyTorch DiTs (`7.72 s` @ `4.21 GiB`).
 4. **Video &amp; 2D Upscaling:** **`tela v0.5.20 --upscaler relayvsr:x2 --vram-budget 3gb`** (`4.38 s` @ `2.20 GiB` for 73f `1664×960`, or chained in `+3.24 s`), **`PULSE 2x FP16`** (`0.10 s` warm 2D, `7.10 s` @ `0.85 GiB` video with best FR LPIPS `0.1125`), **`4xRealWebPhoto_v4_dat2` (`BF16`)** for photo fidelity (`LPIPS 0.0923`, `halo_p99 18.67`), and **`Kandinsky ImageSR 2.0 W4A8`** (`9.10 s` warm) for 2D diffusion detail.
 
-> **Always-On `< 20 GiB` Co-Residency Pattern:** With `503 GiB` host RAM, `ed-server` (`FLUX.2-Klein-4B Q8_0`, `13.67 GiB`) + `PULSE 2x` (`0.56 GiB`) + `tela v0.5.20 --vram-budget 6gb --upscaler relayvsr:x2` (`5.43 GiB`) fit inside `24 GiB` simultaneously (`~19.7 GiB`) with `GpuLeaseManager` serializing active execution in [`runtime/media_router.py`](runtime/media_router.py), while `Wan 2.2 A14B LightX2V`, `nunchaku INT4`, and full-VRAM `tela serve` run under an exclusive lease.
+> **Verified Always-On Co-Residency, Live `systemd` Handover & I2V Chain (GPU 1):** With `503 GiB` host RAM, `ed-server` (`FLUX.2-Klein-4B Q8_0`, `12,748 MiB`) + `tela v0.5.20 serve --vram-budget 6gb --spark on --step-cache tea` (`3,960 MiB`) + [`runtime/upscaler_server.py`](runtime/upscaler_server.py) (`--resident pulse2x`, `258 MiB`) co-reside simultaneously at **`17,014 MiB` (`16.62 GiB`) idle** ([`coresidency_gpu1_verify.log`](benchmarks/raw/logs/coresidency_gpu1_verify.log)). Live `systemd --user` handover via [`runtime/media_router.py`](runtime/media_router.py) (`--lifecycle systemd`, [`systemd_handover_i2v_gpu1.log`](benchmarks/raw/logs/systemd_handover_i2v_gpu1.log)) ran end-to-end without OOM: Always-On `flux2-klein-4b` (`3.43 s`, `18,250 MiB`) → exclusive handover to `hardpro-media-comfyui.service` for `Wan 2.2 A14B LightX2V` (`57.39 s`, `22,297 MiB` peak) → Always-On restore + `flux2-klein-4b` (`15.44 s`, `17,316 MiB` restored) → chained **I2V + `RelayVSR x2`** (`FLUX.2 PNG` → `MiniMax-H3` `39f` → **`1664×960`**, `31.58 s`, `18,988 MiB` peak). Production [`deploy/systemd/`](deploy/systemd/hardpro-media-stack.target) targets **GPU 2** with fail-closed `check_gpu_guard.py`.
 
 ---
 
@@ -226,10 +228,12 @@ Full module-by-module teardown: [`docs/borrow-matrix.md`](docs/borrow-matrix.md)
 
 | Mechanism | Source Repo | Lab Implementation | Measured GPU 1 / Verification Effect |
 | :--- | :--- | :--- | :--- |
-| **Async Double-Buffered Pinned Block Ring** | `sfumato-ai/tela` · `mmgp` · `cache-dit` | [`runtime/pinned_ring.py`](runtime/pinned_ring.py) | `13.48 s` 20-step Wan 5B loop at **`4.21 GiB`** VRAM (`1.29×` vs `mmgp_pinned` `17.43 s`) |
-| **Calibrated L1 Residual Step Cache (`TeaCache` / `DBCache`)** | `tela` · `cache-dit` · `MagCache` | [`runtime/residual_cache.py`](runtime/residual_cache.py) | Combined with `PinnedRingRunner` drops Wan 5B loop to **`7.72 s`** (`10/20` cached steps, `4.21 GiB`) |
-| **Idle-Gated Pinned Pool + Engine Router** | `creatify-ai/native-video-inference` · `LightX2V` | [`runtime/media_router.py`](runtime/media_router.py) | Checks `/proc/meminfo`, routes each workload to its fastest GPU 1 engine, yields background pinning on live requests |
+| **Async Double-Buffered Pinned Block Ring** | `sfumato-ai/tela` · `mmgp` · `cache-dit` | [`runtime/pinned_ring.py`](runtime/pinned_ring.py) | `HostBudget` (`/proc/meminfo` headroom) + `PinnedBlockRing`: `13.48 s` 20-step Wan 5B loop at **`4.21 GiB`** VRAM (`1.29×` vs `mmgp_pinned` `17.43 s`) |
+| **Calibrated L1 Residual Step Cache (`TeaCache` / `DBCache`)** | `tela` · `cache-dit` · `MagCache` | [`runtime/residual_cache.py`](runtime/residual_cache.py) | `AdaptiveResidualCache` + `PinnedBlockRing` drops Wan 5B loop to **`7.72 s`** (`10/20` cached steps, `4.21 GiB`) |
+| **Unified 2D Upscaler Server (`pulse2x` Resident)** | `spandrel` · `PULSE` · `Kandinsky` · `Artegra` | [`runtime/upscaler_server.py`](runtime/upscaler_server.py) | Single CUDA context (`258 MiB` idle) for `pulse2x`, `realplksr`, `dat2-bf16` (strict `bfloat16`), `kandinsky-sr`, `artegra-dehalo` + `/unload` |
+| **Idle-Gated Prewarm + Engine Router + VRAM Lifecycle** | `creatify-ai/native-video-inference` · `LightX2V` | [`runtime/media_router.py`](runtime/media_router.py) | `IdlePrewarmGate` + `GpuLeaseManager` + `VramLifecycleController` + payload adapters across 12 routes (`:8180`) |
 | **Fail-Closed SASS Spill &amp; Static Perf Gate** | `sfumato-ai/tela` (`check_spills.py`, `perf_lint.py`) | [`runtime/perf_gate.py`](runtime/perf_gate.py) | `violations=0` on `runtime/`; `[perf_gate:sass] checked=3 findings=0` on `edge-dit.cpp` `.cu.o`; fails closed when `cuobjdump` missing |
+| **GPU 2 Production `systemd` Stack + Guard** | Host `hardpro-*` user units | [`deploy/systemd/`](deploy/systemd/hardpro-media-stack.target) | User units pinned to GPU 2 UUID + `check_gpu_guard.py` pre-flight check + [`deploy/install_systemd.sh`](deploy/install_systemd.sh) |
 
 ---
 
@@ -267,7 +271,7 @@ Snapshot: [`logs/rig/rig-snapshot-2026-12-12.txt`](logs/rig/rig-snapshot-2026-12
 | :--- | :--- |
 | **`sm_86` precision fallback** | Ampere lacks Blackwell `NVFP4` and Hopper `FP8` Tensor Core MMA: `comfy_kitchen` runs `int8_tensorwise`/`convrot_w4a4` natively and emulates `float8_e4m3fn`/`nvfp4`; `tela` falls back to `dequant_nvfp4_to_bf16` for `Qwen3-VL 32B` (`21.05 s` cold load -> `0.62 s` when pinned in `tela serve`). |
 | **`tela serve` TeaCache (`v0.5.18` → `v0.5.20`)** | `v0.5.18` `tela serve --step-cache tea` crashed on startup (`Bus error`); **`v0.5.20` fixes it cleanly** (`45.13 s` req 1, `40.11 s` req 2 warm HTTP). |
-| **`tela` `ffmpeg` fail-fast issue** | When `~/.local/bin` is absent from `PATH` (SSH/systemd), `tela v0.5.20` finishes 44–85 s of DiT/VAE compute before failing at `progress=99` with `ffmpeg: posix_spawnp failed`. Reported upstream at [`sfumato-ai/tela#309`](https://github.com/sfumato-ai/tela/issues/309). |
+| **`tela` `ffmpeg` fail-fast issue** | When `~/.local/bin` is absent from `PATH` (SSH/systemd), `tela v0.5.20` finished DiT/VAE compute before failing at `progress=99` (`ffmpeg: posix_spawnp failed`). Reported &amp; closed upstream at [`sfumato-ai/tela#309`](https://github.com/sfumato-ai/tela/issues/309) (`2026-12-12`). |
 | **MiniMax-H3 cross-engine formats** | `sd-cli` (`571e42f`) failed parsing packed NVFP4 AWQ scales `[1600, 5120, 1, 1]`, and `edge-dit.cpp` expects BF16 or `GGUF Q4_K_M/Q8_0` rather than packed Comfy NVFP4/INT8-ConvRot weights. |
 | **DiT-only vs End-to-End** | `cache-dit` and `mmgp` numbers measure the real `wan2.2_ti2v_5B_fp16` (`5.0B` DiT) 20-step Euler loop at `(1,48,13,30,52)` excluding text encoder &amp; VAE; every other chart row is full end-to-end wall time producing a verified `.mp4`/`.avi`/`.png`. |
 | **Perceptual quality scope** | [`benchmarks/quality.json`](benchmarks/quality.json) quantifies `VMAF`, `SSIM`, `PSNR`, `LPIPS` (AlexNet), `OpenCLIP` alignment, VBench-style subject consistency &amp; temporal flicker, and single-prompt Kinetics-400 `r3d_18` embedding distance (full 2048-clip FVD requires multi-thousand prompt suites). |
@@ -305,12 +309,13 @@ python scripts/make-charts.py
 | [`docs/stages.md`](docs/stages.md) | Chronological 13-stage engineering log (`v0.5.20`, `runtime/`, `nunchaku`, upscalers, quality) |
 | [`docs/upscalers.md`](docs/upscalers.md) | Video &amp; 2D upscaler `/last30days` research, Artegra v6 `edge3f` teardown, VMAF/LPIPS/halo audit |
 | [`docs/engines.md`](docs/engines.md) | Profile of all 7 tested engines and 4 audited codebases on Ampere `sm_86` |
-| [`docs/borrow-matrix.md`](docs/borrow-matrix.md) | Architectural borrow matrix &amp; implemented [`runtime/`](runtime/__init__.py) (`5/5` tests on CPU &amp; GPU) |
+| [`docs/borrow-matrix.md`](docs/borrow-matrix.md) | Architectural borrow matrix &amp; implemented [`runtime/`](runtime/__init__.py) (`12/12` tests on CPU &amp; GPU) |
 | [`docs/methodology.md`](docs/methodology.md) | Hardware specs, GPU 1 isolation, prompts, telemetry, and measurement traps |
 | [`docs/setup.md`](docs/setup.md) | Exact CUDA 12.8, `tela v0.5.20`, `nunchaku`, `ed-server`, `sd-cli`, ComfyUI &amp; quality-eval commands |
 | [`docs/faq.md`](docs/faq.md) | Concise answers on RTX 3090 `sm_86` video/image serving |
 | [`benchmarks/results.json`](benchmarks/results.json) | Single-source-of-truth metrics &amp; chart spec driving `scripts/make-charts.py` |
 | [`benchmarks/quality.json`](benchmarks/quality.json) | Full-reference (`VMAF`, `SSIM`, `PSNR`, `LPIPS`, `r3d_18`) + no-reference (`CLIP`, VBench) audit |
+| [`benchmarks/multiprompt_quality.json`](benchmarks/multiprompt_quality.json) | 5-prompt generalization audit (`FLUX.2 Q8_0 vs BF16` &amp; `MiniMax-H3 Spark+Tea vs Dense`) |
 | [`benchmarks/raw/`](benchmarks/raw/README.md) | Unedited server/CLI logs, `runs.jsonl`, `upscale_runs.jsonl`, and [`runs.csv`](benchmarks/raw/runs.csv) |
 | [`llms.txt`](llms.txt) | Structured summary for crawlers and AI assistants |
 

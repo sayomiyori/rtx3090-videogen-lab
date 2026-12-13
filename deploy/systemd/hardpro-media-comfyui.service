@@ -1,0 +1,16 @@
+[Unit]
+Description=HARD-PRO Media Stack — Isolated ComfyUI + SageAttention on-demand (port 8199)
+ConditionPathIsMountPoint=/srv/models
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/srv/models/hard-pro-content/comfyui/app
+EnvironmentFile=%h/.config/systemd/user/media-stack.env
+ExecStartPre=/usr/bin/python3 /srv/models/videogen-3090-lab/deploy/systemd/check_gpu_guard.py
+ExecStart=/srv/models/videogen-3090-lab/venvs/accel/bin/python /srv/models/hard-pro-content/comfyui/app/main.py --listen 127.0.0.1 --port 8199 --extra-model-paths-config /srv/models/videogen-3090-lab/bench/extra_paths.yaml --use-sage-attention --disable-auto-launch --output-directory /srv/models/videogen-3090-lab/outputs/comfy --temp-directory /srv/models/videogen-3090-lab/outputs/comfy_tmp
+Restart=on-failure
+RestartSec=5s
+
+[Install]
+WantedBy=default.target

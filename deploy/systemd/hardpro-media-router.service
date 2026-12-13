@@ -1,0 +1,15 @@
+[Unit]
+Description=HARD-PRO Media Stack — Unified OpenAI Media Router & VRAM Lifecycle (port 8180)
+ConditionPathIsMountPoint=/srv/models
+After=network.target hardpro-media-tela.service hardpro-media-edserver.service hardpro-media-upscaler.service
+
+[Service]
+Type=simple
+WorkingDirectory=/srv/models/videogen-3090-lab
+EnvironmentFile=%h/.config/systemd/user/media-stack.env
+ExecStart=/srv/models/videogen-3090-lab/venvs/accel/bin/python /srv/models/videogen-3090-lab/runtime/media_router.py --host 127.0.0.1 --port 8180 --lifecycle systemd
+Restart=on-failure
+RestartSec=3s
+
+[Install]
+WantedBy=hardpro-media-stack.target

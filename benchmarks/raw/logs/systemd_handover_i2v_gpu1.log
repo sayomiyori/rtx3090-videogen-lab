@@ -1,0 +1,37 @@
+=== SERVER UNIT TESTS ===
+test_adaptive_residual_cache_skips_middle_steps (__main__.RuntimeUnitTests.test_adaptive_residual_cache_skips_middle_steps) ... ok
+test_comfyui_wait_polling_holds_lease_until_history_complete (__main__.RuntimeUnitTests.test_comfyui_wait_polling_holds_lease_until_history_complete) ... ok
+test_host_budget_bounds (__main__.RuntimeUnitTests.test_host_budget_bounds) ... ok
+test_host_budget_no_double_count (__main__.RuntimeUnitTests.test_host_budget_no_double_count) ... ok
+test_idle_prewarm_concurrent_foreground_refcount (__main__.RuntimeUnitTests.test_idle_prewarm_concurrent_foreground_refcount) ... ok
+test_idle_prewarm_yields_to_foreground (__main__.RuntimeUnitTests.test_idle_prewarm_yields_to_foreground) ... ok
+test_media_router_adapters_and_http_guards (__main__.RuntimeUnitTests.test_media_router_adapters_and_http_guards) ... ok
+test_media_router_routes_and_lease (__main__.RuntimeUnitTests.test_media_router_routes_and_lease) ... ok
+test_perf_gate_self_lint_and_sass_parse (__main__.RuntimeUnitTests.test_perf_gate_self_lint_and_sass_parse) ... ok
+test_pinned_block_ring_numerical_equivalence (__main__.RuntimeUnitTests.test_pinned_block_ring_numerical_equivalence) ... ok
+test_upscaler_server_routes_and_ampere_bf16_guard (__main__.RuntimeUnitTests.test_upscaler_server_routes_and_ampere_bf16_guard) ... ok
+test_vram_lifecycle_exclusive_handover (__main__.RuntimeUnitTests.test_vram_lifecycle_exclusive_handover) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 3.090s
+
+OK
+[perf_gate:lint] scanned=6 violations=0
+PRE_CHECK_GPU1_USED_MIB=4
+Installed units into /home/hp_local_llm/.config/systemd/user and reloaded systemd user daemon.
+ENV_TEST_LINE=CUDA_VISIBLE_DEVICES=GPU-e90cf1fc-81b5-35eb-7366-54f3b9c9afc3
+SYSTEMD_STACK_READY: {"lifecycle_mode": "systemd", "idle_mib": 17014.0}
+LEG1_ALWAYS_ON_FLUX2: wall=3.428s peak_mib=18250.0 bytes=2753045
+LEG2_EXCLUSIVE_WAN_A14B: wall=57.386s peak_mib=22297.0 post_free_mib=15201.0 bytes=1225028 ffprobe={"streams": [{"codec_type": "video", "width": 832, "height": 480, "nb_frames": "49"}]}
+LEG3_RESTORE_ALWAYS_ON_FLUX2: wall=15.443s peak_mib=18250.0 idle_restored_mib=17316.0 bytes=2749916
+LEG4_I2V_CHAINED_RELAYVSR: wall=31.582s peak_mib=18988.0 bytes=5734605 ffprobe={"streams": [{"codec_type": "video", "width": 1664, "height": 960, "nb_frames": "39"}, {"codec_type": "audio", "nb_frames": "52"}]}
+=== CLEANUP SYSTEMD & RESTORE GPU 2 ENV ===
+ENV_RESTORED_LINE=CUDA_VISIBLE_DEVICES=GPU-76e07dc8-55ad-ddf3-4277-ee383ee83785
+  UNIT LOAD ACTIVE SUB DESCRIPTION
+
+0 loaded units listed. Pass --all to see loaded but inactive units, too.
+To show all installed unit files use 'systemctl list-unit-files'.
+index, uuid, memory.used [MiB]
+0, GPU-f9246b7a-b212-935f-4735-b3a0e68bbb24, 20225 MiB
+1, GPU-e90cf1fc-81b5-35eb-7366-54f3b9c9afc3, 4 MiB
+2, GPU-76e07dc8-55ad-ddf3-4277-ee383ee83785, 21747 MiB

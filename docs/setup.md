@@ -121,15 +121,19 @@ CUDA_VISIBLE_DEVICES=1 /srv/models/videogen-3090-lab/venvs/accel/bin/python \
 ## 6. Borrowed `runtime/` Verification & Benchmark
 
 ```bash
-# 1. Unit tests (5/5 pass on both GPU PyTorch and CPU-only Python with 0 skips)
+# 1. Unit tests (12/12 pass on both GPU PyTorch and CPU-only Python with 0 skips)
 python runtime/tests/test_runtime.py
 
 # 2. Static perf lint + fail-closed SASS spill check via cuobjdump
 python runtime/perf_gate.py --lint runtime
 python runtime/perf_gate.py --cuobjdump build/*.cu.o
 
-# 3. GPU 1 PinnedRing + ResidualCache microbenchmark on Wan 2.2 5B (7.72 s @ 4.21 GiB VRAM)
+# 3. GPU 1 PinnedBlockRing + AdaptiveResidualCache microbenchmark on Wan 2.2 5B (7.72 s @ 4.21 GiB VRAM)
 CUDA_VISIBLE_DEVICES=1 python bench/runtime_bench.py --mode pinned_ring_cache --persistent-blocks 8 --steps 20
+
+# 4. Production systemd user stack (targets GPU 2 by UUID; dry-run by default)
+./deploy/install_systemd.sh
+# Inspect/edit ~/.config/systemd/user/media-stack.env before --apply / --start
 ```
 
 ---

@@ -1,0 +1,253 @@
+{
+  "_meta": {
+    "prompts": 5,
+    "video_size": "832x480",
+    "video_frames": 39,
+    "video_steps": 25,
+    "image_size": "1024x1024",
+    "image_steps": 4,
+    "seed": 42
+  },
+  "summary": {
+    "flux2_q8_vs_bf16": {
+      "ssim": {
+        "mean": 0.97428,
+        "min": 0.94077,
+        "max": 0.99546
+      },
+      "psnr_db": {
+        "mean": 33.2322,
+        "min": 27.959,
+        "max": 41.193
+      },
+      "lpips_alex": {
+        "mean": 0.01609,
+        "min": 0.00275,
+        "max": 0.03945
+      },
+      "clip_q8": {
+        "mean": 36.3904,
+        "min": 30.958,
+        "max": 44.429
+      },
+      "clip_bf16": {
+        "mean": 36.4322,
+        "min": 30.904,
+        "max": 44.785
+      }
+    },
+    "minimax_h3_spark_tea_vs_dense": {
+      "ssim": {
+        "mean": 0.9509,
+        "min": 0.86065,
+        "max": 0.99245
+      },
+      "psnr_db": {
+        "mean": 35.3388,
+        "min": 23.802,
+        "max": 42.57
+      },
+      "vmaf": {
+        "mean": 63.3486,
+        "min": 26.473,
+        "max": 90.881
+      },
+      "lpips_alex": {
+        "mean": 0.06375,
+        "min": 0.01237,
+        "max": 0.16759
+      },
+      "r3d18_cos_dist": {
+        "mean": 0.00912,
+        "min": 0.00165,
+        "max": 0.02041
+      },
+      "clip_spark_tea": {
+        "mean": 36.5228,
+        "min": 34.737,
+        "max": 41.07
+      },
+      "clip_dense": {
+        "mean": 36.8008,
+        "min": 34.825,
+        "max": 42.509
+      },
+      "subj_spark_tea": {
+        "mean": 0.97186,
+        "min": 0.92535,
+        "max": 0.99513
+      },
+      "subj_dense": {
+        "mean": 0.97052,
+        "min": 0.92264,
+        "max": 0.99584
+      }
+    }
+  },
+  "prompts": [
+    {
+      "id": "portrait",
+      "text": "Close-up editorial portrait of a smiling woman in warm golden hour sunlight, natural skin pores, shallow depth of field, 85mm lens"
+    },
+    {
+      "id": "neon_sign",
+      "text": "Rainy cyberpunk alley with glowing Japanese neon signage reading OPEN 24H, sharp typography reflections on wet metal, cinematic lighting"
+    },
+    {
+      "id": "architecture",
+      "text": "Modern minimalist glass and concrete museum facade under crisp overcast sky, clean architectural lines, realistic reflections"
+    },
+    {
+      "id": "fast_motion",
+      "text": "A cinematic slow-motion tracking shot of a red sports car drifting through rain-soaked neon Tokyo streets at night, wet asphalt reflections, volumetric fog, 35mm film grain"
+    },
+    {
+      "id": "tabletop",
+      "text": "Minimalist studio product shot of a matte black ceramic espresso cup on warm oak table, soft window light, crisp steam wisps"
+    }
+  ],
+  "image_pairs": [
+    {
+      "id": "portrait",
+      "bf16_s": 6.947,
+      "q8_s": 6.742,
+      "ssim": 0.99546,
+      "psnr_db": 41.193,
+      "lpips_alex": 0.00275,
+      "clip_q8": 36.024,
+      "clip_bf16": 35.87,
+      "laplacian_q8": 355.43,
+      "laplacian_bf16": 347.57
+    },
+    {
+      "id": "neon_sign",
+      "bf16_s": 6.92,
+      "q8_s": 6.699,
+      "ssim": 0.94077,
+      "psnr_db": 27.959,
+      "lpips_alex": 0.03945,
+      "clip_q8": 44.429,
+      "clip_bf16": 44.785,
+      "laplacian_q8": 1549.77,
+      "laplacian_bf16": 1531.09
+    },
+    {
+      "id": "architecture",
+      "bf16_s": 6.95,
+      "q8_s": 6.639,
+      "ssim": 0.95844,
+      "psnr_db": 28.354,
+      "lpips_alex": 0.02132,
+      "clip_q8": 30.958,
+      "clip_bf16": 30.904,
+      "laplacian_q8": 1151.26,
+      "laplacian_bf16": 1144.85
+    },
+    {
+      "id": "fast_motion",
+      "bf16_s": 7.029,
+      "q8_s": 6.683,
+      "ssim": 0.98218,
+      "psnr_db": 31.303,
+      "lpips_alex": 0.01391,
+      "clip_q8": 33.852,
+      "clip_bf16": 33.782,
+      "laplacian_q8": 889.43,
+      "laplacian_bf16": 875.86
+    },
+    {
+      "id": "tabletop",
+      "bf16_s": 6.896,
+      "q8_s": 6.633,
+      "ssim": 0.99453,
+      "psnr_db": 37.352,
+      "lpips_alex": 0.00301,
+      "clip_q8": 36.689,
+      "clip_bf16": 36.82,
+      "laplacian_q8": 61.72,
+      "laplacian_bf16": 60.87
+    }
+  ],
+  "video_pairs": [
+    {
+      "id": "portrait",
+      "dense_s": 38.041,
+      "spark_tea_s": 24.564,
+      "ssim": 0.98431,
+      "psnr_db": 42.13,
+      "vmaf": 82.674,
+      "lpips_alex": 0.02398,
+      "r3d18_cos_dist": 0.00341,
+      "clip_spark_tea": 34.958,
+      "clip_dense": 34.953,
+      "subj_spark_tea": 0.94996,
+      "subj_dense": 0.92264,
+      "flicker_spark_tea": 0.9881,
+      "flicker_dense": 0.98793
+    },
+    {
+      "id": "neon_sign",
+      "dense_s": 38.528,
+      "spark_tea_s": 23.556,
+      "ssim": 0.92838,
+      "psnr_db": 27.998,
+      "vmaf": 28.025,
+      "lpips_alex": 0.08852,
+      "r3d18_cos_dist": 0.01731,
+      "clip_spark_tea": 41.07,
+      "clip_dense": 42.509,
+      "subj_spark_tea": 0.99513,
+      "subj_dense": 0.99584,
+      "flicker_spark_tea": 0.99818,
+      "flicker_dense": 0.99837
+    },
+    {
+      "id": "architecture",
+      "dense_s": 38.529,
+      "spark_tea_s": 25.799,
+      "ssim": 0.98873,
+      "psnr_db": 42.57,
+      "vmaf": 90.881,
+      "lpips_alex": 0.01237,
+      "r3d18_cos_dist": 0.00165,
+      "clip_spark_tea": 34.737,
+      "clip_dense": 34.825,
+      "subj_spark_tea": 0.99387,
+      "subj_dense": 0.99127,
+      "flicker_spark_tea": 0.99705,
+      "flicker_dense": 0.997
+    },
+    {
+      "id": "fast_motion",
+      "dense_s": 32.785,
+      "spark_tea_s": 23.608,
+      "ssim": 0.86065,
+      "psnr_db": 23.802,
+      "vmaf": 26.473,
+      "lpips_alex": 0.16759,
+      "r3d18_cos_dist": 0.02041,
+      "clip_spark_tea": 36.638,
+      "clip_dense": 36.447,
+      "subj_spark_tea": 0.92535,
+      "subj_dense": 0.94853,
+      "flicker_spark_tea": 0.94566,
+      "flicker_dense": 0.94502
+    },
+    {
+      "id": "tabletop",
+      "dense_s": 37.134,
+      "spark_tea_s": 23.512,
+      "ssim": 0.99245,
+      "psnr_db": 40.194,
+      "vmaf": 88.69,
+      "lpips_alex": 0.02628,
+      "r3d18_cos_dist": 0.00281,
+      "clip_spark_tea": 35.211,
+      "clip_dense": 35.27,
+      "subj_spark_tea": 0.99501,
+      "subj_dense": 0.99433,
+      "flicker_spark_tea": 0.99861,
+      "flicker_dense": 0.99864
+    }
+  ]
+}

@@ -52,7 +52,7 @@
 
 Аппаратно верифицированный бенчмаркинг движков генерации видео и картинок на **NVIDIA RTX 3090 (24 ГиБ VRAM, `sm_86`)** с процессором **AMD EPYC 7543** и **503 ГиБ DDR4 ОЗУ** — для выбора оптимального продакшн-стека на третью видеокарту сервера [`qwen4-35b-a3b-lab`](https://github.com/sayomiyori/qwen4-35b-a3b-lab) (`GPU 0` и `GPU 2` не трогались, вся лаборатория работала строго в `CUDA_VISIBLE_DEVICES=1`).
 
-Семь движков реально измерены на GPU 1 (`tela v0.5.18` и `v0.5.20`, `ComfyUI`, `edge-dit.cpp`, `stable-diffusion.cpp`, `nunchaku` SVDQ-INT4, `cache-dit`, `mmgp`), четыре проекта изучены на уровне исходников (`creatify-ai/native-video-inference`, `LightX2V`, `FastVideo`, `MagCache`), а ключевые инженерные идеи **реализованы в [`runtime/`](runtime/__init__.py) и проверены на GPU 1 и локально (`5/5 OK`, 0 пропусков)**. Все скрипты замеров ([`bench/measure.py`](bench/measure.py)), аудит качества ([`bench/quality_eval.py`](bench/quality_eval.py)), сырые логи и валидация контейнеров через PyAV/`ffprobe`/PNG-заголовки лежат в репозитории.
+Семь движков реально измерены на GPU 1 (`tela v0.5.18` и `v0.5.20`, `ComfyUI`, `edge-dit.cpp`, `stable-diffusion.cpp`, `nunchaku` SVDQ-INT4, `cache-dit`, `mmgp`), четыре проекта изучены на уровне исходников (`creatify-ai/native-video-inference`, `LightX2V`, `FastVideo`, `MagCache`), а ключевые инженерные идеи **реализованы в [`runtime/`](runtime/__init__.py) и проверены на GPU 1 и локально (`12/12 OK`, 0 пропусков)**. Все скрипты замеров ([`bench/measure.py`](bench/measure.py)), аудит качества ([`bench/quality_eval.py`](bench/quality_eval.py)), сырые логи и валидация контейнеров через PyAV/`ffprobe`/PNG-заголовки лежат в репозитории.
 
 ---
 
@@ -63,7 +63,7 @@
 - **MiniMax-H3 видео+аудио (`832×480`, 73 кадра + стерео, 25 шагов):** обновление **`tela v0.5.18 → v0.5.20`** исправило `serve --step-cache tea` и дало **`40,11 с` по HTTP** (**ускорение 5,83×** против `233,89 с` в ComfyUI, ядро рендера **`39,22 с`**), а CLI `Spark+Tea` ускорился с `51,33 с` до **`47,13 с`** за счёт дискового `BlobStore` промптов (`0,00 с` encode вместо `4,16 с`). С `--vram-budget 6gb` движок стримит `40/50` блоков по PCIe в **`5,43 ГиБ` VRAM** (`51,24 с` в `v0.5.18`, `52,21 с` в `v0.5.20` при **−10,7 ГиБ ОЗУ**).
 - **Wan 2.2 T2V A14B FP8 (28B MoE, `832×480`, 49 кадров):** дистиллированная 4-шаговая LoRA **LightX2V (rank64)** в `ComfyUI + SageAttention 1.0.6` (`2 High + 2 Low`, `cfg=1.0`) ускоряет 28B-модель с **`347,47 с`** (20 шагов) до **`44,66 с` на прогретом графе** (**7,78× быстрее**) и `49,18 с` на холодную (**7,06×**).
 - **Картинки `1024×1024` (`FLUX.2-Klein-4B` / `Z-Image-Turbo`):** прогретый `ComfyUI + SageAttention 1.0.6` выдаёт `FLUX.2-Klein-4B` за **`2,51 с`** (`16,82 ГиБ`, **1,20×** к SDPA), `edge-dit.cpp` `ed-server` считает внутри за **`2,64 с`**, а **`nunchaku 1.2.1` SVDQuant INT4 (r32)** на `Z-Image-Turbo` ускоряет генерацию с `5,52 с` (`22,15 ГиБ` BF16 в ComfyUI) до **`3,29 с` на прогреве** (`3,59 с` холодный) при **`16,10 ГиБ` VRAM** (**1,68× быстрее** и **−6,05 ГиБ VRAM**).
-- **Реализованный `runtime/` (`PinnedRingRunner` + `ResidualCache`):** перенёс ключевые идеи `tela`, `cache-dit` и `mmgp` в наш модульный рантайм — на реальных весах `Wan 2.2 5B` 20-шаговый цикл DiT занял **`7,72 с`** (`386 мс/шаг`) при **`4,21 ГиБ` VRAM** (в **2,26× быстрее** `mmgp_pinned` `17,43 с` и на **60% меньше VRAM**, чем `cache-dit DBCache` `10,58 ГиБ`).
+- **Реализованный `runtime/` (`PinnedBlockRing` + `AdaptiveResidualCache`):** перенёс ключевые идеи `tela`, `cache-dit` и `mmgp` в наш модульный рантайм — на реальных весах `Wan 2.2 5B` 20-шаговый цикл DiT занял **`7,72 с`** (`386 мс/шаг`) при **`4,21 ГиБ` VRAM** (в **2,26× быстрее** `mmgp_pinned` `17,43 с` и на **60% меньше VRAM**, чем `cache-dit DBCache` `10,58 ГиБ`).
 
 | Сценарий (`GPU 1 · RTX 3090 sm_86`) | База | Лучший замер | Эффект | Стек |
 | :--- | ---: | ---: | ---: | :--- |
@@ -94,7 +94,7 @@
 
 - **LightX2V 4-step rank64 LoRA** радикально решает задачу тяжелой MoE-модели Wan 2.2 A14B (`347,47 с → 44,66 с`, **7,78×**).
 - **`sd.cpp` + `--cache-mode easycache`** даёт **1,53×** (`92,42 с → 60,37 с`) при минимальном потреблении видеопамяти (**`14,12 ГиБ`** против `22,97 ГиБ` у ComfyUI).
-- В микробенчмарке на реальных весах `wan2.2_ti2v_5B_fp16` (`9,31 ГиБ` BF16) **`cache-dit DBCache`** ускорил 20-шаговый цикл DiT в **1,86×** (`12,53 с → 6,75 с`), **`mmgp` (`pinnedMemory=True`)** уложил DiT в **`4,82 ГиБ` VRAM** за `17,43 с`, а наш реализованный модуль [`runtime/`](runtime/__init__.py) (**`PinnedRingRunner` + `ResidualCache`**) снизил время до **`7,72 с`** (`13,48 с` без кэша шагов) при **`4,21 ГиБ` VRAM** (**2,26× быстрее `mmgp_pinned`**).
+- В микробенчмарке на реальных весах `wan2.2_ti2v_5B_fp16` (`9,31 ГиБ` BF16) **`cache-dit DBCache`** ускорил 20-шаговый цикл DiT в **1,86×** (`12,53 с → 6,75 с`), **`mmgp` (`pinnedMemory=True`)** уложил DiT в **`4,82 ГиБ` VRAM** за `17,43 с`, а наш реализованный модуль [`runtime/`](runtime/__init__.py) (**`PinnedBlockRing` + `AdaptiveResidualCache`**) снизил время до **`7,72 с`** (`13,48 с` без кэша шагов) при **`4,21 ГиБ` VRAM** (**2,26× быстрее `mmgp_pinned`**).
 
 ### 3. Генерация изображений `1024×1024` и Парето VRAM ↔ скорость
 
@@ -114,6 +114,7 @@
 - **`sd.cpp EasyCache` (`Wan 2.2 5B`):** `SSIM = 0,8990`, `PSNR = 27,56 дБ`, `LPIPS = 0,1664`, `r3d18_cos_dist = 0,0607`, `CLIP 35,87` (выше базового `35,56`), при лёгком сглаживании резкости (`laplacian_var 43,1` vs `75,7`).
 - **`LightX2V 4-step` (`Wan A14B`):** `cfg=1.0` дистиллированной LoRA даёт другую детерминированную траекторию (`SSIM = 0,5111`, `LPIPS = 0,6561`), но более высокую консистентность объекта (`0,912` vs `0,860`) и резкость (`207,7` vs `142,4`).
 - **`nunchaku` SVDQuant INT4 (`Z-Image-Turbo`):** `CLIP 33,18` на прогреве (`30,76` на холоде), высокая резкость **`laplacian_var = 179,66`** (против `120,64` у BF16 в ComfyUI).
+- **5-промптовый прогон качества ([`benchmarks/multiprompt_quality.json`](benchmarks/multiprompt_quality.json)):** по 5 разнотипным сценам (портрет, неоновая вывеска, архитектура, быстрое движение, предметка) `FLUX.2 Q8_0 vs BF16` даёт среднее **`SSIM 0,9743` / `PSNR 33,23 дБ` / `LPIPS 0,0161`**, а `MiniMax-H3 Spark+Tea vs Dense` (`39f`) — среднее **`SSIM 0,9509` / `PSNR 35,34 дБ` / `VMAF 63,35` / `LPIPS 0,0638` / `r3d_18 0,0091`** (`Subj 0,9719` vs `0,9705`).
 
 ---
 
@@ -139,7 +140,7 @@
 3. **Для 2D-апскейла картинок (`1024 → 2048`):** **`PULSE 2x FP16`** (`0,10 с` warm), **`4xRealWebPhoto DAT-2 BF16`** (эталон без ореолов, `LPIPS 0,092`), **`Kandinsky ImageSR 2.0 W4A8`** (`9,10 с` диффузионное восстановление деталей).
 4. **Лёгкий C++-демон и свой рантайм [`runtime/`](runtime/__init__.py):** **`edge-dit.cpp`** (`ed-server` + `ed-convert Q8_0` → `2,64 с`, `13,67 ГиБ`), **`stable-diffusion.cpp`** (`14,12 ГиБ` на Wan 2.2 5B с `EasyCache`), и модули [`runtime/`](runtime/__init__.py) для PyTorch DiT (**`7,72 с` @ `4,21 ГиБ`**, fail-closed SASS/perf-lint гейт).
 
-> **Постоянный Always-On контур (`< 20 ГиБ` из `24 ГиБ` без релоада весов):** `ed-server` (`FLUX.2-Klein-4B Q8_0`, `13,67 ГиБ`) + `PULSE 2x` (`0,56 ГиБ`) + `tela v0.5.20 --vram-budget 6gb --upscaler relayvsr:x2` (`5,43 ГиБ`) укладываются в `24 ГиБ` одновременно (`~19,7 ГиБ`) с очередью запросов через `GpuLeaseManager` в [`runtime/media_router.py`](runtime/media_router.py), а тяжёлые модели (`Wan 2.2 A14B`, `nunchaku INT4`, полный `tela serve`) берут эксклюзивный lease.
+> **Подтверждённый Always-On Co-Residency, живой `systemd` handover и сквозной I2V-контур на GPU 1:** `ed-server` (`FLUX.2-Klein-4B Q8_0`, `12 748 МиБ`) + `tela v0.5.20 serve --vram-budget 6gb --spark on --step-cache tea` (`3 960 МиБ`) + [`runtime/upscaler_server.py`](runtime/upscaler_server.py) (`--resident pulse2x`, `258 МиБ`) одновременно висят в **`17 014 МиБ` (`16,62 ГиБ`)** ([`coresidency_gpu1_verify.log`](benchmarks/raw/logs/coresidency_gpu1_verify.log)). Живой `systemd --user` handover через [`runtime/media_router.py`](runtime/media_router.py) (`--lifecycle systemd`, [`systemd_handover_i2v_gpu1.log`](benchmarks/raw/logs/systemd_handover_i2v_gpu1.log)) прошёл без OOM: Always-On `flux2-klein-4b` (`3,43 с`, `18 250 МиБ`) → эксклюзивный handover в `ComfyUI` (`Wan 2.2 A14B LightX2V`, `57,39 с`, пик `22 297 МиБ`) → возврат Always-On + `flux2-klein-4b` (`15,44 с`, `17 316 МиБ`) → сквозной **I2V + `RelayVSR x2`** (`FLUX.2 PNG` → `MiniMax-H3` `39f` → **`1664×960`**, `31,58 с`, пик `18 988 МиБ`). Прод-юниты [`deploy/systemd/`](deploy/systemd/hardpro-media-stack.target) нацелены на **GPU 2** с защитой `check_gpu_guard.py`.
 
 ---
 
@@ -147,17 +148,19 @@
 
 Подробный разбор по файлам и кернелам: [`docs/borrow-matrix.md`](docs/borrow-matrix.md). Ключевые идеи уже реализованы в [`runtime/`](runtime/__init__.py):
 
-- **[`runtime/pinned_ring.py`](runtime/pinned_ring.py)** (`tela` + `mmgp` + `cache-dit`): пул закреплённой host-памяти с проверкой `/proc/meminfo` и перекрытием H2D-переноса блоков на отдельном CUDA stream (`13,48 с` на GPU 1 в `4,21 ГиБ` VRAM — **1,29×** быстрее `mmgp_pinned`).
-- **[`runtime/residual_cache.py`](runtime/residual_cache.py)** (`tela` `step_cache` + `DBCache` + `MagCache`): L1 residual-кэш шагов диффузии с fallback-защитой (`7,72 с` в паре с `PinnedRingRunner` при `10/20` пропущенных шагах).
-- **[`runtime/media_router.py`](runtime/media_router.py)** (`native-video-inference` + `LightX2V`): бюджетный менеджер закреплений в 503 GiB ОЗУ с мгновенной уступкой фонового I/O и маршрутизацией на оптимальный движок по модели.
+- **[`runtime/pinned_ring.py`](runtime/pinned_ring.py)** (`tela` + `mmgp` + `cache-dit`): `HostBudget` (проверка `/proc/meminfo` `MemAvailable`) + `PinnedBlockRing` с перекрытием H2D-переноса блоков на отдельном CUDA stream (`13,48 с` на GPU 1 в `4,21 ГиБ` VRAM — **1,29×** быстрее `mmgp_pinned`).
+- **[`runtime/residual_cache.py`](runtime/residual_cache.py)** (`tela` `step_cache` + `DBCache` + `MagCache`): `AdaptiveResidualCache` L1 residual-кэш шагов диффузии с fallback-защитой (`7,72 с` в паре с `PinnedBlockRing` при `10/20` пропущенных шагах).
+- **[`runtime/upscaler_server.py`](runtime/upscaler_server.py)** (`spandrel` + `PULSE` + `Kandinsky` + `Artegra`): единый HTTP-сервер 2D-апскейлеров в одном CUDA-контексте (`258 МиБ` с резидентным `pulse2x`, строгий `bfloat16` для `dat2-bf16` и `artegra-dehalo`, `/unload`).
+- **[`runtime/media_router.py`](runtime/media_router.py)** (`native-video-inference` + `LightX2V`): `IdlePrewarmGate` + `GpuLeaseManager` + `VramLifecycleController` + адаптеры пейлоадов под 12 маршрутов на `:8180`.
 - **[`runtime/perf_gate.py`](runtime/perf_gate.py)** (`tela` Law 4 / `perf_lint.py`): статический линт (`violations=0` на `runtime/`) + fail-closed `cuobjdump` проверщик регистровых спиллов (`[perf_gate:sass] checked=3 findings=0`).
+- **[`deploy/systemd/`](deploy/systemd/hardpro-media-stack.target)** + [`deploy/install_systemd.sh`](deploy/install_systemd.sh): user-юниты под **GPU 2** с fail-closed `check_gpu_guard.py`.
 
 ---
 
 ## Оговорки
 
 - **Ampere `sm_86` без нативных FP8/NVFP4 Tensor Cores:** `comfy_kitchen` на RTX 3090 честно пишет `Native ops: int8_tensorwise, convrot_w4a4` и `emulated ops: float8_e4m3fn, nvfp4`. Для Ampere предпочтительны **INT8 / Q8_0 / ConvRot / W4A4**.
-- **`tela serve` TeaCache (`v0.5.18` → `v0.5.20`) и ишью `ffmpeg`:** в `v0.5.18` флаг `--step-cache tea` на `serve` вызывал `Bus error`; в **`v0.5.20`** он полностью исправлен (**`45,13 с` → `40,11 с` HTTP**). В окружениях без `~/.local/bin` в `PATH` бинарь должен падать с pre-flight ошибкой до GPU-рендера вместо отвала на `progress=99` (`ffmpeg: posix_spawnp failed`) — завели ишью [`sfumato-ai/tela#309`](https://github.com/sfumato-ai/tela/issues/309).
+- **`tela serve` TeaCache (`v0.5.18` → `v0.5.20`) и ишью `ffmpeg`:** в `v0.5.18` флаг `--step-cache tea` на `serve` вызывал `Bus error`; в **`v0.5.20`** он полностью исправлен (**`45,13 с` → `40,11 с` HTTP**). В окружениях без `~/.local/bin` в `PATH` бинарь падал на `progress=99` (`ffmpeg: posix_spawnp failed`) — завели ишью [`sfumato-ai/tela#309`](https://github.com/sfumato-ai/tela/issues/309), которое апстрим уже закрыл (`2026-12-12`).
 - **Формат весов `MiniMax-H3`:** `sd-cli` не поддерживает упакованный `NVFP4 AWQ` (`[1600, 5120, 1, 1]`), а `edge-dit.cpp` принимает BF16 или `GGUF Q4_K_M/Q8_0`.
 - **Границы перцептивных метрик:** в [`benchmarks/quality.json`](benchmarks/quality.json) измерены `VMAF`, `SSIM`, `PSNR`, `LPIPS`, `OpenCLIP`, VBench-метрики и однопромптовая дистанция `r3d_18`; полноценный FVD требует выборки из `2048+` промптов.
 
@@ -176,9 +179,9 @@
 - [`docs/stages.md`](docs/stages.md) — хронология всех 13 этапов (`v0.5.20`, `runtime/`, `nunchaku`, апскейлеры, аудит качества)
 - [`docs/upscalers.md`](docs/upscalers.md) — исследование `/last30days`, разбор `STUDIO-ARTEGRA v6` (`edge3f`) и 30 замеров апскейлеров
 - [`docs/engines.md`](docs/engines.md) — профили 7 протестированных движков и 4 изученных репо
-- [`docs/borrow-matrix.md`](docs/borrow-matrix.md) — матрица инженерных заимствований и модули `runtime/` (`5/5` тестов локально и на GPU)
+- [`docs/borrow-matrix.md`](docs/borrow-matrix.md) — матрица инженерных заимствований и модули `runtime/` (`12/12` тестов локально и на GPU)
 - [`docs/methodology.md`](docs/methodology.md) — стенд, изоляция GPU 1, промпт, телеметрия
 - [`docs/faq.md`](docs/faq.md) — короткие практические ответы по RTX 3090 `sm_86`
-- [`benchmarks/results.json`](benchmarks/results.json) &amp; [`benchmarks/quality.json`](benchmarks/quality.json) &amp; [`benchmarks/raw/runs.csv`](benchmarks/raw/runs.csv) — сырые данные и аудит качества
+- [`benchmarks/results.json`](benchmarks/results.json) &amp; [`benchmarks/quality.json`](benchmarks/quality.json) &amp; [`benchmarks/multiprompt_quality.json`](benchmarks/multiprompt_quality.json) &amp; [`benchmarks/raw/runs.csv`](benchmarks/raw/runs.csv) — сырые данные и аудит качества
 
 Лицензия репозитория: [MIT](LICENSE).

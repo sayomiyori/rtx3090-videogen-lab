@@ -1,0 +1,6 @@
+[Unit]
+Description=HARD-PRO Dedicated RTX 3090 (GPU 2) Always-On Media Stack
+Wants=hardpro-media-tela.service hardpro-media-edserver.service hardpro-media-upscaler.service hardpro-media-router.service
+
+[Install]
+WantedBy=default.target

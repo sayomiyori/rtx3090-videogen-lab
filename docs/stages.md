@@ -15,9 +15,9 @@ Chronological engineering log of all test tracks executed on `hardpro-llm` **GPU
 | 7 | Track C — `Wan 2.2 T2V A14B FP8` (28B MoE) + `LightX2V` 4-step LoRA | **`347.47 s`** (20-step baseline) -> **`44.66 s`** warm (4-step distilled LoRA, **7.78× speedup**) |
 | 8 | Track C — `mmgp` & `cache-dit` Wan 2.2 5B DiT microbench + wheel checks | `cache-dit DBCache` **`1.86×`** (`6.75 s` vs `12.53 s`); `mmgp` pinned shuttle **`4.82 GiB`** (`17.43 s` vs `22.30 s` pageable); `nunchaku` wheel imported |
 | 9 | Upstream re-test — `sfumato-ai/tela` **`v0.5.19` → `v0.5.20`** | Fixed `serve --step-cache tea` (**`40.11 s`** HTTP req 2, **5.83×** vs ComfyUI); disk prompt BlobStore drops CLI Spark+Tea to **`47.13 s`** (`0.00 s` encode); `6gb` RAM delta `-10.7 GiB` |
-| 10 | Borrow implementation — [`runtime/`](../runtime/__init__.py) modules & GPU 1 verification | `PinnedRingRunner` + `ResidualCache`: **`7.72 s`** Wan 5B 20-step DiT loop @ **`4.21 GiB`** (**2.26×** vs `mmgp_pinned`); `5/5` tests pass on both CPU-only Python and GPU PyTorch |
+| 10 | Borrow implementation — [`runtime/`](../runtime/__init__.py) modules & GPU 1 verification | `PinnedBlockRing` + `AdaptiveResidualCache`: **`7.72 s`** Wan 5B 20-step DiT loop @ **`4.21 GiB`** (**2.26×** vs `mmgp_pinned`); `upscaler_server.py` + `media_router.py` (`16.62 GiB` co-residency, live `systemd` handover to `Wan 2.2 A14B`, `FLUX.2 -> H3 I2V -> RelayVSR` chain verified); `12/12` tests pass (`0` skips) |
 | 11 | `nunchaku 1.2.1` SVDQuant INT4 (`Z-Image-Turbo` 1024px) | **`3.29 s`** warm / **`3.59 s`** cold (**1.68×** vs ComfyUI BF16 `5.52 s`, **`16.10 GiB`** VRAM = **−6.05 GiB**) |
-| 12 | Perceptual quality audit & upstream `tela` issue | Evaluated `VMAF`, `SSIM`, `PSNR`, `LPIPS`, `CLIP`, VBench metrics & `r3d_18` (`benchmarks/quality.json`); opened [`sfumato-ai/tela#309`](https://github.com/sfumato-ai/tela/issues/309) |
+| 12 | Perceptual quality audit & upstream `tela` issue | Evaluated `VMAF`, `SSIM`, `PSNR`, `LPIPS`, `CLIP`, VBench metrics & `r3d_18` (`benchmarks/quality.json`); opened &amp; closed [`sfumato-ai/tela#309`](https://github.com/sfumato-ai/tela/issues/309) |
 | 13 | Video &amp; 2D Upscalers + `STUDIO-ARTEGRA v6` Halo Audit | `tela` `RelayVSR` **`4.38 s @ 2.20 GiB`** (`5.9×` vs ComfyUI); `PULSE 2x` **`0.10 s`** warm; `Kandinsky SR 2.0 W4A8` **`9.10 s`**; `DAT-2` `BF16` fix (`LPIPS 0.0923`, `halo 18.67`) |
 
 ---
@@ -120,12 +120,13 @@ Chronological engineering log of all test tracks executed on `hardpro-llm` **GPU
 
 ## Stage 10 · Borrowed Patterns Implemented in `runtime/` & GPU 1 Verification
 
-- Translated top borrowable patterns from the borrow matrix into runnable stdlib/PyTorch modules under [`runtime/`](../runtime/__init__.py):
-  - [`runtime/pinned_ring.py`](../runtime/pinned_ring.py): `PinnedBlockRing` + `PinnedRingRunner` with `/proc/meminfo` headroom checks and overlapped H2D CUDA copy stream (`wan5b-dit-runtime-pinned_ring`: **`13.48 s`** 20-step loop, `673.8 ms/step`, **`4.21 GiB`** peak VRAM — **1.29× faster** loop than `mmgp_pinned` `17.43 s`).
-  - [`runtime/residual_cache.py`](../runtime/residual_cache.py): `ResidualStepCache` L1 first-block delta cache with warmup + max consecutive skip caps (`wan5b-dit-runtime-pinned_ring_cache`: **`7.72 s`** 20-step loop, `386.0 ms/step`, `10/20` cached steps, **`4.21 GiB`** VRAM — **2.26× faster** than `mmgp_pinned` at **60% lower VRAM** than `cache-dit DBCache`).
-  - [`runtime/media_router.py`](../runtime/media_router.py): `IdleGatedPinnedPool` + `MediaRouter` (`minimax-h3`, `wan2.2-a14b`, `wan2.2-5b`, `flux2-klein-4b`, `z-image-turbo`).
+- Translated top borrowable patterns from the borrow matrix into runnable stdlib/PyTorch modules under [`runtime/`](../runtime/__init__.py) and [`deploy/systemd/`](../deploy/systemd/hardpro-media-stack.target):
+  - [`runtime/pinned_ring.py`](../runtime/pinned_ring.py): `HostBudget` + `PinnedBlockRing` with `/proc/meminfo` headroom checks and overlapped H2D CUDA copy stream (`wan5b-dit-runtime-pinned_ring`: **`13.48 s`** 20-step loop, `673.8 ms/step`, **`4.21 GiB`** peak VRAM — **1.29× faster** loop than `mmgp_pinned` `17.43 s`).
+  - [`runtime/residual_cache.py`](../runtime/residual_cache.py): `AdaptiveResidualCache` L1 first-block delta cache with warmup + max consecutive skip caps (`wan5b-dit-runtime-pinned_ring_cache`: **`7.72 s`** 20-step loop, `386.0 ms/step`, `10/20` cached steps, **`4.21 GiB`** VRAM — **2.26× faster** than `mmgp_pinned` at **60% lower VRAM** than `cache-dit DBCache`).
+  - [`runtime/upscaler_server.py`](../runtime/upscaler_server.py): unified single-process 2D upscaler daemon (`:8183`, `258 MiB` idle with `--resident pulse2x`, strict `bfloat16` for `dat2-bf16`/`artegra-dehalo`, `/unload` handover).
+  - [`runtime/media_router.py`](../runtime/media_router.py): `IdlePrewarmGate` + `GpuLeaseManager` + `VramLifecycleController` + adapters &amp; `wait=True` polling across 12 routes (`minimax-h3`, `relayvsr`, `seedvr2`, `flux2-klein`, `pulse2x`, `realplksr`, `dat2`, `kandinsky-sr`, `artegra-dehalo`, `wan2.2`, `z-image-turbo`, `artegra-v6`). Live Always-On co-residency verified on GPU 1 ([`coresidency_gpu1_verify.log`](../benchmarks/raw/logs/coresidency_gpu1_verify.log)): `17,014 MiB` idle, `flux2-klein-4b` `3.39 s` (`18,250 MiB` peak), `pulse2x` `1.81 s` (`17,574 MiB`), `dat2-bf16` `19.92 s` (`21,964 MiB` → `17,622 MiB` post-unload), `minimax-h3` `39f` `24.57 s` (`19,026 MiB`). Live `systemd --user` handover &amp; I2V chain verified on GPU 1 ([`systemd_handover_i2v_gpu1.log`](../benchmarks/raw/logs/systemd_handover_i2v_gpu1.log)): `flux2-klein-4b` (`3.43 s`) → exclusive `ComfyUI` `wan2.2-a14b` (`57.39 s`, `22,297 MiB` peak) → Always-On restore (`15.44 s`, `17,316 MiB`) → `FLUX.2 -> MiniMax-H3 I2V + RelayVSR x2` (`31.58 s`, `1664×960` `39f` + audio, `18,988 MiB`).
   - [`runtime/perf_gate.py`](../runtime/perf_gate.py): AST/regex perf-linter (`violations=0` on `runtime/`) + fail-closed `cuobjdump` SASS spill checker (`[perf_gate:sass] checked=3 findings=0` on compiled `edge-dit.cpp` `.cu.o` objects; exits non-zero when `cuobjdump` is unavailable).
-  - Unit tests [`runtime/tests/test_runtime.py`](../runtime/tests/test_runtime.py): **`5/5` pass** on GPU 1 venv (`torch 2.9.1+cu128`) AND **`5/5` pass** (`0` skipped) on CPU-only Python without PyTorch.
+  - Unit tests [`runtime/tests/test_runtime.py`](../runtime/tests/test_runtime.py): **`12/12` pass** on GPU 1 venv (`torch 2.9.1+cu128`) AND **`12/12` pass** (`0` skipped) on CPU-only Python without PyTorch.
 
 ---
 
@@ -145,7 +146,8 @@ Chronological engineering log of all test tracks executed on `hardpro-llm` **GPU
   - `tela` `--vram-budget 6gb` vs resident `Spark+Tea`: identical video outputs (`SSIM = 0.9032`, `PSNR = 26.00 dB`, `LPIPS = 0.1162`, `r3d18_cos_dist = 0.0137` vs Dense; `CLIP 35.25` vs `34.85`, `Subj 0.951` vs `0.948`).
   - `edge-dit.cpp` `GGUF Q8_0` vs `BF16` (`FLUX.2-Klein-4B`): **`SSIM = 0.9822`, `PSNR = 31.30 dB`, `LPIPS = 0.0139`**.
   - `nunchaku` `INT4 r32` warm: `CLIP = 33.18`, `laplacian_var = 179.66` (sharper than ComfyUI BF16 `120.64`).
-- Filed upstream bug/enhancement issue [`sfumato-ai/tela#309`](https://github.com/sfumato-ai/tela/issues/309) requesting a pre-flight `ffmpeg` check before denoising and optional `~/.local/bin` / `TELA_FFMPEG` fallback.
+- Added 5-prompt generalization audit ([`bench/multiprompt_eval.py`](../bench/multiprompt_eval.py) -> [`benchmarks/multiprompt_quality.json`](../benchmarks/multiprompt_quality.json)) covering portrait, neon signage, architecture, fast motion, and tabletop still life: `FLUX.2 Q8_0 vs BF16` mean **`SSIM 0.9743` / `PSNR 33.23 dB` / `LPIPS 0.0161`**; `MiniMax-H3 Spark+Tea vs Dense` (`39f`) mean **`SSIM 0.9509` / `PSNR 35.34 dB` / `VMAF 63.35` / `LPIPS 0.0638` / `r3d_18 0.0091`**.
+- Filed upstream bug/enhancement issue [`sfumato-ai/tela#309`](https://github.com/sfumato-ai/tela/issues/309) requesting a pre-flight `ffmpeg` check before denoising and optional `~/.local/bin` / `TELA_FFMPEG` fallback (triaged, fixed, and closed upstream on `2026-12-12`).
 
 ---
 
