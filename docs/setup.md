@@ -121,7 +121,7 @@ CUDA_VISIBLE_DEVICES=1 /srv/models/videogen-3090-lab/venvs/accel/bin/python \
 ## 6. Borrowed `runtime/` Verification & Benchmark
 
 ```bash
-# 1. Unit tests (12/12 pass on both GPU PyTorch and CPU-only Python with 0 skips)
+# 1. Unit tests (13/13 pass on both GPU PyTorch and CPU-only Python with 0 skips)
 python runtime/tests/test_runtime.py
 
 # 2. Static perf lint + fail-closed SASS spill check via cuobjdump
@@ -133,7 +133,11 @@ CUDA_VISIBLE_DEVICES=1 python bench/runtime_bench.py --mode pinned_ring_cache --
 
 # 4. Production systemd user stack (targets GPU 2 by UUID; dry-run by default)
 ./deploy/install_systemd.sh
-# Inspect/edit ~/.config/systemd/user/media-stack.env before --apply / --start
+# Install + enable daily default on boot (heavy tela-full & comfyui stay on-demand):
+# ./deploy/install_systemd.sh --apply --enable --start
+# Manual CLI or HTTP profile switch between daily / tela-full / comfy:
+./deploy/switch_profile.sh status
+# curl -s -X POST http://127.0.0.1:8180/v1/profile -H 'Content-Type: application/json' -d '{"profile":"tela-full"}'
 ```
 
 ---

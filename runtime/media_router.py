@@ -30,6 +30,8 @@ DEFAULT_ALWAYS_ON_UNITS: Tuple[str, ...] = (
     "hardpro-media-upscaler.service",
 )
 DEFAULT_COMFY_UNIT = "hardpro-media-comfyui.service"
+DEFAULT_TELA_FULL_UNIT = "hardpro-media-tela-full.service"
+VALID_PROFILES: Tuple[str, ...] = ("daily", "tela-full", "comfy")
 
 
 @dataclass(frozen=True)
@@ -40,22 +42,25 @@ class BackendRoute:
     kind: str  # "video" | "image" | "comfy" | "upscale_*"
     mode: str = "always_on"  # "always_on" | "on_demand" | "exclusive"
     adapter: str = "passthrough"  # "tela_video" | "tela_upscale" | "edge_dit" | "upscaler" | "comfyui"
+    profile: str = "daily"  # "daily" | "tela-full" | "comfy"
 
 
-# Ordered so more specific prefixes (e.g. artegra-dehalo) match before broader ones (artegra-v6).
+# Ordered so more specific prefixes (minimax-h3-fast, artegra-dehalo) match before broader ones.
 DEFAULT_ROUTES: Tuple[BackendRoute, ...] = (
-    BackendRoute("minimax-h3", "http://127.0.0.1:8181", "/v1/videos", "video", "always_on", "tela_video"),
-    BackendRoute("relayvsr", "http://127.0.0.1:8181", "/v1/videos", "upscale_video_fast", "always_on", "tela_upscale"),
-    BackendRoute("seedvr2", "http://127.0.0.1:8181", "/v1/videos", "upscale_video_hq", "exclusive", "tela_upscale"),
-    BackendRoute("flux2-klein", "http://127.0.0.1:8182", "/ed/v1/images/generations", "image", "always_on", "edge_dit"),
-    BackendRoute("pulse2x", "http://127.0.0.1:8183", "/v1/upscale/fast", "upscale_realtime", "always_on", "upscaler"),
-    BackendRoute("realplksr", "http://127.0.0.1:8183", "/v1/upscale/fast", "upscale_realtime", "on_demand", "upscaler"),
-    BackendRoute("dat2", "http://127.0.0.1:8183", "/v1/images/upscale", "upscale_image_faithful", "on_demand", "upscaler"),
-    BackendRoute("kandinsky-sr", "http://127.0.0.1:8183", "/v1/images/upscale", "upscale_image_faithful", "on_demand", "upscaler"),
-    BackendRoute("artegra-dehalo", "http://127.0.0.1:8183", "/v1/images/upscale", "upscale_image_faithful", "on_demand", "upscaler"),
-    BackendRoute("wan2.2", "http://127.0.0.1:8199", "/prompt", "comfy", "exclusive", "comfyui"),
-    BackendRoute("z-image-turbo", "http://127.0.0.1:8199", "/prompt", "comfy", "exclusive", "comfyui"),
-    BackendRoute("artegra-v6", "http://127.0.0.1:8199", "/prompt", "upscale_image_creative", "exclusive", "comfyui"),
+    BackendRoute("minimax-h3-fast", "http://127.0.0.1:8181", "/v1/videos", "video_fast", "exclusive", "tela_video", "tela-full"),
+    BackendRoute("minimax-h3-full", "http://127.0.0.1:8181", "/v1/videos", "video_fast", "exclusive", "tela_video", "tela-full"),
+    BackendRoute("minimax-h3", "http://127.0.0.1:8181", "/v1/videos", "video", "always_on", "tela_video", "daily"),
+    BackendRoute("relayvsr", "http://127.0.0.1:8181", "/v1/videos", "upscale_video_fast", "always_on", "tela_upscale", "daily"),
+    BackendRoute("seedvr2", "http://127.0.0.1:8181", "/v1/videos", "upscale_video_hq", "exclusive", "tela_upscale", "tela-full"),
+    BackendRoute("flux2-klein", "http://127.0.0.1:8182", "/ed/v1/images/generations", "image", "always_on", "edge_dit", "daily"),
+    BackendRoute("pulse2x", "http://127.0.0.1:8183", "/v1/upscale/fast", "upscale_realtime", "always_on", "upscaler", "daily"),
+    BackendRoute("realplksr", "http://127.0.0.1:8183", "/v1/upscale/fast", "upscale_realtime", "on_demand", "upscaler", "daily"),
+    BackendRoute("dat2", "http://127.0.0.1:8183", "/v1/images/upscale", "upscale_image_faithful", "on_demand", "upscaler", "daily"),
+    BackendRoute("kandinsky-sr", "http://127.0.0.1:8183", "/v1/images/upscale", "upscale_image_faithful", "on_demand", "upscaler", "daily"),
+    BackendRoute("artegra-dehalo", "http://127.0.0.1:8183", "/v1/images/upscale", "upscale_image_faithful", "on_demand", "upscaler", "daily"),
+    BackendRoute("wan2.2", "http://127.0.0.1:8199", "/prompt", "comfy", "exclusive", "comfyui", "comfy"),
+    BackendRoute("z-image-turbo", "http://127.0.0.1:8199", "/prompt", "comfy", "exclusive", "comfyui", "comfy"),
+    BackendRoute("artegra-v6", "http://127.0.0.1:8199", "/prompt", "upscale_image_creative", "exclusive", "comfyui", "comfy"),
 )
 
 
@@ -302,7 +307,7 @@ def _default_systemctl(args: List[str]) -> Tuple[int, str]:
 
 
 class VramLifecycleController:
-    """Manages 24 GiB VRAM transitions between Always-On, On-Demand, and Exclusive workloads."""
+    """Manages 24 GiB VRAM transitions across `daily`, `tela-full`, and `comfy` GPU profiles."""
 
     def __init__(
         self,
@@ -313,12 +318,16 @@ class VramLifecycleController:
         ed_url: str = "http://127.0.0.1:8182",
         always_on_units: Tuple[str, ...] = DEFAULT_ALWAYS_ON_UNITS,
         comfy_unit: str = DEFAULT_COMFY_UNIT,
+        tela_full_unit: str = DEFAULT_TELA_FULL_UNIT,
+        initial_profile: str = "daily",
         http_post: Callable[[str, dict, float], Tuple[int, bytes]] = _default_http_post,
         http_get: Callable[[str, float], Tuple[int, bytes]] = _default_http_get,
         systemctl_fn: Callable[[List[str]], Tuple[int, str]] = _default_systemctl,
     ) -> None:
         if mode not in ("noop", "http", "systemd"):
             raise ValueError(f"Unsupported lifecycle mode: {mode}")
+        if initial_profile not in VALID_PROFILES:
+            raise ValueError(f"Unsupported profile: {initial_profile}")
         self.mode = mode
         self.upscaler_url = upscaler_url.rstrip("/")
         self.comfy_url = comfy_url.rstrip("/")
@@ -326,10 +335,11 @@ class VramLifecycleController:
         self.ed_url = ed_url.rstrip("/")
         self.always_on_units = always_on_units
         self.comfy_unit = comfy_unit
+        self.tela_full_unit = tela_full_unit
+        self.active_profile: str = initial_profile
         self._http_post = http_post
         self._http_get = http_get
         self._systemctl = systemctl_fn
-        self._was_exclusive: bool = False
 
     def _safe_post(self, url: str, payload: dict, timeout_s: float = 10.0) -> None:
         try:
@@ -348,34 +358,56 @@ class VramLifecycleController:
                 pass
             time.sleep(0.5)
 
-    def _restore_always_on(self) -> None:
-        self._safe_post(f"{self.comfy_url}/free", {"unload_models": True, "free_memory": True})
-        if self.mode == "systemd":
-            self._systemctl(["stop", self.comfy_unit])
+    def _teardown_profile(self, profile: str) -> None:
+        if profile == "daily":
+            self._safe_post(f"{self.upscaler_url}/unload", {"keep_resident": False})
+            if self.mode == "systemd":
+                self._systemctl(["stop", *self.always_on_units])
+        elif profile == "comfy":
+            self._safe_post(f"{self.comfy_url}/free", {"unload_models": True, "free_memory": True})
+            if self.mode == "systemd":
+                self._systemctl(["stop", self.comfy_unit])
+        elif profile == "tela-full":
+            if self.mode == "systemd":
+                self._systemctl(["stop", self.tela_full_unit])
+
+    def _start_profile(self, profile: str) -> None:
+        if self.mode != "systemd":
+            return
+        if profile == "daily":
             self._systemctl(["start", *self.always_on_units])
             self._wait_ready(f"{self.tela_url}/readyz", 90.0)
             self._wait_ready(f"{self.ed_url}/ed/v1/health", 60.0)
             self._wait_ready(f"{self.upscaler_url}/readyz", 30.0)
-        self._was_exclusive = False
+        elif profile == "tela-full":
+            self._systemctl(["start", self.tela_full_unit])
+            self._wait_ready(f"{self.tela_url}/readyz", 90.0)
+        elif profile == "comfy":
+            self._systemctl(["start", self.comfy_unit])
+            self._wait_ready(f"{self.comfy_url}/system_stats", 90.0)
+
+    def switch_profile(self, target: str) -> str:
+        if target not in VALID_PROFILES:
+            raise ValueError(f"Unsupported profile '{target}'; expected one of {VALID_PROFILES}")
+        if target == self.active_profile:
+            return self.active_profile
+        if self.mode == "noop":
+            self.active_profile = target
+            return self.active_profile
+        self._teardown_profile(self.active_profile)
+        self._start_profile(target)
+        self.active_profile = target
+        return self.active_profile
 
     def prepare_for(self, route: BackendRoute) -> None:
         if self.mode == "noop":
             return
-        if route.mode == "exclusive":
-            self._safe_post(f"{self.upscaler_url}/unload", {"keep_resident": False})
-            if self.mode == "systemd":
-                self._systemctl(["stop", *self.always_on_units])
-                if route.adapter == "comfyui":
-                    self._systemctl(["start", self.comfy_unit])
-                    self._wait_ready(f"{self.comfy_url}/system_stats", 90.0)
-            self._was_exclusive = True
-        elif self._was_exclusive:
-            self._restore_always_on()
+        self.switch_profile(route.profile)
 
     def finish(self, route: BackendRoute) -> None:
         if self.mode == "noop":
             return
-        if route.mode == "exclusive" and route.adapter == "comfyui":
+        if route.adapter == "comfyui":
             self._safe_post(f"{self.comfy_url}/free", {"unload_models": True, "free_memory": True})
         elif route.mode == "on_demand" and route.adapter == "upscaler":
             self._safe_post(f"{self.upscaler_url}/unload", {"keep_resident": True})
@@ -508,6 +540,7 @@ def make_handler(
                     {
                         "status": "ready" if ready else "degraded",
                         "lifecycle_mode": lc.mode,
+                        "active_profile": lc.active_profile,
                         "active_model": lease.active_model,
                         "active_requests": lease.active_requests,
                         "total_served": lease.total_served,
@@ -515,6 +548,16 @@ def make_handler(
                         "prewarm_yields": gate.yield_count,
                         "always_on_healthy": always_on_ok,
                         "backends": backends,
+                    },
+                )
+                return
+            if self.path == "/v1/profile":
+                self._send_json(
+                    200,
+                    {
+                        "active_profile": lc.active_profile,
+                        "available_profiles": list(VALID_PROFILES),
+                        "lifecycle_mode": lc.mode,
                     },
                 )
                 return
@@ -539,6 +582,26 @@ def make_handler(
                 return
             if not isinstance(body, dict):
                 self._send_json(400, {"error": "request body must be a JSON object"})
+                return
+
+            if self.path == "/v1/profile":
+                target = str(body.get("profile", "")).strip().lower()
+                if target not in VALID_PROFILES:
+                    self._send_json(400, {"error": f"unknown profile '{target}'", "available_profiles": list(VALID_PROFILES)})
+                    return
+                gate.enter_foreground()
+                if not lease.acquire(f"profile:{target}", timeout_s=300.0):
+                    gate.leave_foreground()
+                    self._send_json(503, {"error": "gpu_lease_timeout"})
+                    return
+                try:
+                    active = lc.switch_profile(target)
+                    self._send_json(200, {"status": "ok", "active_profile": active})
+                except Exception as exc:
+                    self._send_json(500, {"error": "profile_switch_failed", "detail": str(exc)})
+                finally:
+                    lease.release()
+                    gate.leave_foreground()
                 return
 
             model = str(body.get("model", ""))

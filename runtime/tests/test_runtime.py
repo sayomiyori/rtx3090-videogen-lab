@@ -160,7 +160,12 @@ class RuntimeUnitTests(unittest.TestCase):
         lease.release()
 
     def test_media_router_adapters_and_http_guards(self) -> None:
-        self.assertEqual(len(DEFAULT_ROUTES), 12)
+        self.assertEqual(len(DEFAULT_ROUTES), 14)
+        self.assertEqual(resolve_route("minimax-h3-fast").profile, "tela-full")
+        self.assertEqual(resolve_route("minimax-h3-full").profile, "tela-full")
+        self.assertEqual(resolve_route("minimax-h3").profile, "daily")
+        self.assertEqual(resolve_route("seedvr2-3b").profile, "tela-full")
+        self.assertEqual(resolve_route("wan2.2-a14b").profile, "comfy")
 
         ed_payload = adapt_request_payload(resolve_route("flux2-klein-4b"), {"prompt": "car", "size": "1024x768"})
         self.assertEqual((ed_payload["width"], ed_payload["height"]), (1024, 768))
@@ -246,6 +251,74 @@ class RuntimeUnitTests(unittest.TestCase):
         self.assertEqual(calls[2], ("SYSTEMCTL", ("start", "hardpro-media-comfyui.service")))
         self.assertIn(("POST", ("http://127.0.0.1:8199/free", {"unload_models": True, "free_memory": True})), calls)
         self.assertIn(("SYSTEMCTL", ("stop", "hardpro-media-comfyui.service")), calls)
+
+    def test_three_profile_switching_and_profile_endpoint(self) -> None:
+        sys_calls: list[tuple[str, ...]] = []
+
+        def fake_post(url: str, payload: dict, timeout_s: float) -> tuple[int, bytes]:
+            return 200, b"{}"
+
+        def fake_get(url: str, timeout_s: float) -> tuple[int, bytes]:
+            return 200, b"{}"
+
+        def fake_systemctl(args: list[str]) -> tuple[int, str]:
+            sys_calls.append(tuple(args))
+            return 0, "ok"
+
+        lc = VramLifecycleController(
+            mode="systemd",
+            http_post=fake_post,
+            http_get=fake_get,
+            systemctl_fn=fake_systemctl,
+        )
+        self.assertEqual(lc.active_profile, "daily")
+        self.assertEqual(lc.switch_profile("tela-full"), "tela-full")
+        n_before_noop = len(sys_calls)
+        self.assertEqual(lc.switch_profile("tela-full"), "tela-full")
+        self.assertEqual(len(sys_calls), n_before_noop)  # Same profile is a zero-cost no-op
+        self.assertEqual(lc.switch_profile("comfy"), "comfy")
+        self.assertEqual(lc.switch_profile("daily"), "daily")
+        self.assertEqual(
+            sys_calls,
+            [
+                ("stop", "hardpro-media-tela.service", "hardpro-media-edserver.service", "hardpro-media-upscaler.service"),
+                ("start", "hardpro-media-tela-full.service"),
+                ("stop", "hardpro-media-tela-full.service"),
+                ("start", "hardpro-media-comfyui.service"),
+                ("stop", "hardpro-media-comfyui.service"),
+                ("start", "hardpro-media-tela.service", "hardpro-media-edserver.service", "hardpro-media-upscaler.service"),
+            ],
+        )
+
+        srv, port = _start_ephemeral_server(
+            make_router_handler(GpuLeaseManager(), IdlePrewarmGate(), DEFAULT_ROUTES, lifecycle=lc)
+        )
+        try:
+            with urllib.request.urlopen(f"http://127.0.0.1:{port}/v1/profile", timeout=2) as r:
+                self.assertEqual(json.loads(r.read().decode("utf-8"))["active_profile"], "daily")
+
+            req_ok = urllib.request.Request(
+                f"http://127.0.0.1:{port}/v1/profile",
+                data=json.dumps({"profile": "tela-full"}).encode("utf-8"),
+                headers={"Content-Type": "application/json"},
+                method="POST",
+            )
+            with urllib.request.urlopen(req_ok, timeout=2) as r:
+                self.assertEqual(json.loads(r.read().decode("utf-8"))["active_profile"], "tela-full")
+
+            req_bad = urllib.request.Request(
+                f"http://127.0.0.1:{port}/v1/profile",
+                data=json.dumps({"profile": "unknown"}).encode("utf-8"),
+                headers={"Content-Type": "application/json"},
+                method="POST",
+            )
+            with self.assertRaises(urllib.error.HTTPError) as ctx:
+                urllib.request.urlopen(req_bad, timeout=2)
+            self.assertEqual(ctx.exception.code, 400)
+            ctx.exception.close()
+        finally:
+            srv.shutdown()
+            srv.server_close()
 
     def test_comfyui_wait_polling_holds_lease_until_history_complete(self) -> None:
         events: list[str] = []

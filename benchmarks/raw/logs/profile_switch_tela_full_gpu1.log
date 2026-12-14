@@ -1,0 +1,34 @@
+=== SERVER UNIT TESTS ===
+test_adaptive_residual_cache_skips_middle_steps (__main__.RuntimeUnitTests.test_adaptive_residual_cache_skips_middle_steps) ... ok
+test_comfyui_wait_polling_holds_lease_until_history_complete (__main__.RuntimeUnitTests.test_comfyui_wait_polling_holds_lease_until_history_complete) ... ok
+test_host_budget_bounds (__main__.RuntimeUnitTests.test_host_budget_bounds) ... ok
+test_host_budget_no_double_count (__main__.RuntimeUnitTests.test_host_budget_no_double_count) ... ok
+test_idle_prewarm_concurrent_foreground_refcount (__main__.RuntimeUnitTests.test_idle_prewarm_concurrent_foreground_refcount) ... ok
+test_idle_prewarm_yields_to_foreground (__main__.RuntimeUnitTests.test_idle_prewarm_yields_to_foreground) ... ok
+test_media_router_adapters_and_http_guards (__main__.RuntimeUnitTests.test_media_router_adapters_and_http_guards) ... ok
+test_media_router_routes_and_lease (__main__.RuntimeUnitTests.test_media_router_routes_and_lease) ... ok
+test_perf_gate_self_lint_and_sass_parse (__main__.RuntimeUnitTests.test_perf_gate_self_lint_and_sass_parse) ... ok
+test_pinned_block_ring_numerical_equivalence (__main__.RuntimeUnitTests.test_pinned_block_ring_numerical_equivalence) ... ok
+test_three_profile_switching_and_profile_endpoint (__main__.RuntimeUnitTests.test_three_profile_switching_and_profile_endpoint) ... ok
+test_upscaler_server_routes_and_ampere_bf16_guard (__main__.RuntimeUnitTests.test_upscaler_server_routes_and_ampere_bf16_guard) ... ok
+test_vram_lifecycle_exclusive_handover (__main__.RuntimeUnitTests.test_vram_lifecycle_exclusive_handover) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 3.595s
+
+OK
+[perf_gate:lint] scanned=6 violations=0
+PRE_CHECK_GPU1_USED_MIB=4
+Installed units into /home/hp_local_llm/.config/systemd/user and reloaded systemd user daemon.
+=== SYSTEMD-ANALYZE VERIFY ===
+ENV_TEST_LINE=CUDA_VISIBLE_DEVICES=GPU-e90cf1fc-81b5-35eb-7366-54f3b9c9afc3
+DAILY_READY: {"active_profile": "daily", "idle_mib": 17014.0}
+PROFILE_BEFORE: {"active_profile": "daily", "available_profiles": ["daily", "tela-full", "comfy"], "lifecycle_mode": "systemd"}
+TELA_FULL_FAST_39F: wall=30.784s peak_mib=23161.0 active_profile=tela-full tela={"cache_hit": false, "decode_ms": 1203.870986, "dit_ms": 18317.086434243247, "encode_ms": 680.848752, "io_ms": 434.153301, "wall_ms": 20736.729167} bytes=1057779 ffprobe={"streams": [{"codec_type": "video", "width": 832, "height": 480, "nb_frames": "39"}, {"codec_type": "audio", "nb_frames": "52"}]}
+RESTORE_DAILY_VIA_API: wall=11.169s active_profile=daily always_on_healthy=True restored_idle_mib=17014.0
+=== CLEANUP SYSTEMD & RESTORE GPU 2 ENV ===
+ENV_RESTORED_LINE=CUDA_VISIBLE_DEVICES=GPU-76e07dc8-55ad-ddf3-4277-ee383ee83785
+index, uuid, memory.used [MiB]
+0, GPU-f9246b7a-b212-935f-4735-b3a0e68bbb24, 20321 MiB
+1, GPU-e90cf1fc-81b5-35eb-7366-54f3b9c9afc3, 4 MiB
+2, GPU-76e07dc8-55ad-ddf3-4277-ee383ee83785, 21747 MiB

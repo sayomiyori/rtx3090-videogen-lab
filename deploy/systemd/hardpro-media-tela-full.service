@@ -1,0 +1,14 @@
+[Unit]
+Description=HARD-PRO Media Stack — Full-VRAM tela v0.5.20 MiniMax-H3 & SeedVR2 (port 8181, 40s head-on)
+ConditionPathIsMountPoint=/srv/models
+After=network.target
+Conflicts=hardpro-media-tela.service hardpro-media-edserver.service hardpro-media-upscaler.service hardpro-media-comfyui.service
+
+[Service]
+Type=simple
+WorkingDirectory=/srv/models/videogen-3090-lab
+EnvironmentFile=%h/.config/systemd/user/media-stack.env
+ExecStartPre=/usr/bin/python3 /srv/models/videogen-3090-lab/deploy/systemd/check_gpu_guard.py
+ExecStart=/srv/models/videogen-3090-lab/engines/tela-v0.5.20/bin/tela serve --checkpoint minimax_h3_fl2va_pruned_int8_convrot.safetensors --quant dit=int8 --quant vae-video-dec=int8 --lora none --spark on --spark-topk 0.15 --spark-warmup 0.12 --step-cache tea --step-cache-thresh 0.30 --allow-local-paths --listen 127.0.0.1:8181
+Restart=on-failure
+RestartSec=5s
