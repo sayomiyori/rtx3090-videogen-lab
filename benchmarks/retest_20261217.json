@@ -1,0 +1,109 @@
+{
+  "date": "2026-12-17",
+  "gpu": "GPU 1 (NVIDIA GeForce RTX 3090 24 GiB sm_86)",
+  "prompt": "A cinematic slow-motion tracking shot of a red sports car drifting through rain-soaked neon Tokyo streets at night, wet asphalt reflections, volumetric fog, 35mm film grain",
+  "runs": [
+    {
+      "id": "tela-v0.5.23-cli-spark-tea-cold-blob",
+      "engine": "sfumato-ai/tela v0.5.23 (cu134)",
+      "model": "minimax_h3_fl2va_pruned_int8_convrot",
+      "workload": "832x480_73f_25step_audio",
+      "wall_s": 68.16,
+      "core_total_s": 62.75,
+      "encode_s": 18.65,
+      "dit_s": 41.8,
+      "vae_s": 2.17,
+      "peak_vram_gib": 22.59,
+      "notes": "Cold BlobStore (hit=0)"
+    },
+    {
+      "id": "tela-v0.5.23-cli-spark-tea-spectral-warm-blob",
+      "engine": "sfumato-ai/tela v0.5.23 (cu134)",
+      "model": "minimax_h3_fl2va_pruned_int8_convrot",
+      "workload": "832x480_73f_25step_audio_spectral",
+      "wall_s": 55.34,
+      "core_total_s": 52.73,
+      "encode_s": 0.19,
+      "dit_s": 49.96,
+      "vae_s": 2.21,
+      "peak_vram_gib": 22.58,
+      "notes": "--spectral on disables cuda_graph (cuda_graph=OFF(spectral_trace))"
+    },
+    {
+      "id": "tela-v0.5.23-serve-spark-tea-cold",
+      "engine": "sfumato-ai/tela v0.5.23 (cu134)",
+      "model": "minimax_h3_fl2va_pruned_int8_convrot",
+      "workload": "832x480_73f_25step_audio_serve",
+      "wall_s": 50.29,
+      "server_elapsed_s": 50.05,
+      "core_total_s": 49.4,
+      "encode_s": 0.0,
+      "dit_s": 46.77,
+      "vae_s": 2.18,
+      "peak_vram_gib": 21.1
+    },
+    {
+      "id": "tela-v0.5.23-serve-spark-tea-warm",
+      "engine": "sfumato-ai/tela v0.5.23 (cu134)",
+      "model": "minimax_h3_fl2va_pruned_int8_convrot",
+      "workload": "832x480_73f_25step_audio_serve",
+      "wall_s": 41.03,
+      "server_elapsed_s": 40.95,
+      "core_total_s": 40.36,
+      "encode_s": 0.0,
+      "dit_s": 38.26,
+      "vae_s": 2.04,
+      "peak_vram_gib": 21.11,
+      "notes": "Parity with v0.5.20 40.11 s at ~1.5 GiB lower peak VRAM"
+    },
+    {
+      "id": "tela-v0.5.23-cli-spark-tea-vaefp16-warm-blob",
+      "engine": "sfumato-ai/tela v0.5.23 (cu134)",
+      "model": "minimax_h3_fl2va_pruned_int8_convrot",
+      "workload": "832x480_73f_25step_audio_vaefp16",
+      "wall_s": 49.14,
+      "core_total_s": 46.74,
+      "encode_s": 0.0,
+      "dit_s": 42.31,
+      "vae_s": 4.03,
+      "peak_vram_gib": 20.62,
+      "notes": "Native FP16 Video VAE decoder (--quant vae-video-dec=fp16)"
+    },
+    {
+      "id": "sdcpp-25168e5-wan22-5b-easycache",
+      "engine": "leejet/stable-diffusion.cpp master-1254-25168e5",
+      "model": "wan2.2_ti2v_5B_fp16",
+      "workload": "832x480_49f_20step_easycache_avi",
+      "wall_s": 38.2,
+      "core_total_s": 37.49,
+      "sample_s": 19.78,
+      "vae_s": 14.49,
+      "peak_vram_gib": 15.12,
+      "notes": "1.58x faster than 571e42f (60.37 s)"
+    },
+    {
+      "id": "comfyui-v0.49.0-sage-flux2-klein-cold",
+      "engine": "Comfy-Org/ComfyUI v0.49.0 + SageAttention 1.0.6",
+      "model": "flux-2-klein-4b",
+      "workload": "1024x1024_4step",
+      "wall_s": 5.44,
+      "peak_vram_gib": 22.98
+    },
+    {
+      "id": "comfyui-v0.49.0-sage-flux2-klein-warm",
+      "engine": "Comfy-Org/ComfyUI v0.49.0 + SageAttention 1.0.6",
+      "model": "flux-2-klein-4b",
+      "workload": "1024x1024_4step",
+      "wall_s": 2.42,
+      "peak_vram_gib": 23.03
+    },
+    {
+      "id": "comfyui-v0.49.0-sage-wan22-5b",
+      "engine": "Comfy-Org/ComfyUI v0.49.0 + SageAttention 1.0.6",
+      "model": "wan2.2_ti2v_5B_fp16",
+      "workload": "832x480_49f_20step",
+      "wall_s": 34.65,
+      "peak_vram_gib": 23.55
+    }
+  ]
+}
