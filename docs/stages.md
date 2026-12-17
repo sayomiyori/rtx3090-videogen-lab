@@ -20,6 +20,7 @@ Chronological engineering log of all test tracks executed on `hardpro-llm` **GPU
 | 12 | Perceptual quality audit & upstream `tela` issue | Evaluated `VMAF`, `SSIM`, `PSNR`, `LPIPS`, `CLIP`, VBench metrics & `r3d_18` (`benchmarks/quality.json`); opened &amp; closed [`sfumato-ai/tela#309`](https://github.com/sfumato-ai/tela/issues/309) |
 | 13 | Video &amp; 2D Upscalers + `STUDIO-ARTEGRA v6` Halo Audit | `tela` `RelayVSR` **`4.38 s @ 2.20 GiB`** (`5.9×` vs ComfyUI); `PULSE 2x` **`0.10 s`** warm; `Kandinsky SR 2.0 W4A8` **`9.10 s`**; `DAT-2` `BF16` fix (`LPIPS 0.0923`, `halo 18.67`) |
 | 14 | Engine Retest (`tela v0.5.23`, `sd.cpp 25168e5`, `ComfyUI v0.49.0`) | `sd.cpp` `25168e5` Wan 5B EasyCache **`38.20 s`** (**1.58×** vs `60.37 s`); `tela v0.5.23` `serve` **`41.03 s`** @ `21.11 GiB`, `vae=fp16` **`49.14 s`**, `--spectral` `55.34 s` (`cuda_graph=OFF`); `ComfyUI v0.49.0` `FLUX.2` **`2.42 s`** |
+| 15 | Phase 2 New Models (`Krea 2 Turbo`, `Ideogram 4.6 Dev`, `Ming-Image-0.2-Design`) | `Krea 2 Turbo` **`9.73 s`** (`sd.cpp`, `16.83 GiB`, **2.22×** vs ComfyUI `21.58 s`); `Ideogram 4.6 Dev Q8_0` **`14.94 s`** (`sd.cpp`, **`13.79 GiB`**); `Ming-Image-0.2-Design` **`17.97 s`** warm (`ComfyUI v0.49.0`, `18.28 GiB`) |
 
 ---
 
@@ -173,3 +174,13 @@ Chronological engineering log of all test tracks executed on `hardpro-llm` **GPU
   - **`sfumato-ai/tela v0.5.23` (`cu134`, MiniMax-H3 `832×480` 73f + audio):** `serve` warm `seed=43` completed in **`41.03 s` wall** (`40.36 s` core, `dit=38.26 s`, `vae=2.04 s`, **`21.11 GiB`** peak VRAM — parity with `v0.5.20` `40.11 s` at ~1.5 GiB lower peak). CLI `--quant vae-video-dec=fp16` on warm BlobStore ran **`49.14 s` wall** (`46.74 s` core, `vae=4.03 s`, **`20.62 GiB`**). Enabling `--spectral on` ran **`55.34 s` wall** (`52.73 s` core, `dit=49.96 s`) because `spectral_trace` disables `cuda_graph` at `832×480`.
   - **`leejet/stable-diffusion.cpp` `master-1254-25168e5` (`Wan 2.2 TI2V 5B`, `EasyCache`):** dropped from `60.37 s` (`571e42f`) to **`38.20 s` wall** (`37.49 s` DGL, `sample=19.78 s`, `vae_decode=14.49 s`, `15.12 GiB` VRAM — **1.58× speedup**).
   - **`Comfy-Org/ComfyUI v0.49.0` + `SageAttention 1.0.6`:** `FLUX.2-Klein-4B` warm **`2.42 s`** (vs `2.51 s`), `Wan 2.2 TI2V 5B` **`34.65 s`**, and confirmed `BlockSparseAttention` (`spark-attn`, `sol-attn`, `sla`, `vsa`) in `/object_info`.
+
+---
+
+## Stage 15 · Phase 2 New Models (`2026-12-17`) on GPU 1
+
+- Evaluated three new `1024×1024` open-weights image models on the updated `stable-diffusion.cpp 25168e5` and `ComfyUI v0.49.0` builds ([`benchmarks/phase2_20261217.json`](../benchmarks/phase2_20261217.json)):
+  - **`Krea 2 Turbo` (`12.8B`, `int8_convrot` + `Qwen3-VL-4B int8_convrot`, 8 steps):** **`9.73 s` wall** (`9.22 s` DGL, `sample=7.29 s` @ `1.43 it/s`, `vae=0.81 s`, **`16.83 GiB`** VRAM) in `sd-cli` vs **`24.63 s` cold / `21.58 s` warm** (`18.71 GiB`) in `ComfyUI v0.49.0` (**2.22× faster** in `sd.cpp` on `sm_86`).
+  - **`Ideogram 4.6 Dev` (`9.3B`, `Q8_0 GGUF` + `Qwen3-VL-8B Q4_K_M`, 12 steps):** **`14.94 s` wall** (`14.42 s` DGL, `sample=12.66 s` @ `1.05 it/s`, `vae=0.60 s`, **`13.79 GiB`** VRAM) in `sd-cli` (used public `leejet/Ideogram-4.6-dev-GGUF` as `ideogram-ai/Ideogram-4.6-dev-Comfy` returned `HTTP 401`).
+  - **`Ming-Image-0.2-Design` (`6B`, `int8_convrot` + `ling_mini_2.0_w4a8`, 12 steps):** **`23.98 s` cold / `17.97 s` warm** (`18.06 / 18.28 GiB` VRAM) in `ComfyUI v0.49.0` (`sd-cli` rejected the packed `w4a8` MoE text encoder shape).
+  - **`LTX-2.5 Distilled` (blocked without HF token):** official repos (`Lightricks/LTX-2.5`, `Comfy-Org/LTX-2.5`, `Kijai/LTX2.5_comfy`) returned `HTTP 401`, with no public `ltx-2.5-video-vae-conv` for `sd-cli` and no `ComfyUI-GGUF` nodes in the isolated `ComfyUI v0.49.0` environment.
